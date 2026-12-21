@@ -1,0 +1,261 @@
+from __future__ import annotations
+
+import math
+import re
+import time
+from typing import Any
+from uuid import uuid4
+
+from app.config.settings import get_settings
+from app.core.storage import db, utc_now_iso
+from app.rag.providers import embedding_adapter, llm_adapter, vector_adapter
+
+
+def _keyword_score(query: str, text: str) -> float:
+    q_terms = {w for w in re.findall(r"[a-z0-9]{2,}", query.lower()) if w not in {"the", "and", "for", "with", "that", "this", "what", "how", "is", "are", "of", "in", "to"}}
+    if not q_terms:
+        return 0.0
+    t_terms = set(re.findall(r"[a-z0-9]{2,}", text.lower()))
+    if not t_terms:
+        return 0.0
+    return round(len(q_terms & t_terms) / len(q_terms), 4)
+
+
+def _rerank_candidates(query: str, candidates: list[dict[str, Any]], top_n: int) -> list[dict[str, Any]]:
+    """Deterministic lexical + dense hybrid reranker (explicitly labeled as local reranker)."""
+    reranked = []
+    for c in candidates:
+        kw = _keyword_score(query, c["text"])
+        vec = float(c.get("vector_score", 0.0))
+        combined = round(0.62 * vec + 0.38 * kw, 4)
+        item = dict(c)
+        item["rerank_score"] = combined
+        reranked.append(item)
+    reranked.sort(key=lambda x: x["rerank_score"], reverse=True)
+    return reranked[:top_n]
+
+
+async def get_active_pipeline_config(project: dict[str, Any]) -> tuple[dict[str, Any], str, str]:
+    """Returns (config_dict, version_id, version_label)."""
+    active_vid = project.get("active_pipeline_version_id")
+    if active_vid:
+        ver = await db.find_one("pipeline_versions", {"id": active_vid, "project_id": project["id"]})
+        if ver:
+            return ver["config"], ver["id"], ver.get("label", f"v{ver.get('version_number', 1)}")
+
+    versions = await db.find_many("pipeline_versions", {"project_id": project["id"]}, sort_by="version_number", descending=True, limit=1)
+    if versions:
+        v = versions[0]
+        return v["config"], v["id"], v.get("label", f"v{v.get('version_number', 1)}")
+
+    default_cfg = {
+        "chunking_strategy": "structure_aware",
+        "chunk_size": 800,
+        "chunk_overlap": 120,
+        "embedding_model": project.get("embedding_model", "gemini-embedding-001"),
+        "embedding_dimensions": int(project.get("embedding_dimensions", 768)),
+        "vector_namespace": project.get("namespace", f"proj-{project['id'][:8]}"),
+        "retrieval_strategy": "hybrid",
+        "top_k": 5,
+        "reranking_enabled": True,
+        "rerank_top_n": 4,
+        "metadata_filters": {},
+        "llm_model": project.get("llm_model", "llama-3.3-70b-versatile"),
+        "temperature": 0.1,
+        "max_tokens": 700,
+    }
+    return default_cfg, "default", "v0 (default)"
+
+
+async def execute_rag_query(
+    *,
+    project: dict[str, Any],
+    query: str,
+    config_override: dict[str, Any] | None = None,
+    pipeline_version_id: str | None = None,
+    pipeline_label: str | None = None,
+    source: str = "playground",
+    deployment_id: str | None = None,
+    log_query: bool = True,
+) -> dict[str, Any]:
+    """Executes the full RAG pipeline with inspectable trace, citations, and cost calculation."""
+    settings = get_settings()
+    t0 = time.perf_counter()
+    query_id = str(uuid4())
+
+    base_cfg, default_vid, default_label = await get_active_pipeline_config(project)
+    cfg = dict(base_cfg)
+    if config_override:
+        cfg.update(config_override)
+    vid = pipeline_version_id or default_vid
+    vlabel = pipeline_label or default_label
+
+    namespace = cfg.get("vector_namespace") or project.get("namespace") or f"proj-{project['id'][:8]}"
+    emb_model = cfg.get("embedding_model", "gemini-embedding-001")
+    emb_dims = int(cfg.get("embedding_dimensions", 768))
+    top_k = max(1, min(20, int(cfg.get("top_k", 5))))
+    rerank_enabled = bool(cfg.get("reranking_enabled", False))
+    rerank_top_n = max(1, min(top_k, int(cfg.get("rerank_top_n", top_k))))
+    retrieval_strategy = cfg.get("retrieval_strategy", "dense")
+
+    # Step 1: Embed query
+    q_vecs, emb_mode = await embedding_adapter.embed_texts([query], model=emb_model, dimensions=emb_dims)
+    q_vec = q_vecs[0]
+
+    # Step 2: Vector search (strictly scoped by namespace & project_id metadata)
+    filter_meta = {"project_id": project["id"], "is_active": True}
+    for fk, fv in (cfg.get("metadata_filters") or {}).items():
+        if fv:
+            filter_meta[fk] = fv
+
+    fetch_k = top_k * 2 if retrieval_strategy == "hybrid" or rerank_enabled else top_k
+    matches, vec_mode = await vector_adapter.query(namespace, q_vec, top_k=fetch_k, filter_meta=filter_meta)
+
+    # Step 3: Hydrate chunk text from MongoDB / storage (Pinecone never sole source of truth)
+    candidates: list[dict[str, Any]] = []
+    doc_name_cache: dict[str, str] = {}
+    for m in matches:
+        chunk_id = m.get("metadata", {}).get("chunk_id") or m["id"]
+        chunk = await db.find_one("chunks", {"id": chunk_id, "project_id": project["id"], "is_active": True})
+        if not chunk:
+            continue
+        doc_id = chunk["document_id"]
+        if doc_id not in doc_name_cache:
+            doc_rec = await db.find_one("documents", {"id": doc_id})
+            doc_name_cache[doc_id] = doc_rec["filename"] if doc_rec else "Document"
+        candidates.append(
+            {
+                "chunk_id": chunk["id"],
+                "document_id": doc_id,
+                "document_name": doc_name_cache[doc_id],
+                "heading_path": chunk.get("heading_path", "Section"),
+                "text": chunk["text"],
+                "vector_score": float(m.get("score", 0.0)),
+                "rerank_score": None,
+            }
+        )
+
+    # Hybrid keyword boost from project's active chunks if vector matches are sparse
+    if retrieval_strategy == "hybrid":
+        active_chunks = await db.find_many("chunks", {"project_id": project["id"], "is_active": True}, limit=200)
+        existing_ids = {c["chunk_id"] for c in candidates}
+        for c in active_chunks:
+            kw = _keyword_score(query, c["text"])
+            if kw > 0 and c["id"] not in existing_ids:
+                doc_id = c["document_id"]
+                if doc_id not in doc_name_cache:
+                    doc_rec = await db.find_one("documents", {"id": doc_id})
+                    doc_name_cache[doc_id] = doc_rec["filename"] if doc_rec else "Document"
+                candidates.append(
+                    {
+                        "chunk_id": c["id"],
+                        "document_id": doc_id,
+                        "document_name": doc_name_cache[doc_id],
+                        "heading_path": c.get("heading_path", "Section"),
+                        "text": c["text"],
+                        "vector_score": round(kw * 0.65, 4),
+                        "rerank_score": None,
+                    }
+                )
+        candidates.sort(key=lambda x: x["vector_score"], reverse=True)
+        candidates = candidates[:fetch_k]
+
+    # Step 4: Optional Reranking
+    if rerank_enabled and candidates:
+        selected = _rerank_candidates(query, candidates, rerank_top_n)
+    else:
+        selected = candidates[:top_k]
+
+    # Step 5: LLM Generation (Groq or grounded mock fallback)
+    answer, prompt_tokens, completion_tokens, llm_mode = await llm_adapter.generate(
+        query=query,
+        context_blocks=selected,
+        model=cfg.get("llm_model", "llama-3.3-70b-versatile"),
+        temperature=float(cfg.get("temperature", 0.1)),
+        max_tokens=int(cfg.get("max_tokens", 700)),
+        system_instructions=cfg.get("system_instructions"),
+    )
+
+    latency_ms = int(round((time.perf_counter() - t0) * 1000))
+    total_tokens = prompt_tokens + completion_tokens
+    cost_in, cost_out = settings.get_llm_pricing(cfg.get("llm_model", "llama-3.3-70b-versatile"))
+    est_cost = round((prompt_tokens / 1_000_000) * cost_in + (completion_tokens / 1_000_000) * cost_out, 6)
+
+    citations = [
+        {
+            "index": i + 1,
+            "chunk_id": c["chunk_id"],
+            "document_id": c["document_id"],
+            "document_name": c["document_name"],
+            "heading_path": c["heading_path"],
+            "excerpt": c["text"][:280] + ("..." if len(c["text"]) > 280 else ""),
+            "score": c["rerank_score"] if c.get("rerank_score") is not None else c["vector_score"],
+        }
+        for i, c in enumerate(selected)
+    ]
+
+    effective_mode = "live" if (emb_mode == "live" and vec_mode == "live" and llm_mode == "live") else "mock"
+    grounded = bool(selected) and "do not have sufficient evidence" not in answer.lower() and "do not contain strong evidence" not in answer.lower()
+
+    trace = {
+        "query_id": query_id,
+        "original_query": query,
+        "embedding_model": emb_model,
+        "embedding_status": f"{emb_mode.upper()} ({emb_dims}d)",
+        "retrieved_candidates": selected,
+        "reranking_enabled": rerank_enabled,
+        "context_preview": "\n---\n".join(c["text"][:320] for c in selected)[:1600],
+        "answer": answer,
+        "citations": citations,
+        "pipeline_version_id": vid,
+        "pipeline_label": vlabel,
+        "latency_ms": max(1, latency_ms),
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "total_tokens": total_tokens,
+        "estimated_cost_usd": est_cost,
+        "grounded": grounded,
+        "mode": effective_mode,
+    }
+
+    if log_query:
+        await db.insert_one(
+            "query_logs",
+            {
+                "id": query_id,
+                "project_id": project["id"],
+                "deployment_id": deployment_id,
+                "source": source,
+                "query": query,
+                "answer_preview": answer[:220],
+                "status": "SUCCESS" if grounded else "UNANSWERED",
+                "latency_ms": max(1, latency_ms),
+                "tokens_used": total_tokens,
+                "estimated_cost_usd": est_cost,
+                "pipeline_version_id": vid,
+                "pipeline_label": vlabel,
+                "retrieved_docs": sorted({c["document_name"] for c in selected}),
+                "feedback": None,
+                "error": None,
+                "trace": trace,
+                "created_at": utc_now_iso(),
+            },
+        )
+        await db.update_one(
+            "projects",
+            {"id": project["id"]},
+            {
+                "query_count": int(project.get("query_count", 0)) + 1,
+                "updated_at": utc_now_iso(),
+            },
+        )
+        if deployment_id:
+            dep = await db.find_one("deployments", {"id": deployment_id})
+            if dep:
+                await db.update_one(
+                    "deployments",
+                    {"id": deployment_id},
+                    {"total_queries": int(dep.get("total_queries", 0)) + 1, "updated_at": utc_now_iso()},
+                )
+
+    return trace

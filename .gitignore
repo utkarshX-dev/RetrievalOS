@@ -1,0 +1,118 @@
+# =====================================
+# RETRIVEOS - ROOT GITIGNORE
+# =====================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Next.js
+.next/
+out/
+build/
+dist/
+.vercel/
+
+# TypeScript
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs and editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+
+# Temporary files
+tmp/
+temp/
+.cache/
+*.tmp
+*.bak
+*.swp
+
+# Uploads and generated document data
+uploads/
+storage/
+data/
+*.pdf
+*.docx
+*.xlsx
+*.csv
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+
+# Docker
+docker-compose.override.yml
+
+# Local development files
+*.local
+.env.local
+
+# Generated assets
+generated/
+artifacts/
+
+# Keep example configuration files
+!.env.example
+!.env.template

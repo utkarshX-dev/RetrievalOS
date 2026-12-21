@@ -1,0 +1,20 @@
+[
+  {
+    "id": "84279370-56ed-43f3-8e8e-a636da8b4a26",
+    "email": "alice@test.io",
+    "name": "Alice Dev",
+    "password_hash": "pbkdf2_sha256$120000$ca23f3a80c9d24164bcb27716545dbc3$1cb07236fa9d419bab8b3454f6da81ac7d11a54db674cb8698e780bb6c9cb013",
+    "role": "owner",
+    "default_workspace_id": "7c38c5b8-e7a7-4507-9d63-9c82ee8cda2e",
+    "created_at": "2026-12-21T16:52:46.735536+00:00"
+  },
+  {
+    "id": "b2c5eeec-303e-45ba-9667-82edd1b0dd34",
+    "email": "bob@test.io",
+    "name": "Bob Dev",
+    "password_hash": "pbkdf2_sha256$120000$7e5123c1948f81a5d0d4a00892183684$8c0be5ac53af8cbb362604b12207b2fd3c9476c01835639f48d7b0e116ec6875",
+    "role": "owner",
+    "default_workspace_id": "9e51365c-8e78-42dd-a250-e0c7e30a6fb2",
+    "created_at": "2026-12-21T16:52:46.784522+00:00"
+  }
+]
