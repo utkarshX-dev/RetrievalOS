@@ -108,6 +108,8 @@ docker-compose.override.yml
 # Local development files
 *.local
 .env.local
+.dev_data/
+backend/.dev_data/
 
 # Generated assets
 generated/

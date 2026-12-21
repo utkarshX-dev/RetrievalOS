@@ -52,8 +52,8 @@ async def get_active_pipeline_config(project: dict[str, Any]) -> tuple[dict[str,
         "chunking_strategy": "structure_aware",
         "chunk_size": 800,
         "chunk_overlap": 120,
-        "embedding_model": project.get("embedding_model", "gemini-embedding-001"),
-        "embedding_dimensions": int(project.get("embedding_dimensions", 768)),
+        "embedding_model": project.get("embedding_model", "llama-text-embed-v2"),
+        "embedding_dimensions": int(project.get("embedding_dimensions", 1024)),
         "vector_namespace": project.get("namespace", f"proj-{project['id'][:8]}"),
         "retrieval_strategy": "hybrid",
         "top_k": 5,
@@ -91,15 +91,28 @@ async def execute_rag_query(
     vlabel = pipeline_label or default_label
 
     namespace = cfg.get("vector_namespace") or project.get("namespace") or f"proj-{project['id'][:8]}"
-    emb_model = cfg.get("embedding_model", "gemini-embedding-001")
-    emb_dims = int(cfg.get("embedding_dimensions", 768))
+    emb_model = cfg.get("embedding_model", "llama-text-embed-v2")
+    emb_dims = int(cfg.get("embedding_dimensions", 1024))
     top_k = max(1, min(20, int(cfg.get("top_k", 5))))
     rerank_enabled = bool(cfg.get("reranking_enabled", False))
     rerank_top_n = max(1, min(top_k, int(cfg.get("rerank_top_n", top_k))))
     retrieval_strategy = cfg.get("retrieval_strategy", "dense")
 
+    # Guard against dimension mismatch between pipeline config and indexed chunks
+    sample_chunk = await db.find_one("chunks", {"project_id": project["id"], "is_active": True})
+    if sample_chunk and sample_chunk.get("embedding_dimensions"):
+        indexed_dims = int(sample_chunk["embedding_dimensions"])
+        if indexed_dims != emb_dims:
+            emb_dims = indexed_dims
+            emb_model = sample_chunk.get("embedding_model", emb_model)
+
     # Step 1: Embed query
-    q_vecs, emb_mode = await embedding_adapter.embed_texts([query], model=emb_model, dimensions=emb_dims)
+    q_vecs, emb_mode = await embedding_adapter.embed_texts(
+        [query],
+        model=emb_model,
+        dimensions=emb_dims,
+        input_type="query",
+    )
     q_vec = q_vecs[0]
 
     # Step 2: Vector search (strictly scoped by namespace & project_id metadata)

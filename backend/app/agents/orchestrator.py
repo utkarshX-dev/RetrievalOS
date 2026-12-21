@@ -74,8 +74,8 @@ class ValidatedPipelineProposal(BaseModel):
     chunking_strategy: str = Field(default="structure_aware")
     chunk_size: int = Field(default=800, ge=200, le=4000)
     chunk_overlap: int = Field(default=120, ge=0, le=1000)
-    embedding_model: str = Field(default="gemini-embedding-001")
-    embedding_dimensions: int = Field(default=768)
+    embedding_model: str = Field(default="llama-text-embed-v2")
+    embedding_dimensions: int = Field(default=1024)
     vector_namespace: str
     retrieval_strategy: str = Field(default="hybrid")
     top_k: int = Field(default=5, ge=1, le=20)
@@ -362,14 +362,20 @@ async def run_autonomous_pipeline_build(
         await job_manager.update_job(job_id, status="RUNNING", progress=50, current_stage="Embedding & Vector Agents configuring index")
 
     # Agent 3: Embedding Selection Agent
-    emb_model = project.get("embedding_model", "gemini-embedding-001")
-    rec_dims = 1536 if quality_target == "maximum" and cost_target != "low" else 768
+    emb_model = project.get("embedding_model", "llama-text-embed-v2")
+    # Preserve the project's indexed vector dimension so existing vectors remain compatible
+    existing_chunk = await db.find_one("chunks", {"project_id": project_id, "is_active": True})
+    rec_dims = int(
+        (existing_chunk or {}).get("embedding_dimensions")
+        or project.get("embedding_dimensions")
+        or 1024
+    )
     emb_dec = _make_decision(
         "embedding_selector",
         "embedding",
         f"Selected {emb_model} ({rec_dims}d)",
-        f"Balanced quality target '{quality_target}' with cost preference '{cost_target}'. "
-        f"{rec_dims} dimensions ensures compact storage and strong retrieval recall.",
+        f"Using Pinecone built-in inference model '{emb_model}' at {rec_dims} dimensions "
+        f"(aligned with project vector index) for quality target '{quality_target}' and cost preference '{cost_target}'.",
         {"embedding_model": emb_model, "dimensions": rec_dims},
         0.91,
     )

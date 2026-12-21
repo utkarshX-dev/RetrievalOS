@@ -58,8 +58,8 @@ async def test_full_end_to_end_rag_lifecycle(client: AsyncClient):
             "description": "Internal engineering docs and runbooks",
             "use_case": "Engineering Q&A",
             "llm_model": "llama-3.3-70b-versatile",
-            "embedding_model": "gemini-embedding-001",
-            "embedding_dimensions": 768,
+            "embedding_model": "llama-text-embed-v2",
+            "embedding_dimensions": 1024,
             "constraints": {"quality_target": "high", "max_latency_ms": 1200, "cost_target": "balanced"},
         },
     )
@@ -183,7 +183,24 @@ Every project receives an isolated Pinecone namespace and metadata filters on pr
             break
         await asyncio.sleep(0.15)
     assert dv.json()["item"]["version"] == 2
-    assert dv.json()["versions"][0]["reused_chunks"] >= 1
+    # Config changed from default structure_aware -> orchestrator semantic, so safe full re-embed happened
+    assert dv.json()["versions"][0]["reembedded_chunks"] >= 1
+
+    # Now update v2 -> v3 under same pipeline config: unchanged sections MUST reuse chunks
+    updated_md_v3 = updated_md + b"\n## Compliance\nSOC2 controls are reviewed quarterly.\n"
+    changed_v3 = await client.post(
+        f"/api/v1/documents/{doc_id}/versions",
+        headers=headers_a,
+        files={"file": ("security-guide.md", io.BytesIO(updated_md_v3), "text/markdown")},
+    )
+    assert changed_v3.status_code == 202
+    for _ in range(30):
+        dv3 = await client.get(f"/api/v1/documents/{doc_id}", headers=headers_a)
+        if dv3.json()["item"]["status"] == "COMPLETED" and dv3.json()["item"]["version"] == 3:
+            break
+        await asyncio.sleep(0.15)
+    assert dv3.json()["item"]["version"] == 3
+    assert dv3.json()["versions"][0]["reused_chunks"] >= 1
 
     # 9. Deploy Hosted Chatbot (password-protected) + API Key /v1/query
     dep_res = await client.post(

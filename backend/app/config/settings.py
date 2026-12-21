@@ -105,6 +105,7 @@ class Settings(BaseSettings):
             self.APP_BASE_URL.rstrip("/"),
             "http://localhost:3000",
             "http://127.0.0.1:3000",
+            "https://hoppscotch.io",
         }
         return sorted(o for o in origins if o)
 

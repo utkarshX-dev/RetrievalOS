@@ -30,7 +30,7 @@ export default function PublicFooter() {
         </div>
         <div className="flex flex-col items-start justify-between gap-3 border-t border-[#202020] py-5 sm:flex-row sm:items-center">
           <span className="text-[11px] text-[#777777]">
-            © {new Date().getFullYear()} RetriveOs. All rights reserved.
+            © 2026 RetriveOs. All rights reserved.
           </span>
           <div className="flex items-center gap-6">
             <Link href="/docs#security" className="text-[11px] text-[#555555] hover:text-[#A2A2A2]">

@@ -47,8 +47,8 @@ async def process_document_job(
     strategy = cfg.get("chunking_strategy", "structure_aware")
     chunk_size = int(cfg.get("chunk_size", 800))
     chunk_overlap = int(cfg.get("chunk_overlap", 120))
-    emb_model = cfg.get("embedding_model", "gemini-embedding-001")
-    emb_dims = int(cfg.get("embedding_dimensions", 768))
+    emb_model = cfg.get("embedding_model", "llama-text-embed-v2")
+    emb_dims = int(cfg.get("embedding_dimensions", 1024))
     namespace = cfg.get("vector_namespace") or project.get("namespace") or f"proj-{project_id[:8]}"
     fp = config_fingerprint(strategy, chunk_size, chunk_overlap, emb_model, emb_dims)
 
@@ -194,7 +194,12 @@ async def process_document_job(
         vectors_to_upsert: list[dict[str, Any]] = []
         if to_embed_outputs:
             texts = [t for _, t in to_embed_outputs]
-            embs, _ = await embedding_adapter.embed_texts(texts, model=emb_model, dimensions=emb_dims)
+            embs, _ = await embedding_adapter.embed_texts(
+                texts,
+                model=emb_model,
+                dimensions=emb_dims,
+                input_type="passage",
+            )
             for (cdoc, _), vec in zip(to_embed_outputs, embs):
                 vectors_to_upsert.append(
                     {

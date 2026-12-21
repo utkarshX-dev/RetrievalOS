@@ -27,9 +27,9 @@ class ProjectCreate(BaseModel):
     use_case: str = Field(default="Knowledge Assistant", max_length=120)
     llm_provider: str = Field(default="groq")
     llm_model: str = Field(default="llama-3.3-70b-versatile")
-    embedding_provider: str = Field(default="gemini")
-    embedding_model: str = Field(default="gemini-embedding-001")
-    embedding_dimensions: int = Field(default=768)
+    embedding_provider: str = Field(default="pinecone")
+    embedding_model: str = Field(default="llama-text-embed-v2")
+    embedding_dimensions: int = Field(default=1024)
     vector_db: str = Field(default="pinecone")
     constraints: ProjectConstraintsIn = Field(default_factory=ProjectConstraintsIn)
     workspace_id: str | None = None
@@ -53,9 +53,10 @@ def _validate_models(llm_model: str, emb_model: str, emb_dims: int) -> None:
         )
     emb_cfg = next((m for m in s.EMBEDDING_MODELS if m["id"] == emb_model), None)
     if not emb_cfg:
+        valid_embs = ", ".join(m["id"] for m in s.EMBEDDING_MODELS)
         raise HTTPException(
             status_code=400,
-            detail=f"Unsupported embedding model '{emb_model}'. Supported: gemini-embedding-001.",
+            detail=f"Unsupported embedding model '{emb_model}'. Supported: {valid_embs}.",
         )
     if emb_dims not in emb_cfg["dimensions"]:
         raise HTTPException(
@@ -165,7 +166,7 @@ async def create_project(body: ProjectCreate, user: dict = Depends(get_current_u
             "use_case": body.use_case.strip(),
             "llm_provider": "groq",
             "llm_model": body.llm_model,
-            "embedding_provider": "gemini",
+            "embedding_provider": "pinecone",
             "embedding_model": body.embedding_model,
             "embedding_dimensions": body.embedding_dimensions,
             "vector_db": "pinecone",

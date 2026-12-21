@@ -15,6 +15,7 @@ from app.api.pipeline_agents import router as pipeline_agents_router
 from app.api.playground_deployments import external_router, router as playground_deployments_router
 from app.api.projects import router as projects_router
 from app.config.settings import get_settings
+from app.core.seed import seed_demo_account
 from app.core.storage import db
 from app.rag.providers import ProviderStatus
 
@@ -29,6 +30,7 @@ async def lifespan(app: FastAPI):
     for w in warnings:
         logger.warning(w)
     await db.connect()
+    await seed_demo_account()
     logger.info("Storage initialized: %s | AI mode: %s", db.storage_mode, "mock" if settings.effective_mock_mode else "live")
     yield
     await db.disconnect()

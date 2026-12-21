@@ -1,10 +1,473 @@
-import { ArrowUpRight } from "lucide-react";
-function Brand(){return <a href="/" className="flex items-center gap-2.5 text-[20px] font-semibold tracking-[-.8px]"><span className="relative h-[26px] w-[26px]"><i className="absolute left-[5px] top-0 h-[17px] w-[17px] border-2 border-[#d7d7d7] rotate-45"/><i className="absolute bottom-0 left-[8px] h-[11px] w-[11px] border-2 border-[#d7d7d7] rotate-45"/></span>RetriveOs</a>}
-export default function Features(){
- const features=[["01 / DISCOVER","Autonomous RAG Architecture Discovery","RetriveOs generates candidate architectures from the structure and content of your documents. It compares candidates on representative queries to recommend a starting pipeline."],["02 / UNDERSTAND","Structure-aware Document Understanding","Extract headings, tables, lists and content relationships. RetriveOs understands the shape of every document before chunking begins."],["03 / CHUNK","Adaptive Chunking","Choose semantic boundaries and chunk sizes based on document structure, content density and retrieval needs."],["04 / RETRIEVE","Intelligent Retrieval and Reranking","Combine dense and hybrid retrieval with reranking to improve relevance and answer groundedness."]];
- return <div className="min-h-screen bg-[#080808] text-[#f4f4f4]"><header className="mx-auto flex h-[72px] w-[min(1200px,calc(100%-48px))] items-center border-b border-[#171717]"><Brand/><nav className="absolute left-1/2 hidden -translate-x-1/2 gap-8 text-[13px] text-[#a2a2a2] md:flex"><a href="/">Product</a><a href="/features">Features</a><a href="#docs">Documentation</a><a>GitHub</a></nav><a className="ml-auto flex h-[34px] items-center gap-2 rounded border border-[#353535] bg-[#151515] px-3 text-[12px]"><span className="h-1.5 w-1.5 rounded-full bg-[#e9e9e9]"/>Log in</a></header><main className="mx-auto w-[min(1200px,calc(100%-48px))]">
- <section className="grid h-[390px] grid-cols-[54%_46%] items-center"><div><div className="mb-[18px] font-mono text-[10px] tracking-[.9px] text-[#a2a2a2]">FEATURES / PLATFORM</div><h1 className="text-[47px] font-semibold leading-[.98] tracking-[-3px]">Everything required<br/>to engineer better<br/>RAG systems.</h1><p className="mt-5 w-[430px] text-[13px] leading-[1.65] text-[#aaa]">RetriveOs discovers, evaluates and optimizes every stage of retrieval-augmented generation.</p></div><div className="h-[260px] border border-[#292929] bg-[#0d0d0d] p-[18px]"><h3 className="mb-5 text-[12px]">Architecture Discovery</h3><div className="mb-2 flex h-[55px] items-center justify-around border border-[#292929] text-[9px] text-[#aaa]"><span>DOCUMENTS</span><i className="h-px w-8 bg-[#777]"/><span>ANALYSIS</span><i className="h-px w-8 bg-[#777]"/><span>PIPELINES</span></div><div className="grid grid-cols-2 gap-px border border-[#292929] bg-[#292929]">{["Document Structure","Chunking Strategy"].map(x=><article key={x} className="h-[90px] bg-[#101010] p-3"><h3 className="text-[11px]">{x}</h3><p className="mt-2 text-[9.5px] text-[#777]">Analyze and optimize for retrieval.</p></article>)}</div></div></section>
- {features.map(([eyebrow,title,copy],i)=><section key={title} className="grid h-[400px] grid-cols-[40%_60%] items-center border-t border-[#292929]"><div><div className="mb-[18px] font-mono text-[10px] tracking-[.9px] text-[#a2a2a2]">{eyebrow}</div><h2 className="mb-[18px] max-w-[440px] text-[42px] font-semibold leading-[.98] tracking-[-2.2px]">{title}</h2><p className="w-[420px] text-[12.5px] leading-[1.7] text-[#aaa]">{copy}</p></div><div className="h-[260px] border border-[#292929] bg-[#0d0d0d] p-[18px]"><h3 className="mb-5 text-[12px]">{i===0?"Candidate architectures":"Capability overview"}</h3><div className="grid grid-cols-2 gap-px border border-[#292929] bg-[#292929]">{["Pipeline A","Pipeline B","Pipeline C","Recommended"].map((x,j)=><article key={x} className="h-[90px] bg-[#101010] p-3"><h3 className="text-[11px]">{x}</h3><p className="mt-2 text-[9.5px] text-[#777]">{j===3?"92.4% retrieval score":"Candidate configuration"}</p></article>)}</div></div></section>)}
- <section className="flex h-[280px] flex-col items-center justify-center border-t border-[#292929] text-center"><div className="mb-[18px] font-mono text-[10px] tracking-[.9px] text-[#a2a2a2]">NEXT / GET STARTED</div><h2 className="mb-[22px] text-[42px] font-semibold leading-[.98] tracking-[-2.3px]">Build your first optimized<br/>RAG pipeline.</h2><a href="/#start" className="flex h-[42px] w-[132px] items-center justify-center gap-3 rounded-[5px] bg-[#f3f3f3] text-[13px] font-medium text-[#090909]">Get Started <ArrowUpRight size={14}/></a></section></main>
- <footer className="mx-auto h-[145px] w-[min(1200px,calc(100%-48px))]"><div className="flex h-[84px] items-center justify-between"><Brand/><nav className="flex gap-7 text-[12px] text-[#777]"><a>Product</a><a>Documentation</a><a>GitHub</a><a>About</a><a>Contact</a></nav></div><div className="flex h-[61px] items-center justify-between border-t border-[#292929] text-[10.5px] text-[#777]"><span>© 2026 RetriveOs</span><span className="font-mono text-[9px] tracking-[1px]">AUTONOMOUS RAG ENGINEERING</span></div></footer></div>
+import { Check } from "lucide-react";
+import PublicNavbar from "@/components/layout/PublicNavbar";
+import PublicFooter from "@/components/layout/PublicFooter";
+import { LinkButton } from "@/components/ui/primitives";
+
+const features = [
+  {
+    eyebrow: "01 / DISCOVER",
+    title: "Autonomous RAG Architecture Discovery",
+    description:
+      "RetriveOs analyzes the structure and content of your documents, coordinates specialized agents, and generates a validated RAG architecture tuned to your quality, latency, and cost constraints.",
+    bullets: [
+      "Corpus-aware architecture search",
+      "Schema-validated pipeline generation",
+      "Constraint-weighted recommendations",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Architecture search</span>
+          <span className="font-mono text-[9.5px] text-[#777777]">ORCHESTRATOR</span>
+        </div>
+        <div className="grid grid-cols-4 gap-2 text-center font-mono text-[9.5px]">
+          {[
+            ["01 / INPUT", "Documents"],
+            ["02 / SPLIT", "Structure-aware"],
+            ["03 / SEARCH", "Hybrid retrieval"],
+            ["04 / RANK", "Reranker"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded border border-[#292929] bg-[#101010] p-2.5">
+              <div className="text-[#777777]">{k}</div>
+              <div className="mt-1 text-[#F4F4F4]">{v}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 space-y-2 border-t border-[#202020] pt-3 font-mono text-[10px]">
+          <div className="flex justify-between text-[#F4F4F4]">
+            <span>A / Hybrid + rerank</span>
+            <span>92.4%</span>
+          </div>
+          <div className="flex justify-between text-[#777777]">
+            <span>B / Dense only</span>
+            <span>85.8%</span>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "02 / STRUCTURE",
+    title: "Adaptive and Structure-Aware Chunking",
+    description:
+      "Split documents at meaningful boundaries instead of relying on blind character slicing. Deterministic engines preserve headings, tables, code blocks, and FAQ pairs with full source metadata.",
+    bullets: [
+      "8 deterministic chunking strategies",
+      "Heading-path metadata enrichment",
+      "Table header and code-fence preservation",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Chunk Inspector</span>
+          <span className="font-mono text-[9.5px] text-[#777777]">DOCUMENT VIEW</span>
+        </div>
+        <div className="mb-3 rounded border border-[#292929] bg-[#101010] px-3 py-2 font-mono text-[11px] text-[#F4F4F4]">
+          integration-guide.md
+        </div>
+        <div className="grid grid-cols-4 gap-1.5 font-mono text-[9.5px] text-[#A2A2A2]">
+          {["Heading", "Body", "Code block", "Table"].map((t) => (
+            <div key={t} className="rounded border border-[#292929] bg-[#141414] py-1.5 text-center">
+              {t}
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 space-y-1.5 font-mono text-[10px] text-[#A2A2A2]">
+          <div className="flex justify-between border-b border-[#202020] py-1.5">
+            <span>01 Authentication overview</span>
+            <span>284 tokens</span>
+          </div>
+          <div className="flex justify-between border-b border-[#202020] py-1.5">
+            <span>02 Token refresh example</span>
+            <span>312 tokens</span>
+          </div>
+          <div className="flex justify-between py-1.5">
+            <span>03 Error handling</span>
+            <span>149 tokens</span>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "03 / EMBED",
+    title: "Embedding Configuration & Dimension Safety",
+    description:
+      "Select supported embedding models and validate index dimensions before ingestion. RetriveOs prevents mixing incompatible vector dimensions inside the same Pinecone namespace.",
+    bullets: [
+      "Pinecone built-in inference models",
+      "Strict dimension compatibility checks",
+      "Isolated per-project vector namespaces",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Embedding profile</span>
+          <span className="font-mono text-[9.5px] text-[#777777]">DIMENSION CHECK</span>
+        </div>
+        <div className="space-y-4 font-mono text-[10px]">
+          {[
+            { name: "llama-text-embed-v2", dim: "1024d", width: "92%" },
+            { name: "multilingual-e5-large", dim: "1024d", width: "86%" },
+          ].map((m) => (
+            <div key={m.name}>
+              <div className="mb-1.5 flex justify-between text-[#F4F4F4]">
+                <span>{m.name}</span>
+                <span className="text-[#A2A2A2]">{m.dim}</span>
+              </div>
+              <div className="h-1.5 w-full rounded bg-[#1B1B1B]">
+                <div className="h-full rounded bg-[#D6D6D6]" style={{ width: m.width }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "04 / RETRIEVE",
+    title: "Intelligent Retrieval & Hybrid Reranking",
+    description:
+      "Compare dense vector similarity and hybrid keyword-boosted retrieval with configurable top-K depth and optional reranking. Hydrate exact source text from MongoDB rather than relying solely on vector metadata.",
+    bullets: [
+      "Dense and hybrid retrieval modes",
+      "Configurable top-K & rerank cutoff",
+      "Metadata filtering & tenant scoping",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Retrieval comparison</span>
+          <span className="font-mono text-[9.5px] text-[#777777]">SAME QUERY</span>
+        </div>
+        <div className="mb-3 rounded border border-[#292929] bg-[#101010] px-3 py-2 text-[11px] text-[#F4F4F4]">
+          “How do I rotate an API key?”
+        </div>
+        <div className="grid grid-cols-2 gap-3 font-mono text-[10px]">
+          <div className="rounded border border-[#202020] bg-[#101010] p-3 text-[#777777]">
+            <div className="mb-2 text-[#A2A2A2]">BASELINE</div>
+            <div>01 Access roles</div>
+            <div>02 Credential overview</div>
+            <div>03 Rotate an API key</div>
+          </div>
+          <div className="rounded border border-[#4A4A4A] bg-[#141414] p-3 text-[#F4F4F4]">
+            <div className="mb-2">OPTIMIZED</div>
+            <div>01 Rotate an API key</div>
+            <div>02 API key lifecycle</div>
+            <div>03 Revocation guide</div>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "05 / EVALUATE",
+    title: "Automated Evaluation & Metric Separation",
+    description:
+      "Auto-generate grounded evaluation suites from indexed chunks and measure deterministic IR metrics (Recall@K, Precision@K, MRR, NDCG) separately from model-based quality estimates.",
+    bullets: [
+      "Deterministic IR calculations",
+      "Model-based relevance & faithfulness flags",
+      "Inspectable per-case evidence traces",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Evaluation report</span>
+          <span className="rounded border border-[#4A4A4A] px-2 py-0.5 font-mono text-[9px] text-[#F4F4F4]">
+            PASS
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            ["Recall@K", "92.4%", "DETERMINISTIC"],
+            ["MRR", "0.89", "DETERMINISTIC"],
+            ["Faithfulness", "0.94", "MODEL-BASED"],
+          ].map(([k, v, tag]) => (
+            <div key={k} className="rounded border border-[#292929] bg-[#101010] p-3">
+              <div className="text-[10px] text-[#777777]">{k}</div>
+              <div className="mt-1 text-[20px] font-medium text-[#F4F4F4]">{v}</div>
+              <div className="mt-1 font-mono text-[8px] text-[#666666]">{tag}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "06 / COMPARE",
+    title: "Experiment Tracking & Controlled Optimization",
+    description:
+      "Run multi-candidate experiments against a shared evaluation dataset, compare side-by-side quality and latency deltas, and promote winning configurations into versioned pipelines.",
+    bullets: [
+      "Pinned baselines & delta tracking",
+      "Configurable experiment budgets",
+      "One-click winner promotion",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Experiment history</span>
+          <span className="font-mono text-[9.5px] text-[#777777]">TRACKED RUNS</span>
+        </div>
+        <svg viewBox="0 0 420 110" className="h-[110px] w-full">
+          {[22, 50, 78, 100].map((y) => (
+            <line key={y} x1="0" y1={y} x2="420" y2={y} stroke="#202020" strokeWidth="1" />
+          ))}
+          <polyline points="20,86 110,72 200,56 290,42 390,26" fill="none" stroke="#F4F4F4" strokeWidth="1.8" />
+          {[
+            [20, 86],
+            [110, 72],
+            [200, 56],
+            [290, 42],
+            [390, 26],
+          ].map(([x, y], idx) => (
+            <circle key={idx} cx={x} cy={y} r="3" fill="#F4F4F4" />
+          ))}
+        </svg>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "07 / DIAGNOSE",
+    title: "Query Trace & Failure Diagnosis",
+    description:
+      "Every Playground, hosted chatbot, and API query records a structured trace: original query, embedding status, retrieved candidates, scores, reranking order, context preview, citations, latency, and token usage.",
+    bullets: [
+      "Stage-by-stage query trace inspector",
+      "Prompt-injection delimited context",
+      "Inline [n] citation mapping to chunks",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Trace Inspector</span>
+          <span className="font-mono text-[9.5px] text-[#777777]">TRACE LOG</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2 font-mono text-[9.5px]">
+          {[
+            ["01 / EMBED", "Query embedded"],
+            ["02 / RETRIEVE", "Top-K scored"],
+            ["03 / GENERATE", "Grounded answer"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded border border-[#292929] bg-[#101010] p-2.5">
+              <div className="text-[#777777]">{k}</div>
+              <div className="mt-1 text-[#F4F4F4]">{v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "08 / INDEX",
+    title: "Incremental Document Updates & Diffing",
+    description:
+      "Cryptographic SHA-256 file and section content hashes detect unchanged documents instantly. Updated files re-embed only modified chunks when pipeline fingerprints match, then atomically swap the active version.",
+    bullets: [
+      "SHA-256 duplicate & change detection",
+      "Section & chunk hash reuse",
+      "Atomic version switch & obsolete cleanup",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Index activity</span>
+          <span className="font-mono text-[9.5px] text-[#F4F4F4]">SYNC COMPLETE</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2 font-mono">
+          {[
+            ["02", "REUSED"],
+            ["01", "ADDED"],
+            ["01", "REMOVED"],
+          ].map(([n, l]) => (
+            <div key={l} className="rounded border border-[#292929] bg-[#101010] p-3 text-center">
+              <div className="text-[20px] font-medium text-[#F4F4F4]">{n}</div>
+              <div className="text-[9px] text-[#777777]">{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "09 / VERSION",
+    title: "Pipeline Versioning & Rollback",
+    description:
+      "Every generated, manually edited, or promoted pipeline configuration is stored as an immutable version linked to its evaluation snapshot. Roll back cleanly at any time.",
+    bullets: [
+      "Clear draft / evaluated / active lifecycle",
+      "Evaluation metrics attached to versions",
+      "Instant rollback without re-ingestion",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Pipeline versions</span>
+          <span className="font-mono text-[9.5px] text-[#777777]">RELEASE HISTORY</span>
+        </div>
+        <div className="space-y-2 font-mono text-[10px]">
+          {[
+            ["v04", "Hybrid + rerank", "LIVE"],
+            ["v03", "Hybrid search", "ROLL BACK"],
+            ["v02", "Dense retrieval", "ARCHIVED"],
+          ].map(([v, label, state]) => (
+            <div key={v} className="flex items-center justify-between rounded border border-[#292929] bg-[#101010] px-3 py-2">
+              <span>
+                <span className="mr-3 text-[#777777]">{v}</span>
+                <span className="text-[#F4F4F4]">{label}</span>
+              </span>
+              <span className={state === "LIVE" ? "text-[#F4F4F4]" : "text-[#777777]"}>{state}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    eyebrow: "10 / DEPLOY",
+    title: "Hosted Chatbots, APIs & Monitoring",
+    description:
+      "Publish any pipeline version as a hosted chatbot URL with backend-enforced access controls (private, shareable, password-protected, or public) and an authenticated POST /v1/query REST API.",
+    bullets: [
+      "Hashed API keys shown once on creation",
+      "Per-key and per-deployment rate limits",
+      "Live query logs, latency P50/P95 & feedback",
+    ],
+    card: (
+      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
+          <span className="text-[12px] font-medium text-[#F4F4F4]">Deploy pipeline</span>
+          <span className="font-mono text-[9.5px] text-[#F4F4F4]">● LIVE</span>
+        </div>
+        <div className="rounded border border-[#292929] bg-[#101010] p-3 font-mono text-[10px] text-[#A2A2A2]">
+          <div className="mb-1 text-[#777777]">API ENDPOINT</div>
+          <div className="text-[#F4F4F4]">POST &nbsp;/v1/query</div>
+        </div>
+        <div className="mt-3 flex justify-between font-mono text-[9.5px] text-[#777777]">
+          <span>HOSTED CHATBOT | API</span>
+          <span>RATE LIMITED</span>
+        </div>
+      </div>
+    ),
+  },
+];
+
+export default function FeaturesPage() {
+  return (
+    <div className="min-h-screen bg-[#080808] text-[#F4F4F4]">
+      <PublicNavbar />
+
+      <main className="mx-auto max-w-[1440px]">
+        <section className="px-6 pt-16 pb-12 lg:px-[120px] lg:pt-[86px]">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="h-[6px] w-[6px] bg-[#F4F4F4]" />
+                <span className="font-mono text-[11px] tracking-[1.4px] text-[#A2A2A2]">
+                  PLATFORM CAPABILITIES
+                </span>
+              </div>
+              <h1 className="max-w-[580px] text-[42px] font-medium leading-[1.04] tracking-[-2.5px] text-[#F4F4F4] sm:text-[56px]">
+                Everything required to engineer better RAG systems.
+              </h1>
+              <p className="mt-5 max-w-[490px] text-[16px] leading-[26px] text-[#A2A2A2]">
+                RetriveOs discovers RAG architectures for your documents, evaluates
+                them on real queries, and optimizes each pipeline before you deploy.
+              </p>
+            </div>
+
+            <div className="rounded-[8px] border border-[#292929] bg-[#0B0B0B] p-5">
+              <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3 font-mono text-[10px] tracking-[1px] text-[#858585]">
+                <span>SYSTEM / LIFECYCLE</span>
+                <span>FIG. 01</span>
+              </div>
+              <div className="space-y-3 font-mono text-[9.5px] text-[#858585]">
+                {[
+                  { label: "DISCOVER", active: [1, 2] },
+                  { label: "EVALUATE", active: [2, 3, 4] },
+                  { label: "OPTIMIZE", active: [4, 5, 6] },
+                  { label: "DEPLOY", active: [6, 7, 8] },
+                ].map((row) => (
+                  <div key={row.label} className="flex items-center gap-3">
+                    <span className="w-20 shrink-0">{row.label}</span>
+                    <div className="grid flex-1 grid-cols-10 gap-1">
+                      {Array.from({ length: 10 }).map((_, i) => (
+                        <span
+                          key={i}
+                          className={`h-4 rounded-[2px] border ${
+                            row.active.includes(i)
+                              ? "border-[#F4F4F4] bg-[#D6D6D6]"
+                              : "border-[#202020] bg-[#141414]"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 flex justify-between border-t border-[#202020] pt-3 font-mono text-[9.5px] text-[#777777]">
+                <span>INPUT / DOCUMENTS</span>
+                <span>OUTPUT / PIPELINE</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-14 flex items-center justify-between border-b border-[#292929] pb-4 font-mono text-[10px] tracking-[1.2px] text-[#777777]">
+            <span>RETRIVEOS / FEATURES</span>
+            <span>{features.length} CAPABILITY GROUPS</span>
+          </div>
+        </section>
+
+        <div className="px-6 lg:px-[120px]">
+          {features.map((feat, idx) => {
+            const reversed = idx % 2 === 1;
+            return (
+              <section
+                key={feat.eyebrow}
+                className="grid items-center gap-10 border-b border-[#202020] py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"
+              >
+                <div className={reversed ? "lg:order-2" : ""}>
+                  <div className="font-mono text-[11px] tracking-[1.15px] text-[#A2A2A2]">
+                    {feat.eyebrow}
+                  </div>
+                  <h2 className="mt-3 text-[28px] font-medium leading-[1.12] tracking-[-1.2px] text-[#F4F4F4] sm:text-[36px]">
+                    {feat.title}
+                  </h2>
+                  <p className="mt-4 text-[15px] leading-[25px] text-[#A2A2A2]">
+                    {feat.description}
+                  </p>
+                  <ul className="mt-5 space-y-2">
+                    {feat.bullets.map((b) => (
+                      <li key={b} className="flex items-center gap-2.5 text-[13.5px] text-[#BDBDBD]">
+                        <Check size={14} className="shrink-0 text-[#F4F4F4]" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className={reversed ? "lg:order-1" : ""}>{feat.card}</div>
+              </section>
+            );
+          })}
+        </div>
+
+        <section className="px-6 py-24 text-center lg:px-[120px]">
+          <div className="font-mono text-[11px] tracking-[1.15px] text-[#A2A2A2]">
+            NEXT / GET STARTED
+          </div>
+          <h2 className="mx-auto mt-4 max-w-[640px] text-[34px] font-medium leading-[1.08] tracking-[-1.8px] text-[#F4F4F4] sm:text-[48px]">
+            Build your first optimized RAG pipeline.
+          </h2>
+          <div className="mt-8 flex justify-center">
+            <LinkButton href="/signup" size="lg" arrow>
+              Get Started
+            </LinkButton>
+          </div>
+        </section>
+      </main>
+
+      <PublicFooter />
+    </div>
+  );
 }

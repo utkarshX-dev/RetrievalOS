@@ -109,10 +109,19 @@ class LocalDatabaseStore:
                 self._cache[col] = []
 
     def _persist(self, collection: str) -> None:
+        import time
+        self.base_dir.mkdir(parents=True, exist_ok=True)
         p = self._path(collection)
+        payload = json.dumps(self._cache.get(collection, []), ensure_ascii=False, indent=2)
         tmp = p.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self._cache.get(collection, []), ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(tmp, p)
+        for attempt in range(5):
+            try:
+                tmp.write_text(payload, encoding="utf-8")
+                os.replace(tmp, p)
+                return
+            except PermissionError:
+                time.sleep(0.03 * (attempt + 1))
+        p.write_text(payload, encoding="utf-8")
 
     async def insert_one(self, collection: str, doc: dict[str, Any]) -> dict[str, Any]:
         async with self._lock:
@@ -211,6 +220,7 @@ class LocalDatabaseStore:
             return deleted
 
     async def save_file(self, filename: str, content: bytes, metadata: dict[str, Any] | None = None) -> tuple[str, str]:
+        self.files_dir.mkdir(parents=True, exist_ok=True)
         file_id = str(uuid4())
         safe_name = re.sub(r"[^a-zA-Z0-9._-]", "_", filename)
         path = self.files_dir / f"{file_id}_{safe_name}"

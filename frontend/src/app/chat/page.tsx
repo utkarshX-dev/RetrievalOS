@@ -5,7 +5,7 @@ import { useState } from "react";
 export default function ChatPage() {
   const [messages,setMessages]=useState<{role:"user"|"assistant";text:string}[]>([]);
   const [input,setInput]=useState("");
-  const send=()=>{if(!input.trim())return;setMessages(v=>[...v,{role:"user",text:input},{role:"assistant",text:"Mock response: configure the Groq, Gemini, and Pinecone providers to enable live retrieval."}]);setInput("")};
+  const send=()=>{if(!input.trim())return;setMessages(v=>[...v,{role:"user",text:input},{role:"assistant",text:"Mock response: configure the Groq and Pinecone providers to enable live retrieval."}]);setInput("")};
   return (
     <main className="grid min-h-screen grid-cols-[240px_1fr] bg-[#080808] text-[#f4f4f4]">
       <aside className="border-r border-[#292929] p-5"><b>RetriveOs</b><div className="mt-8 text-[11px] text-[#777]">New conversation</div></aside>

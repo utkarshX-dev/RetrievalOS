@@ -201,10 +201,19 @@ class LocalVectorStore:
             return {}
 
     def _save(self, namespace: str, data: dict[str, dict[str, Any]]) -> None:
+        import time
+        self.base_dir.mkdir(parents=True, exist_ok=True)
         p = self._ns_path(namespace)
+        payload = json.dumps(data)
         tmp = p.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data), encoding="utf-8")
-        tmp.replace(p)
+        for attempt in range(5):
+            try:
+                tmp.write_text(payload, encoding="utf-8")
+                tmp.replace(p)
+                return
+            except PermissionError:
+                time.sleep(0.03 * (attempt + 1))
+        p.write_text(payload, encoding="utf-8")
 
     def upsert(self, namespace: str, vectors: list[dict[str, Any]]) -> int:
         data = self._load(namespace)
@@ -422,22 +431,53 @@ class LLMAdapter:
         context_blocks: list[dict[str, Any]],
         user_prompt: str,
     ) -> tuple[str, int, int, str]:
-        q_terms = {w for w in re.findall(r"[a-zA-Z0-9]{3,}", query.lower()) if w not in {"what", "when", "where", "which", "how", "does", "this", "that", "with", "from", "about", "the", "and", "for", "are"}}
-        best_sentences: list[tuple[float, int, str]] = []
-        for idx, b in enumerate(context_blocks, start=1):
-            text = b["text"]
-            for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
-                clean = sent.strip()
-                if len(clean) < 20 or clean.startswith("["):
-                    continue
-                s_terms = set(re.findall(r"[a-zA-Z0-9]{3,}", clean.lower()))
-                overlap = len(q_terms & s_terms)
-                score = overlap + (b.get("rerank_score") or b.get("vector_score") or 0.0)
-                best_sentences.append((score, idx, clean[:320]))
+        stop = {
+            "what", "when", "where", "which", "how", "does", "this", "that",
+            "with", "from", "about", "the", "and", "for", "are", "many", "much",
+            "have", "has", "was", "were", "can", "will", "your", "their", "they",
+        }
 
-        best_sentences.sort(key=lambda x: x[0], reverse=True)
+        def extract_terms(txt: str) -> set[str]:
+            return {
+                w
+                for w in re.findall(r"[a-z0-9]{2,}", txt.lower())
+                if w not in stop and (len(w) >= 3 or any(ch.isdigit() for ch in w))
+            }
+
+        q_terms = extract_terms(query)
+        best_sentences: list[tuple[float, int, int, str]] = []
+        for idx, b in enumerate(context_blocks, start=1):
+            # Preserve row boundaries for SLA/table lines like "P1 — Critical ... Within 30 minutes, 24×7"
+            normalized = re.sub(r"(?<![.!?:])\n(?!\n|Q:|A:|[-*•]|#|P\d\b)", " ", b["text"])
+            parts = [
+                re.sub(r"\s+", " ", s).strip()
+                for s in re.split(r"(?<=[.!?])\s+(?!Within\b)|\n{2,}|\n(?=Q:|A:|[-*•]|P\d\b)", normalized)
+            ]
+            # Keep short "Within X" value attached to preceding table row, and stop before next P# row
+            cleaned_parts: list[str] = []
+            for p in parts:
+                if not p:
+                    continue
+                if cleaned_parts and p.lower().startswith("within ") and len(cleaned_parts[-1]) < 180 and "within " not in cleaned_parts[-1].lower():
+                    cleaned_parts[-1] = f"{cleaned_parts[-1]} — {p}"
+                else:
+                    cleaned_parts.append(p)
+
+            for clean in cleaned_parts:
+                if len(clean) < 12 or clean.startswith("["):
+                    continue
+                # Trim trailing "P2 — ..." table leak inside a P1 line if matched
+                trimmed = re.split(r"\s+(?=P[2-9]\s+[—–-])", clean)[0].strip() if re.search(r"\bP1\b", clean) else clean
+                is_bare_question = trimmed.lower().startswith("q:") and "?" in trimmed
+                s_terms = extract_terms(trimmed)
+                overlap = len(q_terms & s_terms)
+                score = overlap * 2.0 + (b.get("rerank_score") or b.get("vector_score") or 0.0) - (0.8 if is_bare_question else 0.0)
+                best_sentences.append((score, overlap, idx, trimmed[:360]))
+
+        best_sentences.sort(key=lambda x: (x[1] > 0, x[0]), reverse=True)
+        top_overlap = max((x[1] for x in best_sentences), default=0)
         top_score = max((b.get("vector_score", 0.0) for b in context_blocks), default=0.0)
-        if not best_sentences or (q_terms and max(x[0] for x in best_sentences) < 0.05 and top_score < 0.12):
+        if not best_sentences or (q_terms and top_overlap == 0 and top_score < 0.12):
             answer = (
                 "The retrieved documents do not contain strong evidence to answer this question directly.\n\n"
                 "*[Mock mode: synthesized locally without Groq API key.]*"
@@ -445,13 +485,15 @@ class LLMAdapter:
         else:
             picked = []
             seen = set()
-            for _, src_idx, sent in best_sentences:
+            for _, overlap, src_idx, sent in best_sentences:
+                if top_overlap > 0 and overlap == 0:
+                    continue
                 key = sent.lower()[:80]
                 if key in seen:
                     continue
                 seen.add(key)
                 picked.append(f"- {sent} [{src_idx}]")
-                if len(picked) >= 4:
+                if len(picked) >= 3:
                     break
             answer = (
                 "Based on the retrieved documents:\n\n"
