@@ -1,13 +1,18 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_BACKEND_ENV = Path(__file__).resolve().parents[2] / ".env"
+_ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(_ROOT_ENV), str(_BACKEND_ENV)),
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -39,7 +44,10 @@ class Settings(BaseSettings):
     # AI Provider credentials (supplied via backend env only)
     GROQ_API_KEY: str = ""
     PINECONE_API_KEY: str = ""
-    PINECONE_INDEX_NAME: str = "retriveos-index"
+    PINECONE_INDEX_NAME: str = Field(
+        default="retriveos-index",
+        validation_alias=AliasChoices("PINECONE_INDEX_NAME", "PINECONE_INDEX"),
+    )
 
     # Upload limits
     MAX_UPLOAD_SIZE_MB: int = 50

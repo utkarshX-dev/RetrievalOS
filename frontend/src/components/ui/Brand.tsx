@@ -11,11 +11,11 @@ export function BrandMark({ size = 26 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <path d="M13 2L24 8.2L13 14.4L2 8.2L13 2Z" fill="#F4F4F4" />
+      <path d="M13 2L24 8.2L13 14.4L2 8.2L13 2Z" fill="#FFE600" />
       <path
         d="M2 13L13 19.2L24 13M2 17.8L13 24L24 17.8"
         stroke="#F4F4F4"
-        strokeWidth="1.4"
+        strokeWidth="1.8"
         strokeLinecap="square"
         strokeLinejoin="miter"
       />
@@ -33,14 +33,18 @@ export function Brand({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center font-semibold text-[#F4F4F4] transition-opacity hover:opacity-90 ${
+      className={`group inline-flex items-center font-bold text-[#F4F4F4] transition-transform active:translate-y-[1px] ${
         size === "sm"
-          ? "gap-2 text-[16px] leading-[22px] tracking-[-0.45px]"
+          ? "gap-2 text-[16px] leading-[22px] tracking-[-0.5px]"
           : "gap-[9px] text-[22px] leading-[29px] tracking-[-0.9px]"
       }`}
     >
-      <BrandMark size={size === "sm" ? 19 : 26} />
-      <span>RetriveOs</span>
+      <span className="inline-flex items-center justify-center transition-transform duration-150 group-hover:-rotate-6 group-hover:scale-105">
+        <BrandMark size={size === "sm" ? 19 : 25} />
+      </span>
+      <span>
+        Retrive<span className="text-[#FFE600]">Os</span>
+      </span>
     </Link>
   );
 }

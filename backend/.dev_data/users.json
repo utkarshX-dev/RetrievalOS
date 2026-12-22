@@ -1,29 +1,11 @@
 [
   {
-    "id": "8280517f-91f5-406e-baef-1df57343fa13",
-    "email": "alice@test.io",
-    "name": "Alice Dev",
-    "password_hash": "pbkdf2_sha256$120000$00a50de025abca243c85244381c6d6a0$5dadceb1e5ff40718042bda736ec89d2ac3352ffdd9fbfbb51d8a1b488aadb2b",
-    "role": "owner",
-    "default_workspace_id": "2bbb6454-ecdf-497f-b1b9-f60a2015651c",
-    "created_at": "2026-12-21T16:57:13.978772+00:00"
-  },
-  {
-    "id": "5642dad3-c44f-4058-85a9-4bb6b6660d61",
-    "email": "bob@test.io",
-    "name": "Bob Dev",
-    "password_hash": "pbkdf2_sha256$120000$a16e85b359741e63c44e4f71051090f6$9c15174378cf8c0a7abe7f0d792fb810f59325a028265219d8b3deb43f094603",
-    "role": "owner",
-    "default_workspace_id": "05048b46-62ea-4b4f-a1e7-87272ad19860",
-    "created_at": "2026-12-21T16:57:14.046736+00:00"
-  },
-  {
-    "id": "02809c01-119a-4db2-9673-be89286bba47",
+    "id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
     "email": "demo@retriveos.dev",
     "name": "Demo Engineer",
-    "password_hash": "pbkdf2_sha256$120000$aa4e03ec0d2261049fb5c3414b0c7f41$00a2180cf7fffcf9c75dcfe9c6db9447c8a4972859ccf900a3e9ba16d2d6421b",
+    "password_hash": "pbkdf2_sha256$120000$205c5b1197ad58f2e52dec8d6e58db91$8daacdff02c586f6f72791347df5e25d275c0ee93a0aaeb139184fae3af0cc65",
     "role": "owner",
-    "default_workspace_id": "a6ddb45f-863b-419f-af6b-6da0f5377beb",
-    "created_at": "2026-12-21T17:08:09.935549+00:00"
+    "default_workspace_id": "614b9fa0-ecdd-442e-83cb-d3dcc2c77d92",
+    "created_at": "2026-12-22T05:25:09.709366+00:00"
   }
 ]

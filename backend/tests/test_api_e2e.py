@@ -9,21 +9,34 @@ import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
-from app.core.storage import db
+from app.core.storage import LocalDatabaseStore, db
 from app.main import app
+from app.rag.providers import LocalVectorStore, vector_adapter
 
 
 @pytest_asyncio.fixture(scope="module", loop_scope="module")
-async def client():
-    # Clean isolated local dev data before test module
-    dev_dir = Path(__file__).resolve().parents[1] / ".dev_data"
-    if dev_dir.exists():
-        shutil.rmtree(dev_dir, ignore_errors=True)
-    await db.connect()
+async def client(tmp_path_factory):
+    # Isolate pytest completely from backend/.dev_data so local dev data is never wiped
+    tmp_dir = tmp_path_factory.mktemp("retriveos_test_db")
+    prev_local = db.local
+    prev_mode = db.storage_mode
+    prev_vec = vector_adapter.local
+
+    db.mongo_client = None
+    db.mongo_db = None
+    db.gridfs = None
+    db.local = LocalDatabaseStore(tmp_dir)
+    db.storage_mode = "local_dev_fallback"
+    vector_adapter.local = LocalVectorStore(tmp_dir / "vectors")
+
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         yield ac
-    await db.disconnect()
+
+    db.local = prev_local
+    db.storage_mode = prev_mode
+    vector_adapter.local = prev_vec
+    shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 @pytest.mark.asyncio(loop_scope="module")

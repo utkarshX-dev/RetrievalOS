@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { api, setStoredToken } from "@/lib/api";
+import { SoundProvider } from "@/components/ui/SoundProvider";
 import type { User, Workspace } from "@/types";
 
 interface AuthContextValue {
@@ -69,20 +70,23 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     refreshUser();
   }, [refreshUser]);
 
-  const login = useCallback(async (email: string, password: string) => {
-    const res = await api<{
-      access_token: string;
-      user: User;
-      workspaces: Workspace[];
-    }>("/api/v1/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ email, password }),
-    });
-    setStoredToken(res.access_token);
-    setUser(res.user);
-    setWorkspaces(res.workspaces ?? []);
-    queryClient.clear();
-  }, [queryClient]);
+  const login = useCallback(
+    async (email: string, password: string) => {
+      const res = await api<{
+        access_token: string;
+        user: User;
+        workspaces: Workspace[];
+      }>("/api/v1/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      });
+      setStoredToken(res.access_token);
+      setUser(res.user);
+      setWorkspaces(res.workspaces ?? []);
+      queryClient.clear();
+    },
+    [queryClient]
+  );
 
   const signup = useCallback(
     async (name: string, email: string, password: string) => {
@@ -116,33 +120,37 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthContext.Provider
-        value={{
-          user,
-          workspace: workspaces[0] ?? null,
-          workspaces,
-          loading,
-          login,
-          signup,
-          logout,
-          refreshUser,
-        }}
-      >
-        {children}
-        <Toaster
-          theme="dark"
-          position="bottom-right"
-          toastOptions={{
-            style: {
-              background: "#141414",
-              border: "1px solid #292929",
-              color: "#f4f4f4",
-              fontSize: "13px",
-              borderRadius: "6px",
-            },
+      <SoundProvider>
+        <AuthContext.Provider
+          value={{
+            user,
+            workspace: workspaces[0] ?? null,
+            workspaces,
+            loading,
+            login,
+            signup,
+            logout,
+            refreshUser,
           }}
-        />
-      </AuthContext.Provider>
+        >
+          {children}
+          <Toaster
+            theme="dark"
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: "#121212",
+                border: "2px solid #FFE600",
+                color: "#f4f4f4",
+                fontSize: "13px",
+                fontFamily: "var(--font-jetbrains-mono), monospace",
+                borderRadius: "2px",
+                boxShadow: "4px 4px 0px #000000",
+              },
+            }}
+          />
+        </AuthContext.Provider>
+      </SoundProvider>
     </QueryClientProvider>
   );
 }

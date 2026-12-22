@@ -1,23 +1,9 @@
 [
   {
-    "id": "2b1ac7cc-1f4e-41a5-a2e3-05c00df9ff7f",
-    "workspace_id": "2bbb6454-ecdf-497f-b1b9-f60a2015651c",
-    "user_id": "8280517f-91f5-406e-baef-1df57343fa13",
+    "id": "15b5a1cd-ca25-4968-a7a3-ddec162dda3f",
+    "workspace_id": "614b9fa0-ecdd-442e-83cb-d3dcc2c77d92",
+    "user_id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
     "role": "owner",
-    "created_at": "2026-12-21T16:57:13.978772+00:00"
-  },
-  {
-    "id": "e0a78485-2fd9-4f0e-8edb-e06da6ab0ae0",
-    "workspace_id": "05048b46-62ea-4b4f-a1e7-87272ad19860",
-    "user_id": "5642dad3-c44f-4058-85a9-4bb6b6660d61",
-    "role": "owner",
-    "created_at": "2026-12-21T16:57:14.046736+00:00"
-  },
-  {
-    "id": "e5e040a2-246d-4e1c-b176-a0b120bf13d5",
-    "workspace_id": "a6ddb45f-863b-419f-af6b-6da0f5377beb",
-    "user_id": "02809c01-119a-4db2-9673-be89286bba47",
-    "role": "owner",
-    "created_at": "2026-12-21T17:08:09.935549+00:00"
+    "created_at": "2026-12-22T05:25:09.709366+00:00"
   }
 ]

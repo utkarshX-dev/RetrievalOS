@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/providers";
 
-const inter = Inter({
-  variable: "--font-inter",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "RetriveOs — Autonomous RAG Engineering Platform",
   description:
-    "Your Data. Your RAG. Engineered Autonomously. Build, evaluate, optimize, and deploy production-ready RAG pipelines from your documents.",
+    "Your Data. Our RAG. Engineered Autonomously. Build, evaluate, optimize, and deploy production-ready RAG pipelines from your documents.",
 };
 
 export default function RootLayout({
@@ -29,9 +29,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${ibmPlexMono.variable} dark h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#080808] text-[#f4f4f4] font-sans">
+      <body className="min-h-full flex flex-col bg-[#080808] text-[#f4f4f4] font-sans selection:bg-[#FFE600] selection:text-[#080808]">
         <Providers>{children}</Providers>
       </body>
     </html>

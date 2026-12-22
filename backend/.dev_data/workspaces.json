@@ -1,23 +1,9 @@
 [
   {
-    "id": "2bbb6454-ecdf-497f-b1b9-f60a2015651c",
-    "name": "Alice's Workspace",
-    "slug": "alice-s-workspace-2bbb64",
-    "owner_id": "8280517f-91f5-406e-baef-1df57343fa13",
-    "created_at": "2026-12-21T16:57:13.978772+00:00"
-  },
-  {
-    "id": "05048b46-62ea-4b4f-a1e7-87272ad19860",
-    "name": "Bob's Workspace",
-    "slug": "bob-s-workspace-05048b",
-    "owner_id": "5642dad3-c44f-4058-85a9-4bb6b6660d61",
-    "created_at": "2026-12-21T16:57:14.046736+00:00"
-  },
-  {
-    "id": "a6ddb45f-863b-419f-af6b-6da0f5377beb",
+    "id": "614b9fa0-ecdd-442e-83cb-d3dcc2c77d92",
     "name": "RetriveOs Demo Workspace",
-    "slug": "retriveos-demo-a6ddb4",
-    "owner_id": "02809c01-119a-4db2-9673-be89286bba47",
-    "created_at": "2026-12-21T17:08:09.935549+00:00"
+    "slug": "retriveos-demo-614b9f",
+    "owner_id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
+    "created_at": "2026-12-22T05:25:09.709366+00:00"
   }
 ]

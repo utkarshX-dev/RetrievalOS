@@ -50,19 +50,20 @@ function LoginFormInner() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[#080808] px-4 text-[#F4F4F4]">
+    <main className="brutal-grid-bg flex min-h-screen flex-col items-center justify-center bg-[#080808] px-4 py-12 text-[#F4F4F4]">
       <div className="mb-8">
         <Brand href="/" />
       </div>
-      <div className="w-full max-w-[390px] rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-7">
+      <div className="w-full max-w-[410px] rounded-[2px] border-2 border-[#F4F4F4] bg-[#0D0D0D] p-7 shadow-[8px_8px_0px_#FFE600]">
         <div className="mb-6">
-          <div className="font-mono text-[10px] tracking-[1.2px] text-[#858585]">
+          <div className="inline-flex items-center gap-2 font-mono text-[10px] font-bold tracking-[1.2px] text-[#FFE600]">
+            <span className="h-1.5 w-1.5 bg-[#FFE600]" />
             AUTHENTICATION
           </div>
-          <h1 className="mt-2 text-[24px] font-medium tracking-[-0.7px] text-[#F4F4F4]">
+          <h1 className="mt-2 text-[26px] font-bold tracking-[-0.7px] text-[#F4F4F4]">
             Log in to RetriveOs
           </h1>
-          <p className="mt-1 text-[13px] text-[#777777]">
+          <p className="mt-1 text-[13px] text-[#9A9A9A]">
             Access your RAG engineering workspace.
           </p>
         </div>
@@ -112,7 +113,7 @@ function LoginFormInner() {
             <button
               type="button"
               onClick={fillDemo}
-              className="rounded border border-[#353535] bg-[#141414] px-2 py-0.5 font-mono text-[10px] text-[#F4F4F4] transition-colors hover:border-[#555555] hover:bg-[#1B1B1B]"
+              className="rounded-[2px] border-2 border-[#FFE600] bg-[#FFE600] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#080808] shadow-[2px_2px_0px_#F4F4F4] brutal-press active:translate-x-[1px] active:translate-y-[1px]"
             >
               Fill credentials
             </button>

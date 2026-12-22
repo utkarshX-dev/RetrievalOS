@@ -447,8 +447,10 @@ class LLMAdapter:
         q_terms = extract_terms(query)
         best_sentences: list[tuple[float, int, int, str]] = []
         for idx, b in enumerate(context_blocks, start=1):
+            # Strip leading [heading_path] bracket line so it never swallows the first body sentence
+            body = re.sub(r"^\[[^\]]+\]\s*\n?", "", b["text"].strip())
             # Preserve row boundaries for SLA/table lines like "P1 — Critical ... Within 30 minutes, 24×7"
-            normalized = re.sub(r"(?<![.!?:])\n(?!\n|Q:|A:|[-*•]|#|P\d\b)", " ", b["text"])
+            normalized = re.sub(r"(?<![.!?:])\n(?!\n|Q:|A:|[-*•]|#|P\d\b)", " ", body)
             parts = [
                 re.sub(r"\s+", " ", s).strip()
                 for s in re.split(r"(?<=[.!?])\s+(?!Within\b)|\n{2,}|\n(?=Q:|A:|[-*•]|P\d\b)", normalized)

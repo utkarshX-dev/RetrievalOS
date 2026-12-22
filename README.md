@@ -1,6 +1,6 @@
 # RetriveOs — Autonomous RAG Engineering Platform
 
-**"Your Data. Your RAG. Engineered Autonomously."**
+**"Your Data. Our RAG. Engineered Autonomously."**
 
 RetriveOs is a full-stack Autonomous RAG Engineering Platform built with **Next.js (App Router + TypeScript + Tailwind CSS)** and **FastAPI (Python + MongoDB/GridFS + Pinecone + Groq)**.
 
@@ -27,11 +27,34 @@ It goes far beyond a document chatbot: it ingests and analyzes documents, coordi
 
 ---
 
-## Quick Start (Zero API Keys Required)
+## Quick Start (Native — No Docker)
 
 RetriveOs starts automatically in **MOCK MODE** when provider API keys are absent, using deterministic local embeddings, persistent vector search, and grounded answer extraction.
 
-### 1. Backend
+### One-Command Start
+
+Run both **backend + frontend** together in one terminal (cross-platform, no Docker):
+
+```bash
+node start.js
+```
+
+Flags:
+
+```bash
+node start.js --open       # Open http://localhost:3000 automatically
+node start.js --restart    # Stop existing listeners on 8000/3000 and relaunch
+```
+
+Or on Windows, double-click [`start.bat`](start.bat) / run [`start.ps1`](start.ps1):
+
+```powershell
+.\start.ps1
+```
+
+### Manual Start
+
+#### 1. Backend
 
 ```bash
 cd backend
@@ -40,7 +63,7 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Frontend
+#### 2. Frontend
 
 ```bash
 cd frontend

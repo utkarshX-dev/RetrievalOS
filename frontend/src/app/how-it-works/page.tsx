@@ -1,6 +1,9 @@
 import PublicNavbar from "@/components/layout/PublicNavbar";
 import PublicFooter from "@/components/layout/PublicFooter";
-import { LinkButton } from "@/components/ui/primitives";
+import { Eyebrow, LinkButton } from "@/components/ui/primitives";
+import { ScrollProgress } from "@/components/aceternity/ScrollProgress";
+import { TracingBeam } from "@/components/aceternity/TracingBeam";
+import { BrutalReveal } from "@/components/aceternity/MotionPrimitives";
 
 const lifecycle = [
   {
@@ -72,20 +75,19 @@ const lifecycle = [
 export default function HowItWorksPage() {
   return (
     <div className="min-h-screen bg-[#080808] text-[#F4F4F4]">
+      <ScrollProgress />
       <PublicNavbar />
 
-      <main className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[120px] lg:py-24">
-        <div className="max-w-[740px]">
-          <div className="mb-4 flex items-center gap-2.5">
-            <span className="h-[6px] w-[6px] bg-[#F4F4F4]" />
-            <span className="font-mono text-[11px] tracking-[1.4px] text-[#A2A2A2]">
-              ENGINEERING LIFECYCLE
-            </span>
+      <main className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[104px] lg:py-24">
+        <div className="max-w-[760px]">
+          <div className="mb-4">
+            <Eyebrow>ENGINEERING LIFECYCLE</Eyebrow>
           </div>
-          <h1 className="text-[40px] font-medium leading-[1.06] tracking-[-2.2px] text-[#F4F4F4] sm:text-[54px]">
-            How RetriveOs engineers production RAG pipelines.
+          <h1 className="text-[40px] font-bold leading-[1.04] tracking-[-0.04em] text-[#F4F4F4] sm:text-[54px]">
+            How RetriveOs engineers{" "}
+            <span className="highlighter-mark">production</span> RAG pipelines.
           </h1>
-          <p className="mt-5 text-[16px] leading-[26px] text-[#A2A2A2]">
+          <p className="mt-5 text-[16px] leading-[1.6] text-[#B0B0B0]">
             A hybrid of deterministic systems engineering and specialized AI agents —
             every recommendation is schema-validated, versioned, and verified with
             measurable evaluation runs.
@@ -93,8 +95,8 @@ export default function HowItWorksPage() {
         </div>
 
         {/* Architecture Flow Diagram */}
-        <div className="mt-14 overflow-x-auto rounded-[8px] border border-[#292929] bg-[#0B0B0B] p-6">
-          <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[1.2px] text-[#858585]">
+        <div className="mt-14 overflow-x-auto rounded-[2px] border-2 border-[#353535] bg-[#0B0B0B] p-6 shadow-[6px_6px_0px_#FFE600]">
+          <div className="mb-4 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#FFE600]">
             <span>END-TO-END RAG PIPELINE ARCHITECTURE</span>
             <span>FIG. 03</span>
           </div>
@@ -107,45 +109,52 @@ export default function HowItWorksPage() {
               { step: "RETRIEVE", title: "Hybrid + Rerank", sub: "MongoDB hydrate" },
               { step: "SERVE", title: "Groq LLM + Cite", sub: "Chat / API / Eval" },
             ].map((node, i) => (
-              <div key={node.step} className="relative rounded-[6px] border border-[#292929] bg-[#101010] p-3.5">
-                <div className="text-[#777777]">0{i + 1} / {node.step}</div>
-                <div className="mt-2 font-sans text-[13px] font-medium text-[#F4F4F4]">{node.title}</div>
-                <div className="mt-1 text-[#858585]">{node.sub}</div>
+              <div key={node.step} className="relative rounded-[2px] border-2 border-[#2E2E2E] bg-[#121212] p-3.5 brutal-card-hover">
+                <div className="text-[#FFE600] font-bold">0{i + 1} / {node.step}</div>
+                <div className="mt-2 font-sans text-[13px] font-bold text-[#F4F4F4]">{node.title}</div>
+                <div className="mt-1 text-[#9A9A9A]">{node.sub}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* 8 Stages */}
-        <div className="mt-16 border-t border-[#292929]">
-          {lifecycle.map((item) => (
-            <section
-              key={item.id}
-              id={item.id}
-              className="grid gap-4 border-b border-[#202020] py-10 lg:grid-cols-[80px_280px_1fr] lg:gap-8"
-            >
-              <div className="font-mono text-[12px] text-[#777777]">{item.num}</div>
-              <div>
-                <h2 className="text-[20px] font-medium tracking-[-0.4px] text-[#F4F4F4]">
-                  {item.title}
-                </h2>
-                <div className="mt-1.5 font-mono text-[10px] tracking-[0.5px] uppercase text-[#858585]">
-                  {item.owner}
-                </div>
-              </div>
-              <p className="text-[15px] leading-[25px] text-[#A2A2A2]">
-                {item.description}
-              </p>
-            </section>
-          ))}
+        {/* 8 Stages with Aceternity TracingBeam */}
+        <div className="mt-16">
+          <TracingBeam>
+            <div className="space-y-4">
+              {lifecycle.map((item, i) => (
+                <BrutalReveal key={item.id} delay={i * 0.03}>
+                  <section
+                    id={item.id}
+                    className="grid gap-4 rounded-[2px] border-2 border-[#2E2E2E] bg-[#0E0E0E] p-6 lg:grid-cols-[72px_280px_1fr] lg:gap-8 brutal-card-hover"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-[2px] border-2 border-[#FFE600] bg-[#FFE600] font-mono text-[12px] font-bold text-[#080808]">
+                      {item.num}
+                    </div>
+                    <div>
+                      <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#F4F4F4]">
+                        {item.title}
+                      </h2>
+                      <div className="mt-1.5 font-mono text-[10px] font-semibold tracking-[0.5px] uppercase text-[#39FF88]">
+                        {item.owner}
+                      </div>
+                    </div>
+                    <p className="text-[14.5px] leading-[1.6] text-[#B0B0B0]">
+                      {item.description}
+                    </p>
+                  </section>
+                </BrutalReveal>
+              ))}
+            </div>
+          </TracingBeam>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-8">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[2px] border-2 border-[#FFE600] bg-[#0F0F0F] p-8 shadow-[8px_8px_0px_#FFE600]">
           <div>
-            <h2 className="text-[24px] font-medium tracking-[-0.8px] text-[#F4F4F4]">
+            <h2 className="text-[24px] font-bold tracking-[-0.03em] text-[#F4F4F4]">
               Ready to build your first pipeline?
             </h2>
-            <p className="mt-1.5 text-[14px] text-[#A2A2A2]">
+            <p className="mt-1.5 text-[14px] text-[#B0B0B0]">
               Runs immediately in development mock mode with zero external API keys required.
             </p>
           </div>
