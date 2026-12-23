@@ -7,6 +7,7 @@ from typing import Any
 from uuid import uuid4
 
 from app.config.settings import get_settings
+from app.core.cache import cache
 from app.core.storage import db, utc_now_iso
 from app.rag.providers import embedding_adapter, llm_adapter, vector_adapter
 
@@ -60,7 +61,7 @@ async def get_active_pipeline_config(project: dict[str, Any]) -> tuple[dict[str,
         "reranking_enabled": True,
         "rerank_top_n": 4,
         "metadata_filters": {},
-        "llm_model": project.get("llm_model", "llama-3.3-70b-versatile"),
+        "llm_model": project.get("llm_model", "openai/gpt-oss-120b"),
         "temperature": 0.1,
         "max_tokens": 700,
     }
@@ -106,6 +107,64 @@ async def execute_rag_query(
             emb_dims = indexed_dims
             emb_model = sample_chunk.get("embedding_model", emb_model)
 
+    # Optional Upstash Redis query cache (skipped for override experiments/evals so benchmarks stay exact)
+    cache_key: str | None = None
+    if cache.is_configured and not config_override and log_query:
+        epoch = await cache.get_project_epoch(project["id"])
+        cfg_sig = f"{emb_model}:{emb_dims}:{retrieval_strategy}:{top_k}:{rerank_enabled}:{rerank_top_n}:{cfg.get('llm_model', '')}"
+        cache_key = cache.build_query_cache_key(
+            project_id=project["id"],
+            epoch=epoch,
+            pipeline_version_id=vid,
+            query=query,
+            config_signature=cfg_sig,
+        )
+        cached = await cache.get_json(cache_key)
+        if cached:
+            latency_ms = max(1, int(round((time.perf_counter() - t0) * 1000)))
+            cached_trace = {
+                **cached,
+                "query_id": query_id,
+                "latency_ms": latency_ms,
+                "cache_hit": True,
+            }
+            await db.insert_one(
+                "query_logs",
+                {
+                    "id": query_id,
+                    "project_id": project["id"],
+                    "deployment_id": deployment_id,
+                    "source": source,
+                    "query": query,
+                    "answer_preview": cached_trace["answer"][:220],
+                    "status": "SUCCESS" if cached_trace.get("grounded") else "UNANSWERED",
+                    "latency_ms": latency_ms,
+                    "tokens_used": 0,
+                    "estimated_cost_usd": 0.0,
+                    "pipeline_version_id": vid,
+                    "pipeline_label": vlabel,
+                    "retrieved_docs": sorted({c["document_name"] for c in cached_trace.get("retrieved_candidates", [])}),
+                    "feedback": None,
+                    "error": None,
+                    "trace": cached_trace,
+                    "created_at": utc_now_iso(),
+                },
+            )
+            await db.update_one(
+                "projects",
+                {"id": project["id"]},
+                {"query_count": int(project.get("query_count", 0)) + 1, "updated_at": utc_now_iso()},
+            )
+            if deployment_id:
+                dep = await db.find_one("deployments", {"id": deployment_id})
+                if dep:
+                    await db.update_one(
+                        "deployments",
+                        {"id": deployment_id},
+                        {"total_queries": int(dep.get("total_queries", 0)) + 1, "updated_at": utc_now_iso()},
+                    )
+            return cached_trace
+
     # Step 1: Embed query
     q_vecs, emb_mode = await embedding_adapter.embed_texts(
         [query],
@@ -122,7 +181,13 @@ async def execute_rag_query(
             filter_meta[fk] = fv
 
     fetch_k = top_k * 2 if retrieval_strategy == "hybrid" or rerank_enabled else top_k
-    matches, vec_mode = await vector_adapter.query(namespace, q_vec, top_k=fetch_k, filter_meta=filter_meta)
+    matches, vec_mode = await vector_adapter.query(
+        namespace,
+        q_vec,
+        top_k=fetch_k,
+        filter_meta=filter_meta,
+        query_text=query,
+    )
 
     # Step 3: Hydrate chunk text from MongoDB / storage (Pinecone never sole source of truth)
     candidates: list[dict[str, Any]] = []
@@ -130,6 +195,9 @@ async def execute_rag_query(
     for m in matches:
         chunk_id = m.get("metadata", {}).get("chunk_id") or m["id"]
         chunk = await db.find_one("chunks", {"id": chunk_id, "project_id": project["id"], "is_active": True})
+        if not chunk:
+            # Fallback lookup by vector_id for schema-based document indexes returning _id
+            chunk = await db.find_one("chunks", {"vector_id": m["id"], "project_id": project["id"], "is_active": True})
         if not chunk:
             continue
         doc_id = chunk["document_id"]
@@ -180,10 +248,15 @@ async def execute_rag_query(
         selected = candidates[:top_k]
 
     # Step 5: LLM Generation (Groq or grounded mock fallback)
+    llm_model = cfg.get("llm_model", "openai/gpt-oss-120b")
+    # Automatically map legacy unavailable model IDs to the first configured model
+    valid_llms = {m["id"] for m in settings.LLM_MODELS}
+    if llm_model not in valid_llms:
+        llm_model = settings.LLM_MODELS[0]["id"]
     answer, prompt_tokens, completion_tokens, llm_mode = await llm_adapter.generate(
         query=query,
         context_blocks=selected,
-        model=cfg.get("llm_model", "llama-3.3-70b-versatile"),
+        model=llm_model,
         temperature=float(cfg.get("temperature", 0.1)),
         max_tokens=int(cfg.get("max_tokens", 700)),
         system_instructions=cfg.get("system_instructions"),
@@ -191,7 +264,7 @@ async def execute_rag_query(
 
     latency_ms = int(round((time.perf_counter() - t0) * 1000))
     total_tokens = prompt_tokens + completion_tokens
-    cost_in, cost_out = settings.get_llm_pricing(cfg.get("llm_model", "llama-3.3-70b-versatile"))
+    cost_in, cost_out = settings.get_llm_pricing(llm_model)
     est_cost = round((prompt_tokens / 1_000_000) * cost_in + (completion_tokens / 1_000_000) * cost_out, 6)
 
     citations = [
@@ -229,7 +302,11 @@ async def execute_rag_query(
         "estimated_cost_usd": est_cost,
         "grounded": grounded,
         "mode": effective_mode,
+        "cache_hit": False,
     }
+
+    if cache_key and cache.is_configured and selected:
+        await cache.set_json(cache_key, trace, ttl_seconds=settings.QUERY_CACHE_TTL_SECONDS)
 
     if log_query:
         await db.insert_one(

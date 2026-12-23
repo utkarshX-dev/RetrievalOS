@@ -36,10 +36,13 @@ class Settings(BaseSettings):
     COOKIE_SECURE: bool = False
     COOKIE_SAMESITE: Literal["lax", "strict", "none"] = "lax"
 
-    # MongoDB & Redis
+    # MongoDB & Redis / Upstash Cache
     MONGODB_URI: str = "mongodb://localhost:27017"
     DATABASE_NAME: str = "retriveos"
     REDIS_URL: str = ""
+    UPSTASH_REDIS_REST_URL: str = ""
+    UPSTASH_REDIS_REST_TOKEN: str = ""
+    QUERY_CACHE_TTL_SECONDS: int = 300
 
     # AI Provider credentials (supplied via backend env only)
     GROQ_API_KEY: str = ""
@@ -60,10 +63,9 @@ class Settings(BaseSettings):
 
     # Configurable model catalog
     LLM_MODELS: list[dict] = [
-        {"id": "llama-3.3-70b-versatile", "label": "Llama 3.3 70B Versatile", "provider": "groq", "recommended": True, "cost_in_per_1m": 0.59, "cost_out_per_1m": 0.79},
-        {"id": "llama-3.1-8b-instant", "label": "Llama 3.1 8B Instant", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.05, "cost_out_per_1m": 0.08},
-        {"id": "mixtral-8x7b-32768", "label": "Mixtral 8x7B 32K", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.24, "cost_out_per_1m": 0.24},
-        {"id": "gemma2-9b-it", "label": "Gemma 2 9B IT", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.20},
+        {"id": "openai/gpt-oss-120b", "label": "GPT-OSS 120B (Groq)", "provider": "groq", "recommended": True, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "qwen/qwen3.8-27b", "label": "Qwen 3.8 27B (Groq)", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "openai/gpt-oss-20b", "label": "GPT-OSS 20B Fast (Groq)", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.08, "cost_out_per_1m": 0.30},
     ]
 
     EMBEDDING_MODELS: list[dict] = [
@@ -96,6 +98,13 @@ class Settings(BaseSettings):
     @property
     def pinecone_configured(self) -> bool:
         return bool(self.PINECONE_API_KEY.strip() and self.PINECONE_INDEX_NAME.strip())
+
+    @property
+    def redis_configured(self) -> bool:
+        return bool(
+            (self.UPSTASH_REDIS_REST_URL.strip() and self.UPSTASH_REDIS_REST_TOKEN.strip())
+            or self.REDIS_URL.strip()
+        )
 
     @property
     def all_ai_providers_configured(self) -> bool:
@@ -145,8 +154,8 @@ class Settings(BaseSettings):
             raise RuntimeError("JWT_SECRET must be changed to a strong random value in production.")
         if not self.all_ai_providers_configured:
             warnings.append("Running AI providers in MOCK MODE because one or more API keys are not configured.")
-        if not self.REDIS_URL:
-            warnings.append("REDIS_URL not configured; using in-process background worker fallback.")
+        if not self.redis_configured:
+            warnings.append("Redis / Upstash cache not configured; query caching disabled.")
         return warnings
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 from uuid import uuid4
 
+from app.core.cache import cache
 from app.core.jobs import job_manager
 from app.core.storage import db, utc_now_iso
 from app.ingestion.chunker import chunk_sections, config_fingerprint
@@ -23,6 +24,7 @@ async def refresh_project_counts(project_id: str) -> None:
             "updated_at": utc_now_iso(),
         },
     )
+    await cache.bump_project_epoch(project_id)
 
 
 async def process_document_job(
@@ -200,11 +202,12 @@ async def process_document_job(
                 dimensions=emb_dims,
                 input_type="passage",
             )
-            for (cdoc, _), vec in zip(to_embed_outputs, embs):
+            for (cdoc, chunk_text), vec in zip(to_embed_outputs, embs):
                 vectors_to_upsert.append(
                     {
                         "id": cdoc["vector_id"],
                         "values": vec,
+                        "text": chunk_text,
                         "metadata": {
                             "project_id": project_id,
                             "document_id": document_id,

@@ -26,7 +26,7 @@ class ProjectCreate(BaseModel):
     description: str = Field(default="", max_length=1000)
     use_case: str = Field(default="Knowledge Assistant", max_length=120)
     llm_provider: str = Field(default="groq")
-    llm_model: str = Field(default="llama-3.3-70b-versatile")
+    llm_model: str = Field(default="openai/gpt-oss-120b")
     embedding_provider: str = Field(default="pinecone")
     embedding_model: str = Field(default="llama-text-embed-v2")
     embedding_dimensions: int = Field(default=1024)

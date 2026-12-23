@@ -19,7 +19,7 @@ export default function NewProjectPage() {
   });
 
   const llmModels = providers?.available_llm_models ?? [
-    { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B Versatile", provider: "groq" },
+    { id: "openai/gpt-oss-120b", label: "GPT-OSS 120B (Groq)", provider: "groq" },
   ];
   const embModels = providers?.available_embedding_models ?? [
     { id: "llama-text-embed-v2", label: "Llama Text Embed v2 (Pinecone)", provider: "pinecone", dimensions: [1024, 768, 512] },
@@ -28,7 +28,7 @@ export default function NewProjectPage() {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [useCase, setUseCase] = useState("Internal Knowledge Assistant");
-  const [llmModel, setLlmModel] = useState("llama-3.3-70b-versatile");
+  const [llmModel, setLlmModel] = useState("openai/gpt-oss-120b");
   const [embModel, setEmbModel] = useState("llama-text-embed-v2");
   const [embDims, setEmbDims] = useState(1024);
   const [qualityTarget, setQualityTarget] = useState<"balanced" | "high" | "maximum">("high");

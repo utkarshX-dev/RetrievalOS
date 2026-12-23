@@ -75,7 +75,20 @@ export async function api<T>(
     let detail = `Request failed (${response.status})`;
     try {
       const errBody = await response.json();
-      detail = errBody.detail || errBody.message || JSON.stringify(errBody);
+      if (Array.isArray(errBody.detail)) {
+        detail = errBody.detail
+          .map((e: { loc?: unknown[]; msg?: string }) => {
+            const field = Array.isArray(e.loc) ? e.loc[e.loc.length - 1] : "";
+            return field ? `${field}: ${e.msg}` : (e.msg || "Validation error");
+          })
+          .join(" · ");
+      } else if (typeof errBody.detail === "string") {
+        detail = errBody.detail;
+      } else if (errBody.message) {
+        detail = String(errBody.message);
+      } else {
+        detail = JSON.stringify(errBody);
+      }
     } catch {
       const text = await response.text();
       if (text) detail = text;

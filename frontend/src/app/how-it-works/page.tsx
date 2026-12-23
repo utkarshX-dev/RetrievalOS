@@ -98,7 +98,6 @@ export default function HowItWorksPage() {
         <div className="mt-14 overflow-x-auto rounded-[2px] border-2 border-[#353535] bg-[#0B0B0B] p-6 shadow-[6px_6px_0px_#FFE600]">
           <div className="mb-4 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#FFE600]">
             <span>END-TO-END RAG PIPELINE ARCHITECTURE</span>
-            <span>FIG. 03</span>
           </div>
           <div className="grid min-w-[760px] grid-cols-6 gap-3 font-mono text-[10px]">
             {[

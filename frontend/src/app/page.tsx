@@ -167,7 +167,7 @@ export default function HomePage() {
               <div className="flex flex-col items-start gap-6">
                 <div className="inline-flex items-center gap-2.5 rounded-[2px] border-2 border-[#39FF88]/80 bg-[#0D1610] px-3 py-1.5 font-mono text-[11px] font-bold tracking-[0.1em] text-[#39FF88] shadow-[3px_3px_0px_#080808]">
                   <span className="h-2 w-2 bg-[#39FF88] animate-pulse" />
-                  <span>AUTONOMOUS RAG ENGINEERING // V2</span>
+                  <span>AUTONOMOUS RAG ENGINEERING</span>
                 </div>
 
                 <h1 className="max-w-[680px] text-[44px] font-bold leading-[1.02] tracking-[-0.045em] text-[#F4F4F4] sm:text-[62px] lg:text-[74px]">

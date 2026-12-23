@@ -26,7 +26,6 @@ export function IsometricSchematic() {
           <span className="h-2 w-2 bg-[#39FF88] animate-pulse" />
           SYSTEM / PIPELINE
         </span>
-        <span className="text-[#FFE600]">FIG. 01</span>
       </div>
 
       <div className="relative w-full bg-[#0B0B0B]">

@@ -381,7 +381,6 @@ export default function FeaturesPage() {
             <div className="rounded-[2px] border-2 border-[#353535] bg-[#0B0B0B] p-5 shadow-[6px_6px_0px_#FFE600]">
               <div className="mb-4 flex items-center justify-between border-b-2 border-[#252525] pb-3 font-mono text-[10px] font-bold tracking-[1px] text-[#FFE600]">
                 <span>SYSTEM / LIFECYCLE</span>
-                <span>FIG. 01</span>
               </div>
               <div className="space-y-3 font-mono text-[9.5px] font-bold text-[#9A9A9A]">
                 {[

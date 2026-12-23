@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.agents.orchestrator import AGENT_CATALOG, ValidatedPipelineProposal, _build_stages, run_autonomous_pipeline_build
+from app.config.settings import get_settings
 from app.core.deps import get_current_user, verify_project_access
 from app.core.jobs import job_manager
 from app.core.storage import db, utc_now_iso
@@ -78,7 +79,7 @@ async def update_pipeline_config(body: PipelineConfigPatch, project: dict = Depe
         "reranking_enabled": True,
         "rerank_top_n": 4,
         "metadata_filters": {},
-        "llm_model": project.get("llm_model", "llama-3.3-70b-versatile"),
+        "llm_model": project.get("llm_model", "openai/gpt-oss-120b"),
         "temperature": 0.1,
         "max_tokens": 700,
     }
@@ -117,7 +118,7 @@ async def update_pipeline_config(body: PipelineConfigPatch, project: dict = Depe
             "stages": _build_stages(validated, docs_count, chunks_count, {}, {}),
             "metrics": None,
             "reasoning": "Manual configuration update validated by schema rules.",
-            "mode": "mock",
+            "mode": "mock" if get_settings().effective_mock_mode else "live",
             "created_at": utc_now_iso(),
         },
     )

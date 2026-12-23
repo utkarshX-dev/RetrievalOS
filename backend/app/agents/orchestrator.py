@@ -82,7 +82,7 @@ class ValidatedPipelineProposal(BaseModel):
     reranking_enabled: bool = True
     rerank_top_n: int = Field(default=4, ge=1, le=20)
     metadata_filters: dict[str, str] = Field(default_factory=dict)
-    llm_model: str = Field(default="llama-3.3-70b-versatile")
+    llm_model: str = Field(default="openai/gpt-oss-120b")
     temperature: float = Field(default=0.1, ge=0.0, le=1.0)
     max_tokens: int = Field(default=700, ge=128, le=4096)
 
@@ -453,7 +453,7 @@ async def run_autonomous_pipeline_build(
         "reranking_enabled": use_rerank,
         "rerank_top_n": rerank_top_n,
         "metadata_filters": {},
-        "llm_model": project.get("llm_model", "llama-3.3-70b-versatile"),
+        "llm_model": project.get("llm_model", "openai/gpt-oss-120b"),
         "temperature": 0.1 if quality_target != "balanced" else 0.2,
         "max_tokens": 700,
     }

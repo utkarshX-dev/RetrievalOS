@@ -92,6 +92,41 @@ export default function EvaluationPage() {
         />
       ) : (
         <>
+          {datasets.length > 0 && (
+            <Card className="mb-6 p-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#202020] pb-3">
+                <div>
+                  <h2 className="text-[14px] font-medium text-[#F4F4F4]">
+                    Evaluation Datasets ({datasets.length})
+                  </h2>
+                  <p className="mt-0.5 text-[12px] text-[#777777]">
+                    Latest: {datasets[0].name} · {datasets[0].question_count} grounded questions
+                  </p>
+                </div>
+                {!activeRun && (
+                  <Button size="sm" loading={runMut.isPending} onClick={() => runMut.mutate()}>
+                    <Play size={14} /> Run Evaluation Now
+                  </Button>
+                )}
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {datasets[0].items.slice(0, 6).map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className="rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-3 text-[12px]"
+                  >
+                    <div className="font-medium text-[#F4F4F4]">
+                      {idx + 1}. {item.question}
+                    </div>
+                    <div className="mt-1 font-mono text-[10px] text-[#777777]">
+                      Sources: {item.expected_doc_names.join(", ") || "Indexed corpus"}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          )}
+
           {activeRun && (
             <>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#777777]">

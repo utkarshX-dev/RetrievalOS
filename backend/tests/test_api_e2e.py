@@ -9,6 +9,8 @@ import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
+from app.config.settings import get_settings
+from app.core.cache import cache
 from app.core.storage import LocalDatabaseStore, db
 from app.main import app
 from app.rag.providers import LocalVectorStore, vector_adapter
@@ -16,7 +18,15 @@ from app.rag.providers import LocalVectorStore, vector_adapter
 
 @pytest_asyncio.fixture(scope="module", loop_scope="module")
 async def client(tmp_path_factory):
-    # Isolate pytest completely from backend/.dev_data so local dev data is never wiped
+    # Force mock mode & isolated temp storage so pytest never touches live APIs or local dev data
+    s = get_settings()
+    prev_env = (s.GROQ_API_KEY, s.PINECONE_API_KEY, s.UPSTASH_REDIS_REST_URL, s.UPSTASH_REDIS_REST_TOKEN, s.MOCK_MODE)
+    s.GROQ_API_KEY = ""
+    s.PINECONE_API_KEY = ""
+    s.UPSTASH_REDIS_REST_URL = ""
+    s.UPSTASH_REDIS_REST_TOKEN = ""
+    s.MOCK_MODE = True
+
     tmp_dir = tmp_path_factory.mktemp("retriveos_test_db")
     prev_local = db.local
     prev_mode = db.storage_mode
@@ -33,6 +43,7 @@ async def client(tmp_path_factory):
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         yield ac
 
+    s.GROQ_API_KEY, s.PINECONE_API_KEY, s.UPSTASH_REDIS_REST_URL, s.UPSTASH_REDIS_REST_TOKEN, s.MOCK_MODE = prev_env
     db.local = prev_local
     db.storage_mode = prev_mode
     vector_adapter.local = prev_vec
@@ -70,7 +81,7 @@ async def test_full_end_to_end_rag_lifecycle(client: AsyncClient):
             "name": "Acme Knowledge Base",
             "description": "Internal engineering docs and runbooks",
             "use_case": "Engineering Q&A",
-            "llm_model": "llama-3.3-70b-versatile",
+            "llm_model": "openai/gpt-oss-120b",
             "embedding_model": "llama-text-embed-v2",
             "embedding_dimensions": 1024,
             "constraints": {"quality_target": "high", "max_latency_ms": 1200, "cost_target": "balanced"},

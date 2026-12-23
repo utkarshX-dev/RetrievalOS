@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Brand } from "@/components/ui/Brand";
+import { CommandPalette } from "@/components/dashboard/CommandPalette";
 import { cn, StatusBadge } from "@/components/ui/primitives";
 import { useAuth } from "@/components/providers";
 import { api } from "@/lib/api";
@@ -304,6 +305,10 @@ export default function DashboardShell({
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            <CommandPalette
+              projects={projectsData?.items ?? []}
+              activeProjectId={firstProjectId}
+            />
             {providers?.storage_mode === "local_dev_fallback" && (
               <span
                 className="hidden rounded-[4px] border border-[#292929] bg-[#101010] px-2 py-1 font-mono text-[9.5px] tracking-[0.5px] text-[#777777] md:inline-flex"
@@ -312,9 +317,6 @@ export default function DashboardShell({
                 LOCAL DEV DB
               </span>
             )}
-            <StatusBadge
-              status={providers?.mode === "live" ? "LIVE PROVIDERS" : "MOCK MODE"}
-            />
           </div>
         </header>
 
