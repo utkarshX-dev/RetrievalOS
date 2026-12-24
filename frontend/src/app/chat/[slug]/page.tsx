@@ -175,18 +175,6 @@ export default function HostedChatbotPage() {
                   m.content
                 )}
               </div>
-              {m.citations && m.citations.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {m.citations.map((c) => (
-                    <span
-                      key={c.chunk_id}
-                      className="rounded border border-[#292929] bg-[#0D0D0D] px-2 py-0.5 font-mono text-[9.5px] text-[#858585]"
-                    >
-                      [{c.index}] {c.document_name}
-                    </span>
-                  ))}
-                </div>
-              )}
             </div>
           ))}
           <div ref={endRef} />

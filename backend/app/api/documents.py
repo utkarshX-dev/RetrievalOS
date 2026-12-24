@@ -244,6 +244,25 @@ async def delete_document(document_id: str, user: dict = Depends(get_current_use
     await db.delete_many("extracted_documents", {"document_id": document_id})
     await db.delete_many("document_versions", {"document_id": document_id})
     await db.delete_one("documents", {"id": document_id})
+
+    # Remove stale evaluation questions referencing the deleted document
+    eval_datasets = await db.find_many("evaluation_datasets", {"project_id": project["id"]})
+    for ds in eval_datasets:
+        remaining = [
+            item
+            for item in ds.get("items", [])
+            if document_id not in (item.get("expected_doc_ids") or [])
+        ]
+        if len(remaining) != len(ds.get("items", [])):
+            if not remaining:
+                await db.delete_one("evaluation_datasets", {"id": ds["id"]})
+            else:
+                await db.update_one(
+                    "evaluation_datasets",
+                    {"id": ds["id"]},
+                    {"items": remaining, "question_count": len(remaining)},
+                )
+
     await refresh_project_counts(project["id"])
     return {"status": "deleted", "id": document_id}
 

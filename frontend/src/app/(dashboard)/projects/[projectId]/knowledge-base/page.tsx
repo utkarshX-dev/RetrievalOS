@@ -179,21 +179,29 @@ export default function KnowledgeBasePage() {
           setDrag(false);
           uploadFiles(e.dataTransfer.files);
         }}
-        className={`mb-6 flex flex-col items-center justify-center rounded-[6px] border border-dashed px-6 py-11 text-center transition-colors ${
-          drag ? "border-[#777777] bg-[#141414]" : "border-[#292929] bg-[#0B0B0B]"
+        className={`mb-6 flex flex-col items-start justify-between gap-4 rounded-[8px] border-2 px-5 py-6 shadow-[5px_5px_0px_#000000] transition-all sm:flex-row sm:items-center ${
+          drag
+            ? "border-[#FFE600] bg-gradient-to-r from-[#1D1C10] via-[#15140C] to-[#211F0D]"
+            : "border-[#FFE600]/65 bg-gradient-to-r from-[#141410] via-[#101010] to-[#17160C]"
         }`}
       >
-        <UploadCloud size={24} className="mb-3 text-[#A2A2A2]" />
-        <div className="text-[14px] font-medium text-[#F4F4F4]">
-          Drop documents to ingest into this project
+        <div className="flex items-start gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-[#FFE600] bg-[#FFE600] text-[#080808] shadow-[3px_3px_0px_#000000]">
+            <UploadCloud size={20} />
+          </div>
+          <div>
+            <div className="text-[15px] font-semibold text-[#F4F4F4]">
+              Drop documents to ingest into this project
+            </div>
+            <p className="mt-1 text-[12px] text-[#9A9A9A]">
+              PDF · DOCX · TXT · MD · CSV — up to 50 MB · SHA-256 protected
+            </p>
+          </div>
         </div>
-        <p className="mt-1 text-[12px] text-[#777777]">
-          Supports PDF, DOCX, TXT, MD, and CSV · up to 50 MB · SHA-256 duplicate protection
-        </p>
         <Button
-          variant="secondary"
+          variant="primary"
           size="sm"
-          className="mt-4"
+          className="shrink-0"
           loading={uploading}
           onClick={() => fileInputRef.current?.click()}
         >
@@ -307,11 +315,10 @@ export default function KnowledgeBasePage() {
             <button
               key={tab}
               onClick={() => setInspectTab(tab)}
-              className={`border-b-2 px-3 py-2 font-mono text-[10.5px] uppercase tracking-[0.7px] ${
-                inspectTab === tab
-                  ? "border-[#F4F4F4] text-[#F4F4F4]"
-                  : "border-transparent text-[#777777] hover:text-[#BDBDBD]"
-              }`}
+              className={`border-b-2 px-3 py-2 font-mono text-[10.5px] uppercase tracking-[0.7px] ${inspectTab === tab
+                ? "border-[#F4F4F4] text-[#F4F4F4]"
+                : "border-transparent text-[#777777] hover:text-[#BDBDBD]"
+                }`}
             >
               {tab}
             </button>

@@ -605,12 +605,36 @@ class LLMAdapter:
         for idx, b in enumerate(context_blocks, start=1):
             # Strip leading [heading_path] bracket line so it never swallows the first body sentence
             body = re.sub(r"^\[[^\]]+\]\s*\n?", "", b["text"].strip())
-            # Preserve row boundaries for SLA/table lines like "P1 — Critical ... Within 30 minutes, 24×7"
-            normalized = re.sub(r"(?<![.!?:])\n(?!\n|Q:|A:|[-*•]|#|P\d\b)", " ", body)
-            parts = [
-                re.sub(r"\s+", " ", s).strip()
-                for s in re.split(r"(?<=[.!?])\s+(?!Within\b)|\n{2,}|\n(?=Q:|A:|[-*•]|P\d\b)", normalized)
-            ]
+            # Strip unreadable PDF font glyphs from already-ingested chunks
+            body = re.sub(r"[\uE000-\uF8FF\uFFFD]", " ", body)
+            # Preserve Markdown table blocks and row boundaries
+            if re.search(r"^\s*\|.*\|\s*$", body, re.MULTILINE):
+                parts = []
+                table_buf: list[str] = []
+                prose_buf: list[str] = []
+                for ln in body.splitlines():
+                    if ln.strip().startswith("|"):
+                        if prose_buf:
+                            parts.append(" ".join(prose_buf).strip())
+                            prose_buf.clear()
+                        table_buf.append(ln.strip())
+                    else:
+                        if table_buf:
+                            parts.append("\n".join(table_buf))
+                            table_buf.clear()
+                        if ln.strip():
+                            prose_buf.append(ln.strip())
+                if table_buf:
+                    parts.append("\n".join(table_buf))
+                if prose_buf:
+                    parts.append(" ".join(prose_buf).strip())
+            else:
+                # Preserve row boundaries for SLA/table lines like "P1 — Critical ... Within 30 minutes, 24×7"
+                normalized = re.sub(r"(?<![.!?:])\n(?!\n|Q:|A:|[-*•]|#|\||P\d\b)", " ", body)
+                parts = [
+                    re.sub(r"\s+", " ", s).strip()
+                    for s in re.split(r"(?<=[.!?])\s+(?!Within\b)|\n{2,}|\n(?=Q:|A:|[-*•]|P\d\b)", normalized)
+                ]
             # Keep short "Within X" value attached to preceding table row, and stop before next P# row
             cleaned_parts: list[str] = []
             for p in parts:
@@ -630,16 +654,25 @@ class LLMAdapter:
                 s_terms = extract_terms(trimmed)
                 overlap = len(q_terms & s_terms)
                 score = overlap * 2.0 + (b.get("rerank_score") or b.get("vector_score") or 0.0) - (0.8 if is_bare_question else 0.0)
-                best_sentences.append((score, overlap, idx, trimmed[:360]))
+                if clean.lstrip().startswith("|"):
+                    # Keep complete table rows up to ~800 chars instead of slicing mid-cell
+                    table_lines: list[str] = []
+                    total_len = 0
+                    for tline in clean.splitlines():
+                        if total_len + len(tline) > 800 and len(table_lines) >= 3:
+                            break
+                        table_lines.append(tline)
+                        total_len += len(tline) + 1
+                    snippet = "\n".join(table_lines)
+                else:
+                    snippet = trimmed[:360]
+                best_sentences.append((score, overlap, idx, snippet))
 
         best_sentences.sort(key=lambda x: (x[1] > 0, x[0]), reverse=True)
         top_overlap = max((x[1] for x in best_sentences), default=0)
         top_score = max((b.get("vector_score", 0.0) for b in context_blocks), default=0.0)
         if not best_sentences or (q_terms and top_overlap == 0 and top_score < 0.12):
-            answer = (
-                "The retrieved documents do not contain strong evidence to answer this question directly.\n\n"
-                "*[Mock mode: synthesized locally without Groq API key.]*"
-            )
+            answer = "The retrieved documents do not contain strong evidence to answer this question directly."
         else:
             picked = []
             seen = set()
@@ -650,13 +683,15 @@ class LLMAdapter:
                 if key in seen:
                     continue
                 seen.add(key)
-                picked.append(f"- {sent} [{src_idx}]")
+                if sent.lstrip().startswith("|"):
+                    picked.append(f"\n{sent}")
+                else:
+                    picked.append(f"- {sent}")
                 if len(picked) >= 3:
                     break
             answer = (
                 "Based on the retrieved documents:\n\n"
                 + "\n".join(picked)
-                + "\n\n*[Mock mode: grounded extraction from local vector retrieval. Add GROQ_API_KEY and PINECONE_API_KEY for live inference.]*"
             )
 
         prompt_tokens = max(1, len(user_prompt) // 4)

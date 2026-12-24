@@ -4,7 +4,6 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Background,
   Controls,
   Edge,
   MiniMap,
@@ -12,7 +11,7 @@ import {
   ReactFlow,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { History, Play, RotateCcw, Sliders } from "lucide-react";
+import { History, Play, RotateCcw, Sliders, X } from "lucide-react";
 import { toast } from "sonner";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import {
@@ -184,39 +183,46 @@ export default function PipelinePage() {
             </div>
           </Card>
 
-          <div className="grid h-[460px] gap-4 lg:grid-cols-[1fr_290px]">
-            <div className="overflow-hidden rounded-[6px] border border-[#292929] bg-[#0B0B0B]">
-              <ReactFlow
-                nodes={nodes}
-                edges={edges}
-                fitView
-                onNodeClick={(_, node) => {
-                  const found = stages.find((s) => s.id === node.id) ?? null;
-                  setSelectedStage(found);
-                }}
-              >
-                <Background color="#202020" gap={22} size={1} />
-                <Controls />
-                <MiniMap nodeColor="#292929" maskColor="rgba(8,8,8,0.8)" />
-              </ReactFlow>
-            </div>
+          <div className="relative h-[480px] w-full space-stars-bg overflow-hidden rounded-[14px] border-[3px] border-[#292929]">
+            <ReactFlow
+              nodes={nodes}
+              edges={edges}
+              fitView
+              onNodeClick={(_, node) => {
+                const found = stages.find((s) => s.id === node.id) ?? null;
+                setSelectedStage(found);
+              }}
+              onPaneClick={() => setSelectedStage(null)}
+            >
+              <Controls />
+              <MiniMap nodeColor="#292929" maskColor="rgba(8,8,8,0.8)" />
+            </ReactFlow>
 
-            <Card className="p-5 overflow-y-auto">
-              <div className="mb-3 font-mono text-[10px] tracking-[1px] text-[#777777]">
-                STAGE INSPECTOR
-              </div>
-              {selectedStage ? (
-                <div className="space-y-4">
+            {selectedStage ? (
+              <div className="absolute right-3 top-3 z-10 w-[300px] max-h-[calc(100%-24px)] overflow-y-auto rounded-[10px] border border-[#292929] bg-[#0B0B0B]/90 p-4 backdrop-blur-md shadow-xl">
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] tracking-[1px] text-[#777777]">
+                    STAGE INSPECTOR
+                  </span>
+                  <button
+                    onClick={() => setSelectedStage(null)}
+                    className="rounded p-1 text-[#777777] hover:bg-[#1A1A1A] hover:text-[#F4F4F4]"
+                    aria-label="Close stage inspector"
+                  >
+                    <X size={13} />
+                  </button>
+                </div>
+                <div className="space-y-3">
                   <div>
                     <StatusBadge status={selectedStage.status} />
-                    <h3 className="mt-2 text-[16px] font-medium text-[#F4F4F4]">
+                    <h3 className="mt-2 text-[15px] font-medium text-[#F4F4F4]">
                       {selectedStage.name}
                     </h3>
                     <div className="mt-0.5 font-mono text-[10px] text-[#777777]">
                       {selectedStage.category} · {selectedStage.duration_ms} ms
                     </div>
                   </div>
-                  <div className="rounded border border-[#202020] bg-[#0B0B0B] p-3 text-[12px] text-[#BDBDBD]">
+                  <div className="rounded border border-[#202020] bg-[#080808]/90 p-2.5 text-[12px] text-[#BDBDBD]">
                     {selectedStage.config_summary}
                   </div>
                   {selectedStage.agent_decision && (
@@ -228,12 +234,14 @@ export default function PipelinePage() {
                     </div>
                   )}
                 </div>
-              ) : (
-                <p className="text-[12.5px] leading-[19px] text-[#777777]">
-                  Click any stage node in the pipeline graph to inspect its configuration, timing, and agent decision.
-                </p>
-              )}
-            </Card>
+              </div>
+            ) : (
+              <div className="pointer-events-none absolute right-3 top-3 z-10 rounded-[6px] border border-[#292929]/80 bg-[#0B0B0B]/75 px-3 py-1.5 backdrop-blur-sm">
+                <span className="font-mono text-[10px] tracking-[0.8px] text-[#858585]">
+                  STAGE INSPECTOR · Click any stage node to inspect configuration, timing &amp; agent decision
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Version History */}

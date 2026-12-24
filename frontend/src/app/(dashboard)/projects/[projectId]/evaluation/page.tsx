@@ -68,7 +68,13 @@ export default function EvaluationPage() {
       projectId={projectId}
       actions={
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" size="sm" loading={genMut.isPending} onClick={() => genMut.mutate()}>
+          <Button
+            variant="secondary"
+            size="sm"
+            loading={genMut.isPending}
+            onClick={() => genMut.mutate()}
+            className="bg-[#6D28D9] text-white border-[#3B82F6] hover:bg-[#7C3AED] hover:border-[#60A5FA] ![box-shadow:4px_4px_0px_#2563EB] hover:![box-shadow:2px_2px_0px_#3B82F6] active:![box-shadow:0px_0px_0px_#3B82F6]"
+          >
             <Database size={14} /> Generate Dataset
           </Button>
           <Button size="sm" loading={runMut.isPending} onClick={() => runMut.mutate()}>
@@ -85,7 +91,11 @@ export default function EvaluationPage() {
           title="No evaluations yet"
           description="Generate a grounded test dataset from your indexed documents and measure Recall@K, Precision@K, MRR, NDCG, relevance, and faithfulness."
           action={
-            <Button loading={genMut.isPending} onClick={() => genMut.mutate()}>
+            <Button
+              loading={genMut.isPending}
+              onClick={() => genMut.mutate()}
+              className="bg-[#6D28D9] text-white border-[#3B82F6] hover:bg-[#7C3AED] hover:border-[#60A5FA] ![box-shadow:4px_4px_0px_#2563EB] hover:![box-shadow:2px_2px_0px_#3B82F6] active:![box-shadow:0px_0px_0px_#3B82F6]"
+            >
               <Database size={14} /> Generate Eval Dataset
             </Button>
           }
@@ -138,23 +148,42 @@ export default function EvaluationPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { k: `Recall@${activeRun.metrics.k}`, v: `${(activeRun.metrics.recall_at_k * 100).toFixed(1)}%`, basis: "DETERMINISTIC" },
-                  { k: `Precision@${activeRun.metrics.k}`, v: `${(activeRun.metrics.precision_at_k * 100).toFixed(1)}%`, basis: "DETERMINISTIC" },
-                  { k: "MRR", v: activeRun.metrics.mrr.toFixed(3), basis: "DETERMINISTIC" },
-                  { k: "NDCG", v: activeRun.metrics.ndcg.toFixed(3), basis: "DETERMINISTIC" },
-                  { k: "Context Relevance", v: activeRun.metrics.context_relevance.toFixed(3), basis: "MODEL-BASED" },
-                  { k: "Answer Relevance", v: activeRun.metrics.answer_relevance.toFixed(3), basis: "MODEL-BASED" },
-                  { k: "Faithfulness", v: activeRun.metrics.faithfulness.toFixed(3), basis: "MODEL-BASED" },
-                  { k: "Avg Latency", v: `${activeRun.metrics.avg_latency_ms} ms`, basis: "DETERMINISTIC" },
-                ].map((m) => (
-                  <Card key={m.k} className="p-4">
-                    <div className="flex items-center justify-between text-[11px] text-[#858585]">
-                      <span>{m.k}</span>
-                      <span className="font-mono text-[8.5px] text-[#666666]">{m.basis}</span>
-                    </div>
-                    <div className="mt-2.5 text-[24px] font-medium text-[#F4F4F4]">{m.v}</div>
-                  </Card>
-                ))}
+                  { k: `Recall@${activeRun.metrics.k}`, v: `${(activeRun.metrics.recall_at_k * 100).toFixed(1)}%`, raw: activeRun.metrics.recall_at_k, basis: "DETERMINISTIC" },
+                  { k: `Precision@${activeRun.metrics.k}`, v: `${(activeRun.metrics.precision_at_k * 100).toFixed(1)}%`, raw: activeRun.metrics.precision_at_k, basis: "DETERMINISTIC" },
+                  { k: "MRR", v: activeRun.metrics.mrr.toFixed(3), raw: activeRun.metrics.mrr, basis: "DETERMINISTIC" },
+                  { k: "NDCG", v: activeRun.metrics.ndcg.toFixed(3), raw: activeRun.metrics.ndcg, basis: "DETERMINISTIC" },
+                  { k: "Context Relevance", v: activeRun.metrics.context_relevance.toFixed(3), raw: activeRun.metrics.context_relevance, basis: "MODEL-BASED" },
+                  { k: "Answer Relevance", v: activeRun.metrics.answer_relevance.toFixed(3), raw: activeRun.metrics.answer_relevance, basis: "MODEL-BASED" },
+                  { k: "Faithfulness", v: activeRun.metrics.faithfulness.toFixed(3), raw: activeRun.metrics.faithfulness, basis: "MODEL-BASED" },
+                  { k: "Avg Latency", v: `${activeRun.metrics.avg_latency_ms} ms`, raw: activeRun.metrics.avg_latency_ms, isLatency: true, basis: "DETERMINISTIC" },
+                ].map((m) => {
+                  const tier = m.isLatency
+                    ? m.raw <= 1000
+                      ? "good"
+                      : m.raw <= 2500
+                      ? "warn"
+                      : "bad"
+                    : m.raw >= 0.75
+                    ? "good"
+                    : m.raw >= 0.5
+                    ? "warn"
+                    : "bad";
+                  const valueColor =
+                    tier === "good"
+                      ? "text-[#4ADE80]"
+                      : tier === "warn"
+                      ? "text-[#FB923C]"
+                      : "text-[#F87171]";
+                  return (
+                    <Card key={m.k} className="p-4">
+                      <div className="flex items-center justify-between text-[11px] text-[#858585]">
+                        <span>{m.k}</span>
+                        <span className="font-mono text-[8.5px] text-[#666666]">{m.basis}</span>
+                      </div>
+                      <div className={`mt-2.5 text-[24px] font-medium ${valueColor}`}>{m.v}</div>
+                    </Card>
+                  );
+                })}
               </div>
 
               <Card className="mt-6 p-5">

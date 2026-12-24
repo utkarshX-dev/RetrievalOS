@@ -86,7 +86,7 @@ export default function AnalyticsPage() {
                       <XAxis dataKey="date" stroke="#777777" fontSize={10} />
                       <YAxis stroke="#777777" fontSize={10} />
                       <Tooltip contentStyle={{ background: "#141414", border: "1px solid #292929", fontSize: 11 }} />
-                      <Bar dataKey="queries" fill="#F4F4F4" radius={[2, 2, 0, 0]} />
+                      <Bar dataKey="queries" fill="#FFE600" radius={[2, 2, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}
@@ -112,7 +112,7 @@ export default function AnalyticsPage() {
                       <XAxis dataKey="date" stroke="#777777" fontSize={10} />
                       <YAxis stroke="#777777" fontSize={10} />
                       <Tooltip contentStyle={{ background: "#141414", border: "1px solid #292929", fontSize: 11 }} />
-                      <Line type="monotone" dataKey="avg_latency_ms" stroke="#E5E5E5" strokeWidth={1.8} dot={{ fill: "#F4F4F4", r: 3 }} />
+                      <Line type="monotone" dataKey="avg_latency_ms" stroke="#FFE600" strokeWidth={1.8} dot={{ fill: "#FFF04D", r: 3 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 )}

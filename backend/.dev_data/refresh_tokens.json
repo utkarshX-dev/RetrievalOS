@@ -5,5 +5,40 @@
     "token_hash": "b88c790533595ffacf7c7d9b21de1052f4f750f08b60551496124caf62a713bd",
     "revoked": false,
     "created_at": "2026-12-22T05:45:52.015641+00:00"
+  },
+  {
+    "id": "248c48fc-354d-47ba-8872-d1d94b50dfde",
+    "user_id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
+    "token_hash": "fb1e0ae36419e7eb9e4f62cd45b1f3d5fd93e3eb2c1ad653fa56424d0bc103ec",
+    "revoked": false,
+    "created_at": "2026-12-24T12:35:40.937058+00:00"
+  },
+  {
+    "id": "85ef852a-3754-48bd-af38-f3ca9d26d076",
+    "user_id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
+    "token_hash": "edf607073e3aeedb7b561c854ea3b2927b67bf12df4396adbeb89981275c56d6",
+    "revoked": false,
+    "created_at": "2026-12-24T13:42:15.465689+00:00"
+  },
+  {
+    "id": "b768cf18-365d-4f5e-b38e-9aaa82b43243",
+    "user_id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
+    "token_hash": "25a994933f8686016a381d84144de8f5218937d626d79b9e413b697f98565c40",
+    "revoked": false,
+    "created_at": "2026-12-24T16:55:03.056042+00:00"
+  },
+  {
+    "id": "825951c9-63c5-486e-9583-89da966aac86",
+    "user_id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
+    "token_hash": "1b4ca777a7b61d58deecb5f5bb9fbfd9e0df5d81e0aa38bf655e9e01cb98cd79",
+    "revoked": false,
+    "created_at": "2026-12-24T17:59:18.899782+00:00"
+  },
+  {
+    "id": "9c02a157-e46e-4317-962b-e6008ee259f9",
+    "user_id": "d15a2d88-661b-44ae-b95d-a7a80021de6c",
+    "token_hash": "67626861bf45ca7ec4f55cdb0f27095cc7cd5f2316f2b44f3a44a36915a1d7ff",
+    "revoked": false,
+    "created_at": "2026-12-24T19:01:59.342639+00:00"
   }
 ]

@@ -7,6 +7,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Legend,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -175,16 +176,21 @@ export default function ExperimentsPage() {
                     <XAxis dataKey="name" stroke="#777777" fontSize={10} />
                     <YAxis stroke="#777777" fontSize={10} domain={[0, 100]} />
                     <Tooltip
+                      cursor={{ fill: "rgba(255,255,255,0.04)" }}
                       contentStyle={{
                         background: "#141414",
                         border: "1px solid #292929",
+                        borderRadius: 6,
                         fontSize: 11,
                         color: "#F4F4F4",
                       }}
                     />
-                    <Bar dataKey="recall" name="Recall@K %" fill="#F4F4F4" radius={[2, 2, 0, 0]} />
-                    <Bar dataKey="precision" name="Precision@K %" fill="#858585" radius={[2, 2, 0, 0]} />
-                    <Bar dataKey="faithfulness" name="Faithfulness %" fill="#4A4A4A" radius={[2, 2, 0, 0]} />
+                    <Legend
+                      wrapperStyle={{ fontSize: 11, paddingTop: 10, color: "#A2A2A2" }}
+                    />
+                    <Bar dataKey="recall" name="Recall@K %" fill="#10B981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="precision" name="Precision@K %" fill="#6366F1" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="faithfulness" name="Faithfulness %" fill="#F59E0B" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

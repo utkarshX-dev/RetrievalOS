@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import {
@@ -57,18 +58,20 @@ export function CommandPalette({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="hidden h-8 items-center gap-2 rounded-[4px] border border-[#292929] bg-[#0D0D0D] px-2.5 text-[11.5px] text-[#858585] transition-colors hover:border-[#4A4A4A] hover:text-[#F4F4F4] sm:inline-flex"
+        className="hidden h-9 items-center gap-2.5 rounded-[6px] border border-[#323232] bg-[#141414] px-3 text-[12px] text-[#B0B0B0] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all hover:border-[#FFE600]/60 hover:bg-[#1A1A1A] hover:text-[#F4F4F4] sm:inline-flex"
       >
-        <Search size={12} />
+        <Search size={13} className="text-[#FFE600]" />
         <span>Quick jump</span>
-        <kbd className="ml-2 rounded border border-[#292929] bg-[#141414] px-1.5 py-0.5 font-mono text-[9.5px] text-[#A2A2A2]">
+        <kbd className="ml-1.5 rounded-[4px] border border-[#323232] bg-[#0B0B0B] px-1.5 py-0.5 font-mono text-[9.5px] text-[#B0B0B0]">
           ⌘K
         </kbd>
       </button>
 
-      {open && (
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 pt-[14vh] px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/75 pt-[14vh] px-4 backdrop-blur-sm"
           onClick={() => setOpen(false)}
         >
           <div
@@ -162,7 +165,8 @@ export function CommandPalette({
               </Command.List>
             </Command>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

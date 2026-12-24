@@ -3,8 +3,6 @@
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import {
   Send,
   ThumbsDown,
@@ -14,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardShell from "@/components/dashboard/DashboardShell";
+import { AIResponse } from "@/components/ui/ai-response";
 import { Button, Card, Input, StatusBadge } from "@/components/ui/primitives";
 import { api, streamPost } from "@/lib/api";
 import type { Conversation, ConversationMessage, QueryTrace } from "@/types";
@@ -94,12 +93,12 @@ export default function PlaygroundPage() {
               prev.map((m) =>
                 m.id === asstId
                   ? {
-                      ...m,
-                      id: done.trace.query_id,
-                      content: done.trace.answer,
-                      citations: done.trace.citations,
-                      trace: done.trace,
-                    }
+                    ...m,
+                    id: done.trace.query_id,
+                    content: done.trace.answer,
+                    citations: done.trace.citations,
+                    trace: done.trace,
+                  }
                   : m
               )
             );
@@ -139,6 +138,7 @@ export default function PlaygroundPage() {
         <Button
           variant="secondary"
           size="sm"
+          className="xl:hidden bg-[#6D28D9] text-white border-[#7C3AED] hover:bg-[#7C3AED] hover:border-[#8B5CF6]"
           onClick={() => {
             setConversationId(null);
             setMessages([]);
@@ -151,11 +151,11 @@ export default function PlaygroundPage() {
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[180px_minmax(0,1fr)_310px]">
         {/* History column */}
-        <Card className="hidden p-3 xl:block max-h-[640px] overflow-y-auto">
+        <Card className="hidden h-[640px] flex-col p-3 xl:flex">
           <div className="mb-2 px-2 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#777777]">
             Conversations
           </div>
-          <div className="space-y-1">
+          <div className="flex-1 overflow-y-auto space-y-1">
             {(convsData?.items ?? []).length === 0 ? (
               <div className="px-2 py-4 text-[11.5px] text-[#666666]">No history yet</div>
             ) : (
@@ -163,22 +163,35 @@ export default function PlaygroundPage() {
                 <button
                   key={c.id}
                   onClick={() => loadConversation(c.id)}
-                  className={`w-full truncate rounded px-2 py-1.5 text-left text-[12px] transition-colors ${
-                    conversationId === c.id
-                      ? "bg-[#202020] text-[#F4F4F4]"
-                      : "text-[#858585] hover:bg-[#141414] hover:text-[#BDBDBD]"
-                  }`}
+                  className={`w-full truncate rounded px-2 py-1.5 text-left text-[12px] transition-colors ${conversationId === c.id
+                    ? "bg-[#202020] text-[#F4F4F4]"
+                    : "text-[#858585] hover:bg-[#141414] hover:text-[#BDBDBD]"
+                    }`}
                 >
                   {c.title}
                 </button>
               ))
             )}
           </div>
+          <div className="mt-2 border-t border-[#202020] pt-3">
+            <Button
+              variant="secondary"
+              size="sm"
+              className="w-full bg-[#6D28D9] text-white border-[#7C3AED] hover:bg-[#7C3AED] hover:border-[#8B5CF6]"
+              onClick={() => {
+                setConversationId(null);
+                setMessages([]);
+                setActiveTrace(null);
+              }}
+            >
+              <Plus size={14} /> New Chat
+            </Button>
+          </div>
         </Card>
 
         {/* Chat column */}
         <Card className="flex h-[640px] min-w-0 flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-5 space-y-5">
+          <div className="space-stars-bg flex-1 overflow-y-auto p-5 space-y-5">
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <div className="font-mono text-[10px] tracking-[1px] text-[#777777]">
@@ -198,50 +211,23 @@ export default function PlaygroundPage() {
                   className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
                 >
                   <div
-                    className={`max-w-[92%] rounded-[6px] border px-4 py-3 text-[13.5px] ${
-                      m.role === "user"
-                        ? "border-[#353535] bg-[#161616] text-[#F4F4F4]"
-                        : "border-[#202020] bg-[#0B0B0B] text-[#BDBDBD] retrive-prose"
-                    }`}
+                    className={`max-w-[92%] rounded-[6px] border px-4 py-3 text-[13.5px] ${m.role === "user"
+                      ? "border-[#353535] bg-[#161616] text-[#F4F4F4]"
+                      : "border-[#202020] bg-[#0B0B0B] text-[#BDBDBD] retrive-prose"
+                      }`}
                   >
                     {m.role === "assistant" ? (
-                      m.content ? (
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
-                      ) : (
-                        <span className="font-mono text-[11px] text-[#777777] animate-pulse">
-                          Retrieving context &amp; generating...
-                        </span>
-                      )
+                      <AIResponse
+                        text={m.content}
+                        isStreaming={streaming && messages[messages.length - 1]?.id === m.id}
+                      />
                     ) : (
                       m.content
                     )}
                   </div>
 
-                  {m.role === "assistant" && m.citations && m.citations.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {m.citations.map((cit) => (
-                        <button
-                          key={cit.chunk_id}
-                          onClick={() => m.trace && setActiveTrace(m.trace)}
-                          className="rounded border border-[#292929] bg-[#101010] px-2 py-0.5 font-mono text-[10px] text-[#A2A2A2] hover:border-[#555555] hover:text-[#F4F4F4]"
-                        >
-                          [{cit.index}] {cit.document_name} · {cit.score.toFixed(2)}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
                   {m.role === "assistant" && m.trace && (
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-[#777777]">
-                      <span className="whitespace-nowrap">{m.trace.latency_ms} ms</span>
-                      <span className="whitespace-nowrap">{m.trace.total_tokens} tok</span>
-                      <span className="truncate max-w-[180px]">{m.trace.pipeline_label}</span>
-                      <button
-                        onClick={() => setActiveTrace(m.trace!)}
-                        className="whitespace-nowrap text-[#A2A2A2] hover:text-[#F4F4F4]"
-                      >
-                        Inspect trace
-                      </button>
+                    <div className="mt-2 flex items-center gap-x-3 font-mono text-[10px] text-[#777777]">
                       <button
                         onClick={() => sendFeedback(m.id, "up")}
                         className={m.feedback === "up" ? "text-[#F4F4F4]" : "hover:text-[#F4F4F4]"}
@@ -271,7 +257,11 @@ export default function PlaygroundPage() {
               placeholder="Ask a question grounded in your documents..."
               disabled={streaming}
             />
-            <Button type="submit" loading={streaming} className="shrink-0 h-10 px-4">
+            <Button
+              type="submit"
+              loading={streaming}
+              className="shrink-0 h-10 px-4"
+            >
               <Send size={14} />
             </Button>
           </form>

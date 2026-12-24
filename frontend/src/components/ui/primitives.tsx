@@ -136,7 +136,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[2px] border-2 border-[#2E2E2E] bg-[#0F0F0F] shadow-[4px_4px_0px_#000000]",
+        "rounded-[14px] border-[3px] border-[#292929] bg-gradient-to-b from-[#141414] to-[#0E0E0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),5px_5px_0px_#000000] transition-colors hover:border-[#4A4A4A]",
         className
       )}
       {...props}
@@ -153,7 +153,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-[2px] border-2 border-[#303030] bg-[#0B0B0B] px-3 text-[13px] text-[#F4F4F4] placeholder:text-[#5E5E5E] outline-none transition-all focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
+        "h-10 w-full rounded-[4px] border-2 border-[#FFE600]/40 bg-[#0B0B0B] px-3 text-[13px] text-[#F4F4F4] placeholder:text-[#5E5E5E] outline-none transition-all hover:border-[#FFE600]/65 focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
         className
       )}
       {...props}
@@ -168,7 +168,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "w-full rounded-[2px] border-2 border-[#303030] bg-[#0B0B0B] p-3 text-[13px] text-[#F4F4F4] placeholder:text-[#5E5E5E] outline-none transition-all focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
+        "w-full rounded-[4px] border-2 border-[#FFE600]/40 bg-[#0B0B0B] p-3 text-[13px] text-[#F4F4F4] placeholder:text-[#5E5E5E] outline-none transition-all hover:border-[#FFE600]/65 focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
         className
       )}
       {...props}
@@ -184,7 +184,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "h-10 w-full rounded-[2px] border-2 border-[#303030] bg-[#0B0B0B] px-3 text-[13px] text-[#F4F4F4] outline-none transition-all focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
+        "h-10 w-full rounded-[4px] border-2 border-[#FFE600]/40 bg-[#0B0B0B] px-3 text-[13px] text-[#F4F4F4] outline-none transition-all hover:border-[#FFE600]/65 focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
         className
       )}
       {...props}
@@ -232,10 +232,10 @@ export function StatusBadge({
         isStrong
           ? "border-[#39FF88]/70 bg-[#39FF88]/10 text-[#39FF88]"
           : isRunning
-          ? "border-[#FFE600]/80 bg-[#FFE600]/10 text-[#FFE600]"
-          : isFailed
-          ? "border-[#FF5C5C]/60 bg-[#FF5C5C]/10 text-[#FF8A8A]"
-          : "border-[#353535] bg-[#121212] text-[#A2A2A2]",
+            ? "border-[#FFE600]/80 bg-[#FFE600]/10 text-[#FFE600]"
+            : isFailed
+              ? "border-[#FF5C5C]/60 bg-[#FF5C5C]/10 text-[#FF8A8A]"
+              : "border-[#353535] bg-[#121212] text-[#A2A2A2]",
         className
       )}
     >
@@ -245,10 +245,10 @@ export function StatusBadge({
           isStrong
             ? "bg-[#39FF88]"
             : isRunning
-            ? "bg-[#FFE600] animate-pulse"
-            : isFailed
-            ? "bg-[#FF5C5C]"
-            : "bg-[#666666]"
+              ? "bg-[#FFE600] animate-pulse"
+              : isFailed
+                ? "bg-[#FF5C5C]"
+                : "bg-[#666666]"
         )}
       />
       {status.replaceAll("_", " ")}

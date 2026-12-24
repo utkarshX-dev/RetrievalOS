@@ -39,12 +39,15 @@ def _term_overlap(a: str, b: str) -> float:
 
 async def generate_evaluation_dataset(project_id: str, max_questions: int = 8) -> dict[str, Any]:
     """Generates a deterministic, grounded evaluation dataset directly from indexed chunks."""
-    chunks = await db.find_many("chunks", {"project_id": project_id, "is_active": True}, limit=50)
-    if not chunks:
-        raise ValueError("No indexed chunks found. Upload and process at least one document first.")
-
     docs = await db.find_many("documents", {"project_id": project_id})
     doc_names = {d["id"]: d["filename"] for d in docs}
+    if not doc_names:
+        raise ValueError("No documents found in this project. Upload and process at least one document first.")
+
+    raw_chunks = await db.find_many("chunks", {"project_id": project_id, "is_active": True}, limit=200)
+    chunks = [ch for ch in raw_chunks if ch.get("document_id") in doc_names]
+    if not chunks:
+        raise ValueError("No indexed chunks found. Upload and process at least one document first.")
 
     items: list[dict[str, Any]] = []
     seen_headings: set[str] = set()
