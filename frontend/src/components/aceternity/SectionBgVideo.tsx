@@ -43,7 +43,7 @@ export function SectionBgVideo() {
       {/* Full-bleed silently looping background reel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden bg-[#080808]"
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-[#080B12]"
       >
         <video
           ref={videoRef}
@@ -58,7 +58,7 @@ export function SectionBgVideo() {
         />
 
         {/* Editorial dark scrim so foreground copy & CTAs remain razor-sharp */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/55 to-[#080808]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080B12] via-[#080B12]/55 to-[#080B12]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,8,8,0.25)_0%,rgba(8,8,8,0.82)_100%)]" />
         <div className="brutal-scanlines absolute inset-0 opacity-20" />
       </div>
@@ -69,7 +69,7 @@ export function SectionBgVideo() {
           type="button"
           onClick={togglePlay}
           aria-label={playing ? "Pause background video" : "Play background video"}
-          className="inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-[#3F3F3F] bg-[#080808]/80 px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#D6D6D6] backdrop-blur-sm transition-colors hover:border-[#F4F4F4] hover:text-[#F4F4F4]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#334155] bg-[#080B12]/80 px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#CBD5E1] backdrop-blur-sm transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
         >
           {playing ? <Pause size={12} /> : <Play size={12} />}
           <span className="hidden sm:inline">{playing ? "Pause" : "Play"}</span>

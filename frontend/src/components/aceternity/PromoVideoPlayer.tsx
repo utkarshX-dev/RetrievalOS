@@ -26,8 +26,8 @@ function formatTime(sec: number) {
 }
 
 function getCutLabel(time: number) {
-  if (time < 1.6) return { label: "PAPER", dot: "#F4F4F4" };
-  if (time < 3.2) return { label: "CRT TERM", dot: "#39FF88" };
+  if (time < 1.6) return { label: "PAPER", dot: "#FFFFFF" };
+  if (time < 3.2) return { label: "CRT TERM", dot: "#2563EB" };
   return { label: "ARCHIVE", dot: "#F5E6A8" };
 }
 
@@ -135,22 +135,22 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
           {/* Decorative offset brutalist backing card */}
           <div
             aria-hidden="true"
-            className="absolute -right-2.5 -bottom-2.5 inset-0 rounded-[2px] border-2 border-[#080808] bg-[#FFE600] -z-10"
+            className="absolute -right-2.5 -bottom-2.5 inset-0 rounded-md border-2 border-[#080B12] bg-[#2563EB] -z-10"
           />
 
-          <div className="overflow-hidden rounded-[2px] border-2 border-[#F4F4F4] bg-[#0B0B0B]">
+          <div className="overflow-hidden rounded-md border-2 border-[#FFFFFF] bg-[#111827]">
             {/* Top brutalist bezel */}
-            <div className="flex h-10 items-center justify-between border-b-2 border-[#292929] bg-[#121212] px-3 font-mono text-[10px] font-semibold tracking-[0.08em]">
-              <div className="flex items-center gap-2 text-[#F4F4F4]">
+            <div className="flex h-10 items-center justify-between border-b-2 border-[#1E293B] bg-[#111827] px-3 font-mono text-[10px] font-semibold tracking-[0.08em]">
+              <div className="flex items-center gap-2 text-[#FFFFFF]">
                 <span
                   className={cn(
                     "h-2 w-2 rounded-full",
-                    playing ? "bg-[#39FF88] animate-pulse" : "bg-[#FFE600]"
+                    playing ? "bg-[#2563EB] animate-pulse" : "bg-[#2563EB]"
                   )}
                 />
                 <span>PROMO_REEL.MP4</span>
               </div>
-              <div className="flex items-center gap-1.5 text-[#A2A2A2]">
+              <div className="flex items-center gap-1.5 text-[#94A3B8]">
                 <span
                   className="inline-block h-1.5 w-1.5"
                   style={{ backgroundColor: cut.dot }}
@@ -194,10 +194,10 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
 
               {/* Corner viewfinder crop marks */}
               <div aria-hidden="true" className="pointer-events-none absolute inset-2.5">
-                <span className="absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-[#FFE600]" />
-                <span className="absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-[#FFE600]" />
-                <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-[#FFE600]" />
-                <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b-2 border-r-2 border-[#FFE600]" />
+                <span className="absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-[#2563EB]" />
+                <span className="absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-[#2563EB]" />
+                <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-[#2563EB]" />
+                <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b-2 border-r-2 border-[#2563EB]" />
               </div>
 
               {/* Floating sound CTA badge when muted */}
@@ -212,7 +212,7 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
                       e.stopPropagation();
                       toggleMute();
                     }}
-                    className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-[2px] border-2 border-[#080808] bg-[#FFE600] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#080808] shadow-[3px_3px_0px_#080808] brutal-press active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#080808]"
+                    className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-md border-2 border-[#080B12] bg-[#2563EB] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#080B12] shadow-[3px_3px_0px_#080B12] brutal-press active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#080B12]"
                   >
                     <VolumeX size={12} strokeWidth={2.5} />
                     <span>TAP FOR AUDIO</span>
@@ -222,11 +222,11 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
 
               {/* Bottom caption strip */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3.5 pt-10 pb-3">
-                <div className="flex items-end justify-between gap-2 font-mono text-[10px] text-[#F4F4F4]">
-                  <span className="bg-[#080808]/90 border border-[#353535] px-1.5 py-0.5 uppercase tracking-[0.06em]">
+                <div className="flex items-end justify-between gap-2 font-mono text-[10px] text-[#FFFFFF]">
+                  <span className="bg-[#080B12]/90 border border-[#1E293B] px-1.5 py-0.5 uppercase tracking-[0.06em]">
                     9:16 // TEXT MATCH CUT
                   </span>
-                  <span className="bg-[#080808]/90 border border-[#353535] px-1.5 py-0.5 text-[#FFE600]">
+                  <span className="bg-[#080B12]/90 border border-[#1E293B] px-1.5 py-0.5 text-[#2563EB]">
                     1080×1920
                   </span>
                 </div>
@@ -242,7 +242,7 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
                     transition={{ duration: 0.25 }}
                     className="pointer-events-none absolute inset-0 flex items-center justify-center"
                   >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-[2px] border-2 border-[#080808] bg-[#FFE600] text-[#080808] shadow-[4px_4px_0px_#080808]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-md border-2 border-[#080B12] bg-[#2563EB] text-[#080B12] shadow-[4px_4px_0px_#080B12]">
                       {pulseIcon === "play" ? <Play size={22} fill="currentColor" /> : <Pause size={22} fill="currentColor" />}
                     </div>
                   </motion.div>
@@ -259,22 +259,22 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
               aria-valuemax={Math.round(duration * 10)}
               aria-valuenow={Math.round(currentTime * 10)}
               tabIndex={0}
-              className="group/bar relative h-3 w-full cursor-pointer border-y-2 border-[#292929] bg-[#161616]"
+              className="group/bar relative h-3 w-full cursor-pointer border-y-2 border-[#1E293B] bg-[#1E293B]"
             >
               <div
-                className="h-full bg-[#FFE600] transition-[width] duration-75"
+                className="h-full bg-[#2563EB] transition-[width] duration-75"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
             {/* Clicky tactile transport controls */}
-            <div className="flex items-center justify-between gap-2 bg-[#0F0F0F] px-2.5 py-2.5">
+            <div className="flex items-center justify-between gap-2 bg-[#111827] px-2.5 py-2.5">
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={togglePlay}
                   aria-label={playing ? "Pause promo video" : "Play promo video"}
-                  className="flex h-8 w-8 items-center justify-center rounded-[2px] border-2 border-[#3F3F3F] bg-[#161616] text-[#F4F4F4] brutal-press brutal-press-secondary"
+                  className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[#334155] bg-[#1E293B] text-[#FFFFFF] brutal-press brutal-press-secondary"
                 >
                   {playing ? <Pause size={13} strokeWidth={2.5} /> : <Play size={13} strokeWidth={2.5} />}
                 </button>
@@ -283,10 +283,10 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
                   onClick={toggleMute}
                   aria-label={muted ? "Unmute promo video" : "Mute promo video"}
                   className={cn(
-                    "flex h-8 w-8 items-center justify-center rounded-[2px] border-2 brutal-press",
+                    "flex h-8 w-8 items-center justify-center rounded-md border-2 brutal-press",
                     !muted
-                      ? "border-[#FFE600] bg-[#FFE600] text-[#080808] shadow-[2px_2px_0px_#F4F4F4]"
-                      : "border-[#3F3F3F] bg-[#161616] text-[#F4F4F4] brutal-press-secondary"
+                      ? "border-[#2563EB] bg-[#2563EB] text-[#080B12] shadow-[2px_2px_0px_#FFFFFF]"
+                      : "border-[#334155] bg-[#1E293B] text-[#FFFFFF] brutal-press-secondary"
                   )}
                 >
                   {muted ? <VolumeX size={13} strokeWidth={2.4} /> : <Volume2 size={13} strokeWidth={2.4} />}
@@ -295,13 +295,13 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
                   type="button"
                   onClick={replay}
                   aria-label="Replay promo video"
-                  className="flex h-8 w-8 items-center justify-center rounded-[2px] border-2 border-[#3F3F3F] bg-[#161616] text-[#F4F4F4] brutal-press brutal-press-secondary"
+                  className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[#334155] bg-[#1E293B] text-[#FFFFFF] brutal-press brutal-press-secondary"
                 >
                   <RotateCcw size={13} strokeWidth={2.4} />
                 </button>
               </div>
 
-              <span className="font-mono text-[10px] font-medium tabular-nums text-[#BDBDBD]">
+              <span className="font-mono text-[10px] font-medium tabular-nums text-[#94A3B8]">
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
 
@@ -309,7 +309,7 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
                 type="button"
                 onClick={openTheater}
                 aria-label="Expand promo video"
-                className="flex h-8 w-8 items-center justify-center rounded-[2px] border-2 border-[#3F3F3F] bg-[#161616] text-[#FFE600] brutal-press brutal-press-secondary"
+                className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-[#334155] bg-[#1E293B] text-[#2563EB] brutal-press brutal-press-secondary"
               >
                 <Maximize2 size={13} strokeWidth={2.4} />
               </button>
@@ -334,18 +334,18 @@ export function PromoVideoPlayer({ className }: { className?: string }) {
               exit={{ scale: 0.94, y: 12, opacity: 0 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex w-full max-w-[430px] flex-col overflow-hidden rounded-[2px] border-2 border-[#FFE600] bg-[#0B0B0B] shadow-[10px_10px_0px_#FFE600]"
+              className="relative flex w-full max-w-[430px] flex-col overflow-hidden rounded-md border-2 border-[#2563EB] bg-[#111827] shadow-[10px_10px_0px_#2563EB]"
             >
-              <div className="flex h-11 items-center justify-between border-b-2 border-[#292929] bg-[#121212] px-4 font-mono text-[11px] font-bold">
-                <span className="flex items-center gap-2 text-[#FFE600]">
-                  <span className="h-2 w-2 bg-[#39FF88] animate-pulse" />
+              <div className="flex h-11 items-center justify-between border-b-2 border-[#1E293B] bg-[#111827] px-4 font-mono text-[11px] font-bold">
+                <span className="flex items-center gap-2 text-[#2563EB]">
+                  <span className="h-2 w-2 bg-[#2563EB] animate-pulse" />
                   THEATER // TEXTMATCHCUT-RETRIEVEOS.MP4
                 </span>
                 <button
                   type="button"
                   onClick={closeTheater}
                   aria-label="Close theater modal"
-                  className="flex h-7 w-7 items-center justify-center rounded-[2px] border-2 border-[#3F3F3F] bg-[#1A1A1A] text-[#F4F4F4] brutal-press brutal-press-secondary"
+                  className="flex h-7 w-7 items-center justify-center rounded-md border-2 border-[#334155] bg-[#1E293B] text-[#FFFFFF] brutal-press brutal-press-secondary"
                 >
                   <X size={14} strokeWidth={2.5} />
                 </button>

@@ -152,20 +152,20 @@ export default function PlaygroundPage() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[180px_minmax(0,1fr)_310px]">
         {/* History column */}
         <Card className="hidden h-[640px] flex-col p-3 xl:flex">
-          <div className="mb-2 px-2 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#777777]">
+          <div className="mb-2 px-2 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#64748B]">
             Conversations
           </div>
           <div className="flex-1 overflow-y-auto space-y-1">
             {(convsData?.items ?? []).length === 0 ? (
-              <div className="px-2 py-4 text-[11.5px] text-[#666666]">No history yet</div>
+              <div className="px-2 py-4 text-[11.5px] text-[#64748B]">No history yet</div>
             ) : (
               convsData?.items.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => loadConversation(c.id)}
                   className={`w-full truncate rounded px-2 py-1.5 text-left text-[12px] transition-colors ${conversationId === c.id
-                    ? "bg-[#202020] text-[#F4F4F4]"
-                    : "text-[#858585] hover:bg-[#141414] hover:text-[#BDBDBD]"
+                    ? "bg-[#1E293B] text-[#FFFFFF]"
+                    : "text-[#94A3B8] hover:bg-[#1E293B] hover:text-[#94A3B8]"
                     }`}
                 >
                   {c.title}
@@ -173,7 +173,7 @@ export default function PlaygroundPage() {
               ))
             )}
           </div>
-          <div className="mt-2 border-t border-[#202020] pt-3">
+          <div className="mt-2 border-t border-[#1E293B] pt-3">
             <Button
               variant="secondary"
               size="sm"
@@ -194,13 +194,13 @@ export default function PlaygroundPage() {
           <div className="space-stars-bg flex-1 overflow-y-auto p-5 space-y-5">
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <div className="font-mono text-[10px] tracking-[1px] text-[#777777]">
+                <div className="font-mono text-[10px] tracking-[1px] text-[#64748B]">
                   GROUNDED RAG PLAYGROUND
                 </div>
-                <h2 className="mt-2 text-[18px] font-medium text-[#F4F4F4]">
+                <h2 className="mt-2 text-[18px] font-medium text-[#FFFFFF]">
                   Ask a question about your indexed documents
                 </h2>
-                <p className="mt-1.5 max-w-[360px] text-[12.5px] text-[#777777]">
+                <p className="mt-1.5 max-w-[360px] text-[12.5px] text-[#64748B]">
                   Responses stream with inline source citations, retrieval scores, and a full inspectable trace on the right.
                 </p>
               </div>
@@ -211,9 +211,9 @@ export default function PlaygroundPage() {
                   className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
                 >
                   <div
-                    className={`max-w-[92%] rounded-[6px] border px-4 py-3 text-[13.5px] ${m.role === "user"
-                      ? "border-[#353535] bg-[#161616] text-[#F4F4F4]"
-                      : "border-[#202020] bg-[#0B0B0B] text-[#BDBDBD] retrive-prose"
+                    className={`max-w-[92%] rounded-lg border px-4 py-3 text-[13.5px] ${m.role === "user"
+                      ? "border-[#1E293B] bg-[#1E293B] text-[#FFFFFF]"
+                      : "border-[#1E293B] bg-[#111827] text-[#94A3B8] retrive-prose"
                       }`}
                   >
                     {m.role === "assistant" ? (
@@ -227,17 +227,17 @@ export default function PlaygroundPage() {
                   </div>
 
                   {m.role === "assistant" && m.trace && (
-                    <div className="mt-2 flex items-center gap-x-3 font-mono text-[10px] text-[#777777]">
+                    <div className="mt-2 flex items-center gap-x-3 font-mono text-[10px] text-[#64748B]">
                       <button
                         onClick={() => sendFeedback(m.id, "up")}
-                        className={m.feedback === "up" ? "text-[#F4F4F4]" : "hover:text-[#F4F4F4]"}
+                        className={m.feedback === "up" ? "text-[#FFFFFF]" : "hover:text-[#FFFFFF]"}
                         aria-label="Thumbs up"
                       >
                         <ThumbsUp size={12} />
                       </button>
                       <button
                         onClick={() => sendFeedback(m.id, "down")}
-                        className={m.feedback === "down" ? "text-[#F4F4F4]" : "hover:text-[#F4F4F4]"}
+                        className={m.feedback === "down" ? "text-[#FFFFFF]" : "hover:text-[#FFFFFF]"}
                         aria-label="Thumbs down"
                       >
                         <ThumbsDown size={12} />
@@ -250,7 +250,7 @@ export default function PlaygroundPage() {
             <div ref={bottomRef} />
           </div>
 
-          <form onSubmit={handleSend} className="border-t border-[#202020] bg-[#0B0B0B] p-3 flex gap-2">
+          <form onSubmit={handleSend} className="border-t border-[#1E293B] bg-[#111827] p-3 flex gap-2">
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -269,57 +269,57 @@ export default function PlaygroundPage() {
 
         {/* Trace Inspector column */}
         <Card className="h-[640px] overflow-y-auto p-4">
-          <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-2.5">
-            <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-[1px] text-[#A2A2A2]">
+          <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-2.5">
+            <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-[1px] text-[#94A3B8]">
               <Terminal size={12} /> QUERY TRACE
             </span>
             {activeTrace && <StatusBadge status={activeTrace.mode.toUpperCase()} />}
           </div>
 
           {!activeTrace ? (
-            <p className="py-10 text-center text-[12px] text-[#777777]">
+            <p className="py-10 text-center text-[12px] text-[#64748B]">
               Send a query or click &quot;Inspect trace&quot; on any answer to examine retrieved chunks, scores, tokens, and cost.
             </p>
           ) : (
             <div className="space-y-4 text-[11.5px]">
               <div className="grid grid-cols-2 gap-2 font-mono text-[10px]">
-                <div className="rounded border border-[#202020] bg-[#0B0B0B] p-2.5">
-                  <div className="text-[#777777]">LATENCY</div>
-                  <div className="mt-1 text-[#F4F4F4]">{activeTrace.latency_ms} ms</div>
+                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
+                  <div className="text-[#64748B]">LATENCY</div>
+                  <div className="mt-1 text-[#FFFFFF]">{activeTrace.latency_ms} ms</div>
                 </div>
-                <div className="rounded border border-[#202020] bg-[#0B0B0B] p-2.5">
-                  <div className="text-[#777777]">TOKENS</div>
-                  <div className="mt-1 text-[#F4F4F4]">{activeTrace.total_tokens}</div>
+                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
+                  <div className="text-[#64748B]">TOKENS</div>
+                  <div className="mt-1 text-[#FFFFFF]">{activeTrace.total_tokens}</div>
                 </div>
-                <div className="rounded border border-[#202020] bg-[#0B0B0B] p-2.5">
-                  <div className="text-[#777777]">EMBEDDING</div>
-                  <div className="mt-1 text-[#F4F4F4] truncate">{activeTrace.embedding_status}</div>
+                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
+                  <div className="text-[#64748B]">EMBEDDING</div>
+                  <div className="mt-1 text-[#FFFFFF] truncate">{activeTrace.embedding_status}</div>
                 </div>
-                <div className="rounded border border-[#202020] bg-[#0B0B0B] p-2.5">
-                  <div className="text-[#777777]">EST. COST</div>
-                  <div className="mt-1 text-[#F4F4F4]">${activeTrace.estimated_cost_usd.toFixed(6)}</div>
+                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
+                  <div className="text-[#64748B]">EST. COST</div>
+                  <div className="mt-1 text-[#FFFFFF]">${activeTrace.estimated_cost_usd.toFixed(6)}</div>
                 </div>
               </div>
 
               <div>
-                <div className="mb-2 font-mono text-[9.5px] uppercase text-[#777777]">
+                <div className="mb-2 font-mono text-[9.5px] uppercase text-[#64748B]">
                   Retrieved Candidates ({activeTrace.retrieved_candidates.length})
                 </div>
                 <div className="space-y-2">
                   {activeTrace.retrieved_candidates.map((cand, i) => (
-                    <div key={cand.chunk_id} className="rounded border border-[#202020] bg-[#0B0B0B] p-2.5">
-                      <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] text-[#A2A2A2]">
+                    <div key={cand.chunk_id} className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] text-[#94A3B8]">
                         <span className="truncate">[{i + 1}] {cand.document_name}</span>
-                        <span className="shrink-0 text-[#F4F4F4]">
+                        <span className="shrink-0 text-[#FFFFFF]">
                           {cand.rerank_score !== null && cand.rerank_score !== undefined
                             ? `rerank ${cand.rerank_score.toFixed(3)}`
                             : `vec ${cand.vector_score.toFixed(3)}`}
                         </span>
                       </div>
-                      <div className="mt-0.5 font-mono text-[9px] text-[#666666] truncate">
+                      <div className="mt-0.5 font-mono text-[9px] text-[#64748B] truncate">
                         {cand.heading_path}
                       </div>
-                      <p className="mt-1.5 line-clamp-4 text-[11px] leading-[16px] text-[#858585]">
+                      <p className="mt-1.5 line-clamp-4 text-[11px] leading-[16px] text-[#94A3B8]">
                         {cand.text}
                       </p>
                     </div>

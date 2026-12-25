@@ -245,21 +245,21 @@ export default function DocsPage() {
   const groups = Array.from(new Set(docSections.map((s) => s.group)));
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F4F4F4]">
+    <div className="min-h-screen bg-[#080B12] text-[#FFFFFF]">
       <PublicNavbar />
 
       <div className="mx-auto grid max-w-[1440px] gap-10 px-6 py-12 lg:grid-cols-[240px_1fr] lg:px-[120px] lg:py-16">
         <aside className="lg:sticky lg:top-[96px] lg:self-start">
-          <div className="mb-4 font-mono text-[10px] tracking-[1.2px] uppercase text-[#777777]">
+          <div className="mb-4 font-mono text-[10px] tracking-[1.2px] uppercase text-[#64748B]">
             DOCUMENTATION
           </div>
           <nav className="space-y-5">
             {groups.map((group) => (
               <div key={group}>
-                <div className="mb-2 font-mono text-[9.5px] tracking-[0.8px] uppercase text-[#666666]">
+                <div className="mb-2 font-mono text-[9.5px] tracking-[0.8px] uppercase text-[#64748B]">
                   {group}
                 </div>
-                <ul className="space-y-1 border-l border-[#202020]">
+                <ul className="space-y-1 border-l border-[#1E293B]">
                   {docSections
                     .filter((s) => s.group === group)
                     .map((sec) => (
@@ -270,8 +270,8 @@ export default function DocsPage() {
                           className={cn(
                             "-ml-px block border-l py-1 pl-3 text-[13px] transition-colors",
                             activeId === sec.id
-                              ? "border-[#F4F4F4] text-[#F4F4F4]"
-                              : "border-transparent text-[#858585] hover:border-[#4A4A4A] hover:text-[#BDBDBD]"
+                              ? "border-[#FFFFFF] text-[#FFFFFF]"
+                              : "border-transparent text-[#94A3B8] hover:border-[#334155] hover:text-[#94A3B8]"
                           )}
                         >
                           {sec.title}
@@ -285,14 +285,14 @@ export default function DocsPage() {
         </aside>
 
         <article className="min-w-0 max-w-[820px]">
-          <div className="mb-10 border-b border-[#292929] pb-8">
-            <div className="font-mono text-[11px] tracking-[1.2px] text-[#A2A2A2]">
+          <div className="mb-10 border-b border-[#1E293B] pb-8">
+            <div className="font-mono text-[11px] tracking-[1.2px] text-[#94A3B8]">
               DOCS / RETRIVEOS V1
             </div>
-            <h1 className="mt-3 text-[36px] font-medium tracking-[-1.6px] text-[#F4F4F4] sm:text-[44px]">
+            <h1 className="mt-3 text-[36px] font-medium tracking-[-1.6px] text-[#FFFFFF] sm:text-[44px]">
               Platform Documentation
             </h1>
-            <p className="mt-3 text-[15px] leading-[24px] text-[#A2A2A2]">
+            <p className="mt-3 text-[15px] leading-[24px] text-[#94A3B8]">
               Technical reference for RetriveOs architecture, autonomous agents,
               ingestion, evaluation, deployments, and REST APIs.
             </p>
@@ -303,12 +303,12 @@ export default function DocsPage() {
               <section
                 key={sec.id}
                 id={sec.id}
-                className="scroll-mt-[96px] border-b border-[#202020] pb-10 retrive-prose"
+                className="scroll-mt-[96px] border-b border-[#1E293B] pb-10 retrive-prose"
               >
-                <div className="mb-2 font-mono text-[9.5px] tracking-[1px] uppercase text-[#777777]">
+                <div className="mb-2 font-mono text-[9.5px] tracking-[1px] uppercase text-[#64748B]">
                   {sec.group}
                 </div>
-                <h2 className="!mt-0 text-[24px] font-medium tracking-[-0.7px] text-[#F4F4F4]">
+                <h2 className="!mt-0 text-[24px] font-medium tracking-[-0.7px] text-[#FFFFFF]">
                   {sec.title}
                 </h2>
                 <div className="mt-4 text-[14.5px] leading-[24px]">{sec.content}</div>

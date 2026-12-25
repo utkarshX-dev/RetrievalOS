@@ -58,11 +58,11 @@ export function CommandPalette({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="hidden h-9 items-center gap-2.5 rounded-[6px] border border-[#323232] bg-[#141414] px-3 text-[12px] text-[#B0B0B0] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all hover:border-[#FFE600]/60 hover:bg-[#1A1A1A] hover:text-[#F4F4F4] sm:inline-flex"
+        className="hidden h-9 items-center gap-2.5 rounded-lg border border-[#1E293B] bg-[#1E293B] px-3 text-[12px] text-[#94A3B8] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all hover:border-[#2563EB]/60 hover:bg-[#1E293B] hover:text-[#FFFFFF] sm:inline-flex"
       >
-        <Search size={13} className="text-[#FFE600]" />
+        <Search size={13} className="text-[#2563EB]" />
         <span>Quick jump</span>
-        <kbd className="ml-1.5 rounded-[4px] border border-[#323232] bg-[#0B0B0B] px-1.5 py-0.5 font-mono text-[9.5px] text-[#B0B0B0]">
+        <kbd className="ml-1.5 rounded-lg border border-[#1E293B] bg-[#111827] px-1.5 py-0.5 font-mono text-[9.5px] text-[#94A3B8]">
           ⌘K
         </kbd>
       </button>
@@ -75,56 +75,56 @@ export function CommandPalette({
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-[540px] overflow-hidden rounded-[6px] border-2 border-[#353535] bg-[#0B0B0B] shadow-[8px_8px_0px_#141414]"
+            className="w-full max-w-[540px] overflow-hidden rounded-2xl border border-[#1E293B] bg-[#111827] shadow-[0_24px_72px_rgba(0,0,0,0.45)]"
             onClick={(e) => e.stopPropagation()}
           >
             <Command className="w-full">
-              <div className="flex items-center border-b border-[#232323] px-3.5">
-                <Search size={15} className="mr-2.5 text-[#777777]" />
+              <div className="flex items-center border-b border-[#1E293B] px-3.5">
+                <Search size={15} className="mr-2.5 text-[#64748B]" />
                 <Command.Input
                   autoFocus
                   placeholder="Jump to page, project, or action..."
-                  className="h-12 w-full bg-transparent text-[13.5px] text-[#F4F4F4] placeholder:text-[#666666] outline-none"
+                  className="h-12 w-full bg-transparent text-[13.5px] text-[#FFFFFF] placeholder:text-[#64748B] outline-none"
                 />
-                <kbd className="rounded border border-[#292929] px-1.5 py-0.5 font-mono text-[9.5px] text-[#777777]">
+                <kbd className="rounded border border-[#1E293B] px-1.5 py-0.5 font-mono text-[9.5px] text-[#64748B]">
                   ESC
                 </kbd>
               </div>
 
               <Command.List className="max-h-[340px] overflow-y-auto p-2 text-[13px]">
-                <Command.Empty className="py-8 text-center text-[12.5px] text-[#777777]">
+                <Command.Empty className="py-8 text-center text-[12.5px] text-[#64748B]">
                   No matching commands.
                 </Command.Empty>
 
-                <Command.Group heading="Workspace" className="px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#666666]">
+                <Command.Group heading="Workspace" className="px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#64748B]">
                   <Command.Item
                     onSelect={() => go("/dashboard")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-[#BDBDBD] aria-selected:bg-[#1B1B1B] aria-selected:text-[#F4F4F4]"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[#94A3B8] aria-selected:bg-[#1E293B] aria-selected:text-[#FFFFFF]"
                   >
                     <LayoutDashboard size={14} /> Overview
                   </Command.Item>
                   <Command.Item
                     onSelect={() => go("/projects")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-[#BDBDBD] aria-selected:bg-[#1B1B1B] aria-selected:text-[#F4F4F4]"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[#94A3B8] aria-selected:bg-[#1E293B] aria-selected:text-[#FFFFFF]"
                   >
                     <FolderKanban size={14} /> Projects
                   </Command.Item>
                   <Command.Item
                     onSelect={() => go("/projects/new")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-[#BDBDBD] aria-selected:bg-[#1B1B1B] aria-selected:text-[#FFE600]"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[#94A3B8] aria-selected:bg-[#1E293B] aria-selected:text-[#2563EB]"
                   >
                     <Plus size={14} /> Create New Project
                   </Command.Item>
                   <Command.Item
                     onSelect={() => go("/settings")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-[#BDBDBD] aria-selected:bg-[#1B1B1B] aria-selected:text-[#F4F4F4]"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[#94A3B8] aria-selected:bg-[#1E293B] aria-selected:text-[#FFFFFF]"
                   >
                     <Settings size={14} /> Settings &amp; Providers
                   </Command.Item>
                 </Command.Group>
 
                 {targetProj && (
-                  <Command.Group heading="Active Project" className="mt-2 px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#666666]">
+                  <Command.Group heading="Active Project" className="mt-2 px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#64748B]">
                     {[
                       { label: "Knowledge Base", seg: "knowledge-base", icon: FileText },
                       { label: "Pipeline Architecture", seg: "pipeline", icon: Workflow },
@@ -140,7 +140,7 @@ export function CommandPalette({
                       <Command.Item
                         key={seg}
                         onSelect={() => go(`/projects/${targetProj}/${seg}`)}
-                        className="flex cursor-pointer items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-[#BDBDBD] aria-selected:bg-[#1B1B1B] aria-selected:text-[#F4F4F4]"
+                        className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[#94A3B8] aria-selected:bg-[#1E293B] aria-selected:text-[#FFFFFF]"
                       >
                         <Icon size={14} /> {label}
                       </Command.Item>
@@ -149,15 +149,15 @@ export function CommandPalette({
                 )}
 
                 {projects.length > 0 && (
-                  <Command.Group heading="Switch Project" className="mt-2 px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#666666]">
+                  <Command.Group heading="Switch Project" className="mt-2 px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#64748B]">
                     {projects.map((p) => (
                       <Command.Item
                         key={p.id}
                         onSelect={() => go(`/projects/${p.id}`)}
-                        className="flex cursor-pointer items-center justify-between rounded-[4px] px-2.5 py-2 text-[#BDBDBD] aria-selected:bg-[#1B1B1B] aria-selected:text-[#F4F4F4]"
+                        className="flex cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-[#94A3B8] aria-selected:bg-[#1E293B] aria-selected:text-[#FFFFFF]"
                       >
                         <span>{p.name}</span>
-                        <span className="font-mono text-[10px] text-[#777777]">{p.pipeline_status}</span>
+                        <span className="font-mono text-[10px] text-[#64748B]">{p.pipeline_status}</span>
                       </Command.Item>
                     ))}
                   </Command.Group>

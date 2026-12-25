@@ -31,7 +31,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#080808] text-[#f4f4f4] font-sans selection:bg-[#FFE600] selection:text-[#080808]">
+      <body className="min-h-full flex flex-col bg-[#080B12] text-[#FFFFFF] font-sans selection:bg-[#2563EB] selection:text-[#080B12]">
         <Providers>{children}</Providers>
       </body>
     </html>

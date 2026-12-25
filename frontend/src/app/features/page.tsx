@@ -17,10 +17,10 @@ const features = [
       "Constraint-weighted recommendations",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Architecture search</span>
-          <span className="font-mono text-[9.5px] text-[#777777]">ORCHESTRATOR</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Architecture search</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">ORCHESTRATOR</span>
         </div>
         <div className="grid grid-cols-4 gap-2 text-center font-mono text-[9.5px]">
           {[
@@ -29,18 +29,18 @@ const features = [
             ["03 / SEARCH", "Hybrid retrieval"],
             ["04 / RANK", "Reranker"],
           ].map(([k, v]) => (
-            <div key={k} className="rounded border border-[#292929] bg-[#101010] p-2.5">
-              <div className="text-[#777777]">{k}</div>
-              <div className="mt-1 text-[#F4F4F4]">{v}</div>
+            <div key={k} className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
+              <div className="text-[#64748B]">{k}</div>
+              <div className="mt-1 text-[#FFFFFF]">{v}</div>
             </div>
           ))}
         </div>
-        <div className="mt-4 space-y-2 border-t border-[#202020] pt-3 font-mono text-[10px]">
-          <div className="flex justify-between text-[#F4F4F4]">
+        <div className="mt-4 space-y-2 border-t border-[#1E293B] pt-3 font-mono text-[10px]">
+          <div className="flex justify-between text-[#FFFFFF]">
             <span>A / Hybrid + rerank</span>
             <span>92.4%</span>
           </div>
-          <div className="flex justify-between text-[#777777]">
+          <div className="flex justify-between text-[#64748B]">
             <span>B / Dense only</span>
             <span>85.8%</span>
           </div>
@@ -59,27 +59,27 @@ const features = [
       "Table header and code-fence preservation",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Chunk Inspector</span>
-          <span className="font-mono text-[9.5px] text-[#777777]">DOCUMENT VIEW</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Chunk Inspector</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">DOCUMENT VIEW</span>
         </div>
-        <div className="mb-3 rounded border border-[#292929] bg-[#101010] px-3 py-2 font-mono text-[11px] text-[#F4F4F4]">
+        <div className="mb-3 rounded border border-[#1E293B] bg-[#111827] px-3 py-2 font-mono text-[11px] text-[#FFFFFF]">
           integration-guide.md
         </div>
-        <div className="grid grid-cols-4 gap-1.5 font-mono text-[9.5px] text-[#A2A2A2]">
+        <div className="grid grid-cols-4 gap-1.5 font-mono text-[9.5px] text-[#94A3B8]">
           {["Heading", "Body", "Code block", "Table"].map((t) => (
-            <div key={t} className="rounded border border-[#292929] bg-[#141414] py-1.5 text-center">
+            <div key={t} className="rounded border border-[#1E293B] bg-[#1E293B] py-1.5 text-center">
               {t}
             </div>
           ))}
         </div>
-        <div className="mt-3 space-y-1.5 font-mono text-[10px] text-[#A2A2A2]">
-          <div className="flex justify-between border-b border-[#202020] py-1.5">
+        <div className="mt-3 space-y-1.5 font-mono text-[10px] text-[#94A3B8]">
+          <div className="flex justify-between border-b border-[#1E293B] py-1.5">
             <span>01 Authentication overview</span>
             <span>284 tokens</span>
           </div>
-          <div className="flex justify-between border-b border-[#202020] py-1.5">
+          <div className="flex justify-between border-b border-[#1E293B] py-1.5">
             <span>02 Token refresh example</span>
             <span>312 tokens</span>
           </div>
@@ -102,10 +102,10 @@ const features = [
       "Isolated per-project vector namespaces",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Embedding profile</span>
-          <span className="font-mono text-[9.5px] text-[#777777]">DIMENSION CHECK</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Embedding profile</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">DIMENSION CHECK</span>
         </div>
         <div className="space-y-4 font-mono text-[10px]">
           {[
@@ -113,12 +113,12 @@ const features = [
             { name: "multilingual-e5-large", dim: "1024d", width: "86%" },
           ].map((m) => (
             <div key={m.name}>
-              <div className="mb-1.5 flex justify-between text-[#F4F4F4]">
+              <div className="mb-1.5 flex justify-between text-[#FFFFFF]">
                 <span>{m.name}</span>
-                <span className="text-[#A2A2A2]">{m.dim}</span>
+                <span className="text-[#94A3B8]">{m.dim}</span>
               </div>
-              <div className="h-1.5 w-full rounded bg-[#1B1B1B]">
-                <div className="h-full rounded bg-[#D6D6D6]" style={{ width: m.width }} />
+              <div className="h-1.5 w-full rounded bg-[#1E293B]">
+                <div className="h-full rounded bg-[#CBD5E1]" style={{ width: m.width }} />
               </div>
             </div>
           ))}
@@ -137,22 +137,22 @@ const features = [
       "Metadata filtering & tenant scoping",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Retrieval comparison</span>
-          <span className="font-mono text-[9.5px] text-[#777777]">SAME QUERY</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Retrieval comparison</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">SAME QUERY</span>
         </div>
-        <div className="mb-3 rounded border border-[#292929] bg-[#101010] px-3 py-2 text-[11px] text-[#F4F4F4]">
+        <div className="mb-3 rounded border border-[#1E293B] bg-[#111827] px-3 py-2 text-[11px] text-[#FFFFFF]">
           “How do I rotate an API key?”
         </div>
         <div className="grid grid-cols-2 gap-3 font-mono text-[10px]">
-          <div className="rounded border border-[#202020] bg-[#101010] p-3 text-[#777777]">
-            <div className="mb-2 text-[#A2A2A2]">BASELINE</div>
+          <div className="rounded border border-[#1E293B] bg-[#111827] p-3 text-[#64748B]">
+            <div className="mb-2 text-[#94A3B8]">BASELINE</div>
             <div>01 Access roles</div>
             <div>02 Credential overview</div>
             <div>03 Rotate an API key</div>
           </div>
-          <div className="rounded border border-[#4A4A4A] bg-[#141414] p-3 text-[#F4F4F4]">
+          <div className="rounded border border-[#334155] bg-[#1E293B] p-3 text-[#FFFFFF]">
             <div className="mb-2">OPTIMIZED</div>
             <div>01 Rotate an API key</div>
             <div>02 API key lifecycle</div>
@@ -173,10 +173,10 @@ const features = [
       "Inspectable per-case evidence traces",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Evaluation report</span>
-          <span className="rounded border border-[#4A4A4A] px-2 py-0.5 font-mono text-[9px] text-[#F4F4F4]">
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Evaluation report</span>
+          <span className="rounded border border-[#334155] px-2 py-0.5 font-mono text-[9px] text-[#FFFFFF]">
             PASS
           </span>
         </div>
@@ -186,10 +186,10 @@ const features = [
             ["MRR", "0.89", "DETERMINISTIC"],
             ["Faithfulness", "0.94", "MODEL-BASED"],
           ].map(([k, v, tag]) => (
-            <div key={k} className="rounded border border-[#292929] bg-[#101010] p-3">
-              <div className="text-[10px] text-[#777777]">{k}</div>
-              <div className="mt-1 text-[20px] font-medium text-[#F4F4F4]">{v}</div>
-              <div className="mt-1 font-mono text-[8px] text-[#666666]">{tag}</div>
+            <div key={k} className="rounded border border-[#1E293B] bg-[#111827] p-3">
+              <div className="text-[10px] text-[#64748B]">{k}</div>
+              <div className="mt-1 text-[20px] font-medium text-[#FFFFFF]">{v}</div>
+              <div className="mt-1 font-mono text-[8px] text-[#64748B]">{tag}</div>
             </div>
           ))}
         </div>
@@ -207,16 +207,16 @@ const features = [
       "One-click winner promotion",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Experiment history</span>
-          <span className="font-mono text-[9.5px] text-[#777777]">TRACKED RUNS</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Experiment history</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">TRACKED RUNS</span>
         </div>
         <svg viewBox="0 0 420 110" className="h-[110px] w-full">
           {[22, 50, 78, 100].map((y) => (
-            <line key={y} x1="0" y1={y} x2="420" y2={y} stroke="#202020" strokeWidth="1" />
+            <line key={y} x1="0" y1={y} x2="420" y2={y} stroke="#1E293B" strokeWidth="1" />
           ))}
-          <polyline points="20,86 110,72 200,56 290,42 390,26" fill="none" stroke="#F4F4F4" strokeWidth="1.8" />
+          <polyline points="20,86 110,72 200,56 290,42 390,26" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
           {[
             [20, 86],
             [110, 72],
@@ -224,7 +224,7 @@ const features = [
             [290, 42],
             [390, 26],
           ].map(([x, y], idx) => (
-            <circle key={idx} cx={x} cy={y} r="3" fill="#F4F4F4" />
+            <circle key={idx} cx={x} cy={y} r="3" fill="#FFFFFF" />
           ))}
         </svg>
       </div>
@@ -241,10 +241,10 @@ const features = [
       "Inline [n] citation mapping to chunks",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Trace Inspector</span>
-          <span className="font-mono text-[9.5px] text-[#777777]">TRACE LOG</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Trace Inspector</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">TRACE LOG</span>
         </div>
         <div className="grid grid-cols-3 gap-2 font-mono text-[9.5px]">
           {[
@@ -252,9 +252,9 @@ const features = [
             ["02 / RETRIEVE", "Top-K scored"],
             ["03 / GENERATE", "Grounded answer"],
           ].map(([k, v]) => (
-            <div key={k} className="rounded border border-[#292929] bg-[#101010] p-2.5">
-              <div className="text-[#777777]">{k}</div>
-              <div className="mt-1 text-[#F4F4F4]">{v}</div>
+            <div key={k} className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
+              <div className="text-[#64748B]">{k}</div>
+              <div className="mt-1 text-[#FFFFFF]">{v}</div>
             </div>
           ))}
         </div>
@@ -272,10 +272,10 @@ const features = [
       "Atomic version switch & obsolete cleanup",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Index activity</span>
-          <span className="font-mono text-[9.5px] text-[#F4F4F4]">SYNC COMPLETE</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Index activity</span>
+          <span className="font-mono text-[9.5px] text-[#FFFFFF]">SYNC COMPLETE</span>
         </div>
         <div className="grid grid-cols-3 gap-2 font-mono">
           {[
@@ -283,9 +283,9 @@ const features = [
             ["01", "ADDED"],
             ["01", "REMOVED"],
           ].map(([n, l]) => (
-            <div key={l} className="rounded border border-[#292929] bg-[#101010] p-3 text-center">
-              <div className="text-[20px] font-medium text-[#F4F4F4]">{n}</div>
-              <div className="text-[9px] text-[#777777]">{l}</div>
+            <div key={l} className="rounded border border-[#1E293B] bg-[#111827] p-3 text-center">
+              <div className="text-[20px] font-medium text-[#FFFFFF]">{n}</div>
+              <div className="text-[9px] text-[#64748B]">{l}</div>
             </div>
           ))}
         </div>
@@ -303,10 +303,10 @@ const features = [
       "Instant rollback without re-ingestion",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Pipeline versions</span>
-          <span className="font-mono text-[9.5px] text-[#777777]">RELEASE HISTORY</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Pipeline versions</span>
+          <span className="font-mono text-[9.5px] text-[#64748B]">RELEASE HISTORY</span>
         </div>
         <div className="space-y-2 font-mono text-[10px]">
           {[
@@ -314,12 +314,12 @@ const features = [
             ["v03", "Hybrid search", "ROLL BACK"],
             ["v02", "Dense retrieval", "ARCHIVED"],
           ].map(([v, label, state]) => (
-            <div key={v} className="flex items-center justify-between rounded border border-[#292929] bg-[#101010] px-3 py-2">
+            <div key={v} className="flex items-center justify-between rounded border border-[#1E293B] bg-[#111827] px-3 py-2">
               <span>
-                <span className="mr-3 text-[#777777]">{v}</span>
-                <span className="text-[#F4F4F4]">{label}</span>
+                <span className="mr-3 text-[#64748B]">{v}</span>
+                <span className="text-[#FFFFFF]">{label}</span>
               </span>
-              <span className={state === "LIVE" ? "text-[#F4F4F4]" : "text-[#777777]"}>{state}</span>
+              <span className={state === "LIVE" ? "text-[#FFFFFF]" : "text-[#64748B]"}>{state}</span>
             </div>
           ))}
         </div>
@@ -337,16 +337,16 @@ const features = [
       "Live query logs, latency P50/P95 & feedback",
     ],
     card: (
-      <div className="rounded-[8px] border border-[#292929] bg-[#0D0D0D] p-5">
-        <div className="mb-3 flex items-center justify-between border-b border-[#202020] pb-3">
-          <span className="text-[12px] font-medium text-[#F4F4F4]">Deploy pipeline</span>
-          <span className="font-mono text-[9.5px] text-[#F4F4F4]">● LIVE</span>
+      <div className="rounded-xl border border-[#1E293B] bg-[#111827] p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <span className="text-[12px] font-medium text-[#FFFFFF]">Deploy pipeline</span>
+          <span className="font-mono text-[9.5px] text-[#FFFFFF]">● LIVE</span>
         </div>
-        <div className="rounded border border-[#292929] bg-[#101010] p-3 font-mono text-[10px] text-[#A2A2A2]">
-          <div className="mb-1 text-[#777777]">API ENDPOINT</div>
-          <div className="text-[#F4F4F4]">POST &nbsp;/v1/query</div>
+        <div className="rounded border border-[#1E293B] bg-[#111827] p-3 font-mono text-[10px] text-[#94A3B8]">
+          <div className="mb-1 text-[#64748B]">API ENDPOINT</div>
+          <div className="text-[#FFFFFF]">POST &nbsp;/v1/query</div>
         </div>
-        <div className="mt-3 flex justify-between font-mono text-[9.5px] text-[#777777]">
+        <div className="mt-3 flex justify-between font-mono text-[9.5px] text-[#64748B]">
           <span>HOSTED CHATBOT | API</span>
           <span>RATE LIMITED</span>
         </div>
@@ -357,37 +357,37 @@ const features = [
 
 export default function FeaturesPage() {
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F4F4F4]">
+    <div className="min-h-screen bg-[#080B12] text-[#FFFFFF]">
       <ScrollProgress />
       <PublicNavbar />
 
-      <main className="mx-auto max-w-[1440px]">
-        <section className="brutal-grid-bg border-b-2 border-[#262626] px-6 pt-16 pb-12 lg:px-[104px] lg:pt-[76px]">
+      <main className="mx-auto max-w-7xl">
+        <section className="brutal-grid-bg border-b border-[#1E293B] px-4 pb-12 pt-16 sm:px-6 lg:px-8 lg:pb-16 lg:pt-20">
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <div className="mb-4">
                 <Eyebrow>PLATFORM CAPABILITIES</Eyebrow>
               </div>
-              <h1 className="max-w-[580px] text-[42px] font-bold leading-[1.03] tracking-[-0.04em] text-[#F4F4F4] sm:text-[56px]">
+              <h1 className="max-w-[580px] text-[42px] font-bold leading-[1.03] tracking-[-0.04em] text-[#FFFFFF] sm:text-[56px]">
                 Everything required to engineer{" "}
                 <span className="highlighter-mark">better</span> RAG systems.
               </h1>
-              <p className="mt-5 max-w-[490px] text-[16px] leading-[1.6] text-[#B0B0B0]">
+              <p className="mt-5 max-w-[490px] text-[16px] leading-[1.6] text-[#94A3B8]">
                 RetriveOs discovers RAG architectures for your documents, evaluates
                 them on real queries, and optimizes each pipeline before you deploy.
               </p>
             </div>
 
-            <div className="rounded-[2px] border-2 border-[#353535] bg-[#0B0B0B] p-5 shadow-[6px_6px_0px_#FFE600]">
-              <div className="mb-4 flex items-center justify-between border-b-2 border-[#252525] pb-3 font-mono text-[10px] font-bold tracking-[1px] text-[#FFE600]">
+            <div className="rounded-2xl border border-[#1E293B] bg-[#111827] p-5 shadow-[0_20px_52px_rgba(0,0,0,0.25)]">
+              <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3 text-[11px] font-semibold tracking-wide text-[#93C5FD]">
                 <span>SYSTEM / LIFECYCLE</span>
               </div>
-              <div className="space-y-3 font-mono text-[9.5px] font-bold text-[#9A9A9A]">
+              <div className="space-y-3 font-mono text-[9.5px] font-bold text-[#94A3B8]">
                 {[
-                  { label: "DISCOVER", active: [1, 2], c: "#FFE600" },
-                  { label: "EVALUATE", active: [2, 3, 4], c: "#39FF88" },
-                  { label: "OPTIMIZE", active: [4, 5, 6], c: "#FFE600" },
-                  { label: "DEPLOY", active: [6, 7, 8], c: "#39FF88" },
+                  { label: "DISCOVER", active: [1, 2], c: "#2563EB" },
+                  { label: "EVALUATE", active: [2, 3, 4], c: "#2563EB" },
+                  { label: "OPTIMIZE", active: [4, 5, 6], c: "#2563EB" },
+                  { label: "DEPLOY", active: [6, 7, 8], c: "#2563EB" },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center gap-3">
                     <span className="w-20 shrink-0">{row.label}</span>
@@ -395,9 +395,9 @@ export default function FeaturesPage() {
                       {Array.from({ length: 10 }).map((_, i) => (
                         <span
                           key={i}
-                          className="h-4 rounded-[1px] border border-[#252525]"
+                          className="h-4 rounded-sm border border-[#1E293B]"
                           style={{
-                            backgroundColor: row.active.includes(i) ? row.c : "#141414",
+                            backgroundColor: row.active.includes(i) ? row.c : "#1E293B",
                           }}
                         />
                       ))}
@@ -405,37 +405,37 @@ export default function FeaturesPage() {
                   </div>
                 ))}
               </div>
-              <div className="mt-4 flex justify-between border-t-2 border-[#202020] pt-3 font-mono text-[9.5px] text-[#7F7F7F]">
+              <div className="mt-4 flex justify-between border-t border-[#1E293B] pt-3 font-mono text-[9.5px] text-[#64748B]">
                 <span>INPUT / DOCUMENTS</span>
                 <span>OUTPUT / PIPELINE</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-14 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#8F8F8F]">
+          <div className="mt-14 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#94A3B8]">
             <span>RETRIVEOS / FEATURES</span>
-            <span className="text-[#FFE600]">{features.length} CAPABILITY GROUPS</span>
+            <span className="text-[#2563EB]">{features.length} CAPABILITY GROUPS</span>
           </div>
         </section>
 
-        <div className="px-6 lg:px-[104px]">
+        <div className="px-4 sm:px-6 lg:px-8">
           {features.map((feat, idx) => {
             const reversed = idx % 2 === 1;
             return (
               <BrutalReveal key={feat.eyebrow}>
-                <section className="grid items-center gap-10 border-b-2 border-[#202020] py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
+                <section className="grid items-center gap-10 border-b border-[#1E293B] py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
                   <div className={reversed ? "lg:order-2" : ""}>
                     <Eyebrow>{feat.eyebrow}</Eyebrow>
-                    <h2 className="mt-3 text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-[#F4F4F4] sm:text-[36px]">
+                    <h2 className="mt-3 text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-[#FFFFFF] sm:text-[36px]">
                       {feat.title}
                     </h2>
-                    <p className="mt-4 text-[15px] leading-[1.6] text-[#B0B0B0]">
+                    <p className="mt-4 text-[15px] leading-[1.6] text-[#94A3B8]">
                       {feat.description}
                     </p>
                     <ul className="mt-5 space-y-2.5">
                       {feat.bullets.map((b) => (
-                        <li key={b} className="flex items-center gap-2.5 text-[13.5px] text-[#D0D0D0]">
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-[#FFE600] text-[#080808]">
+                        <li key={b} className="flex items-center gap-2.5 text-[13.5px] text-[#CBD5E1]">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#2563EB] text-[#080B12]">
                             <Check size={12} strokeWidth={3} />
                           </span>
                           <span>{b}</span>
@@ -450,10 +450,10 @@ export default function FeaturesPage() {
           })}
         </div>
 
-        <section className="px-6 py-24 text-center lg:px-[104px]">
-          <div className="mx-auto max-w-[820px] rounded-[2px] border-2 border-[#FFE600] bg-[#0F0F0F] p-12 shadow-[8px_8px_0px_#FFE600]">
+        <section className="px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-24">
+          <div className="mx-auto max-w-[820px] rounded-3xl border border-[#2563EB]/25 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.14),transparent_65%),#111827] p-8 shadow-[0_24px_72px_rgba(0,0,0,0.28)] sm:p-12">
             <Eyebrow>NEXT / GET STARTED</Eyebrow>
-            <h2 className="mx-auto mt-4 max-w-[640px] text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-[#F4F4F4] sm:text-[48px]">
+            <h2 className="mx-auto mt-4 max-w-[640px] text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-[#FFFFFF] sm:text-[48px]">
               Build your first optimized RAG pipeline.
             </h2>
             <div className="mt-8 flex justify-center">

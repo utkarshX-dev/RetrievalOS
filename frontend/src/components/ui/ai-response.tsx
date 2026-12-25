@@ -50,7 +50,7 @@ export function AIResponse({
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={cn("group relative space-y-3", className)}
     >
-      <div className="retrive-prose text-[13.5px] leading-[1.65] text-[#BDBDBD]">
+      <div className="retrive-prose text-[13.5px] leading-[1.65] text-[#94A3B8]">
         {text ? (
           <>
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{text}</ReactMarkdown>
@@ -59,7 +59,7 @@ export function AIResponse({
                 aria-hidden="true"
                 animate={reduceMotion ? undefined : { opacity: [1, 0.2, 1] }}
                 transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
-                className="ml-0.5 inline-block h-[14px] w-[2px] rounded-full bg-[#F4F4F4] align-middle"
+                className="ml-0.5 inline-block h-[14px] w-[2px] rounded-full bg-[#FFFFFF] align-middle"
               />
             )}
           </>
@@ -69,7 +69,7 @@ export function AIResponse({
               {[0, 1, 2].map((dot) => (
                 <motion.span
                   key={dot}
-                  className="h-1.5 w-1.5 rounded-full bg-[#858585]"
+                  className="h-1.5 w-1.5 rounded-full bg-[#94A3B8]"
                   animate={
                     reduceMotion
                       ? undefined
@@ -85,7 +85,7 @@ export function AIResponse({
               ))}
             </span>
             <motion.span
-              className="font-mono text-[11px] text-[#858585]"
+              className="font-mono text-[11px] text-[#94A3B8]"
               animate={reduceMotion ? undefined : { opacity: [0.55, 1, 0.55] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             >
@@ -100,7 +100,7 @@ export function AIResponse({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-full bg-gradient-to-br from-[#7C3AED] via-[#6366F1] to-[#3B82F6] px-2.5 py-0.5 font-mono text-[10px] text-white opacity-0 shadow-sm transition-all hover:opacity-90 group-hover:opacity-100 focus-visible:opacity-100"
+            className="inline-flex items-center gap-1 rounded-full bg-gradient-to-br from-[#7C3AED] via-[#6366F1] to-[#2563EB] px-2.5 py-0.5 font-mono text-[10px] text-white opacity-0 shadow-sm transition-all hover:opacity-90 group-hover:opacity-100 focus-visible:opacity-100"
             aria-label={copied ? "Copied response" : "Copy response"}
           >
             {copied ? <Check size={11} /> : <Copy size={11} />}
@@ -118,14 +118,14 @@ export function AIResponse({
                 href={cit.url}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded border border-[#292929] bg-[#101010] px-2 py-0.5 font-mono text-[10px] text-[#A2A2A2] transition-colors hover:border-[#555555] hover:text-[#F4F4F4]"
+                className="rounded border border-[#1E293B] bg-[#111827] px-2 py-0.5 font-mono text-[10px] text-[#94A3B8] transition-colors hover:border-[#475569] hover:text-[#FFFFFF]"
               >
                 [{cit.index}] {cit.title}
               </a>
             ) : (
               <span
                 key={cit.id}
-                className="rounded border border-[#292929] bg-[#101010] px-2 py-0.5 font-mono text-[10px] text-[#A2A2A2]"
+                className="rounded border border-[#1E293B] bg-[#111827] px-2 py-0.5 font-mono text-[10px] text-[#94A3B8]"
               >
                 [{cit.index}] {cit.title}
               </span>

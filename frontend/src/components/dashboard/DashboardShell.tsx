@@ -27,7 +27,7 @@ import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Brand } from "@/components/ui/Brand";
 import { CommandPalette } from "@/components/dashboard/CommandPalette";
-import { cn, StatusBadge } from "@/components/ui/primitives";
+import { cn } from "@/components/ui/primitives";
 import { useAuth } from "@/components/providers";
 import { api } from "@/lib/api";
 import type { Project, ProvidersResponse } from "@/types";
@@ -69,7 +69,6 @@ export default function DashboardShell({
     }
   }, [loading, user, router, pathname]);
 
-  const activeProject = projectsData?.items?.find((p) => p.id === projectId);
   const firstProjectId = projectId || projectsData?.items?.[0]?.id;
 
   const projectLink = (segment: string) =>
@@ -127,9 +126,9 @@ export default function DashboardShell({
 
   if (loading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#080808] text-[#A2A2A2]">
-        <div className="flex items-center gap-3 font-mono text-[11px] tracking-[1px] uppercase">
-          <Activity size={14} className="animate-pulse text-[#F4F4F4]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#080B12] text-[#94A3B8]">
+        <div className="flex items-center gap-3 text-sm">
+          <Activity size={16} className="animate-pulse text-[#60A5FA]" />
           Loading workspace...
         </div>
       </div>
@@ -137,12 +136,12 @@ export default function DashboardShell({
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#121212] via-[#0B0B0B] to-[#0F0F0F] shadow-[4px_0_24px_rgba(0,0,0,0.45)]">
-      <div className="flex h-[68px] shrink-0 items-center justify-between border-b-2 border-[#2E2E2E] bg-[#0F0F0F] px-4">
+    <div className="flex h-full flex-col bg-[#0B1019]">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1E293B] px-5">
         <Brand href="/dashboard" size="default" />
         <button
           onClick={() => setMobileOpen(false)}
-          className="text-[#777777] hover:text-[#F4F4F4] lg:hidden"
+          className="rounded-lg p-2 text-[#94A3B8] transition-colors hover:bg-[#111827] hover:text-white lg:hidden"
           aria-label="Close sidebar"
         >
           <X size={16} />
@@ -150,8 +149,8 @@ export default function DashboardShell({
       </div>
 
       {/* Active Project Selector */}
-      <div className="border-b border-[#202020] px-3 py-3">
-        <div className="mb-1.5 px-1 font-mono text-[9px] tracking-[1px] uppercase text-[#666666]">
+      <div className="border-b border-[#1E293B] px-4 py-4">
+        <div className="mb-2 px-1 text-[11px] font-medium tracking-wide text-[#64748B]">
           Active Project
         </div>
         {projectsData?.items && projectsData.items.length > 0 ? (
@@ -168,7 +167,7 @@ export default function DashboardShell({
                 }
                 setMobileOpen(false);
               }}
-              className="h-8 w-full appearance-none rounded-[4px] border border-[#292929] bg-[#101010] pl-2.5 pr-7 text-[12px] font-medium text-[#F4F4F4] outline-none focus:border-[#555555]"
+              className="h-10 w-full appearance-none rounded-lg border border-[#1E293B] bg-[#111827] pl-3 pr-8 text-[13px] font-medium text-white outline-none transition-colors focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15"
               aria-label="Select active project"
             >
               {projectsData.items.map((p) => (
@@ -179,13 +178,13 @@ export default function DashboardShell({
             </select>
             <ChevronDown
               size={12}
-              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#777777]"
+              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#64748B]"
             />
           </div>
         ) : (
           <Link
             href="/projects/new"
-            className="flex h-8 items-center justify-center rounded-[4px] border border-dashed border-[#353535] bg-[#101010] text-[12px] text-[#A2A2A2] hover:border-[#555555] hover:text-[#F4F4F4]"
+            className="flex h-10 items-center justify-center rounded-lg border border-dashed border-[#334155] bg-[#111827] text-[13px] text-[#94A3B8] transition-colors hover:border-[#60A5FA] hover:text-white"
           >
             + Create project
           </Link>
@@ -193,10 +192,10 @@ export default function DashboardShell({
       </div>
 
       {/* Nav sections */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
         {sections.map((section) => (
           <div key={section.label}>
-            <div className="mb-1.5 px-2 font-mono text-[9px] tracking-[1px] uppercase text-[#666666]">
+            <div className="mb-2 px-3 text-[10px] font-semibold tracking-[0.1em] text-[#64748B]">
               {section.label}
             </div>
             <div className="space-y-0.5">
@@ -217,16 +216,16 @@ export default function DashboardShell({
                       }
                     }}
                     className={cn(
-                      "flex h-9 items-center gap-2.5 rounded-[4px] border px-2.5 text-[12.5px] font-medium transition-all",
+                      "group flex h-10 items-center gap-3 rounded-lg border border-transparent px-3 text-[13px] font-medium transition-colors",
                       active
-                        ? "border-[#3B3B3B] border-l-[3px] border-l-[#FFE600] bg-[#1C1C1C] text-[#F4F4F4] shadow-[0_2px_10px_rgba(0,0,0,0.35)]"
-                        : "border-transparent text-[#A8A8A8] hover:border-[#2A2A2A] hover:bg-[#161616] hover:text-[#F4F4F4]",
+                        ? "border-[#2563EB]/25 bg-[#2563EB]/10 text-white"
+                        : "text-[#94A3B8] hover:bg-[#111827] hover:text-white",
                       blockedByMissingProject && "opacity-60"
                     )}
                   >
                     <Icon
                       size={14}
-                      className={active ? "text-[#FFE600]" : "text-[#7A7A7A]"}
+                      className={active ? "text-[#60A5FA]" : "text-[#64748B] group-hover:text-[#94A3B8]"}
                     />
                     <span className="truncate">{label}</span>
                   </Link>
@@ -238,13 +237,13 @@ export default function DashboardShell({
       </nav>
 
       {/* Footer profile & workspace */}
-      <div className="shrink-0 border-t border-[#202020] p-3">
-        <div className="flex items-center justify-between gap-2 rounded-[4px] border border-[#202020] bg-[#101010] px-2.5 py-2">
+      <div className="shrink-0 border-t border-[#1E293B] p-4">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#1E293B] bg-[#111827] px-3 py-2.5">
           <div className="min-w-0">
-            <div className="truncate text-[12px] font-medium text-[#F4F4F4]">
+            <div className="truncate text-[13px] font-medium text-white">
               {user.name}
             </div>
-            <div className="truncate text-[10px] text-[#777777]">
+            <div className="truncate text-[11px] text-[#94A3B8]">
               {workspace?.name ?? user.email}
             </div>
           </div>
@@ -253,7 +252,7 @@ export default function DashboardShell({
               await logout();
               router.push("/login");
             }}
-            className="rounded p-1.5 text-[#777777] transition-colors hover:bg-[#1B1B1B] hover:text-[#F4F4F4]"
+            className="rounded-lg p-2 text-[#94A3B8] transition-colors hover:bg-[#1E293B] hover:text-white"
             title="Sign out"
             aria-label="Sign out"
           >
@@ -265,9 +264,9 @@ export default function DashboardShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F4F4F4]">
+    <div className="min-h-screen bg-[#080B12] text-white">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[232px] border-r-2 border-[#2F2F2F] lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] border-r border-[#1E293B] lg:block">
         {sidebarContent}
       </aside>
 
@@ -278,7 +277,7 @@ export default function DashboardShell({
           onClick={() => setMobileOpen(false)}
         >
           <aside
-            className="h-full w-[250px] border-r border-[#292929]"
+            className="h-full w-[min(300px,88vw)] border-r border-[#1E293B] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {sidebarContent}
@@ -287,22 +286,23 @@ export default function DashboardShell({
       )}
 
       {/* Main area */}
-      <div className="flex min-h-screen flex-col lg:pl-[232px]">
-        <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between gap-4 border-b-2 border-[#343434] bg-gradient-to-r from-[#101010]/98 via-[#161616]/98 to-[#101010]/98 px-4 shadow-[0_8px_28px_rgba(0,0,0,0.6),inset_0_-1px_0_rgba(255,230,0,0.18)] backdrop-blur-md sm:px-8">
+      <div className="flex min-h-screen flex-col lg:pl-[248px]">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#1E293B] bg-[#080B12]/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-[5px] border border-[#323232] bg-[#141414] text-[#F4F4F4] transition-colors hover:border-[#FFE600] lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#1E293B] bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#2563EB] hover:text-white lg:hidden"
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
             >
               <Menu size={15} />
             </button>
             <div className="flex items-center gap-2.5 min-w-0">
               <span
                 aria-hidden="true"
-                className="h-4 w-[3px] shrink-0 rounded-full bg-[#FFE600] shadow-[0_0_10px_rgba(255,230,0,0.55)]"
+                className="h-2 w-2 shrink-0 rounded-full bg-[#A3E635]"
               />
-              <span className="truncate text-[16px] font-semibold tracking-[-0.02em] text-[#F4F4F4] sm:text-[17px]">
+              <span className="truncate text-[14px] font-medium text-[#CBD5E1]">
                 {title}
               </span>
             </div>
@@ -315,21 +315,24 @@ export default function DashboardShell({
             />
             {providers?.storage_mode === "local_dev_fallback" && (
               <span
-                className="hidden items-center gap-1.5 rounded-[5px] border border-[#323232] bg-[#141414] px-2.5 py-1.5 font-mono text-[9.5px] tracking-[0.6px] text-[#B0B0B0] md:inline-flex"
+                className="hidden items-center gap-2 rounded-lg border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-[11px] text-[#94A3B8] md:inline-flex"
                 title="MongoDB unreachable; using persistent local dev fallback store"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#39FF88] shadow-[0_0_6px_rgba(57,255,136,0.7)]" />
+                <span className="h-2 w-2 rounded-full bg-[#A3E635]" />
                 LOCAL DEV DB
               </span>
             )}
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-8 sm:px-8">
-          <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#2A2A2A] pb-6 sm:flex-row sm:items-end">
+        <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-8 sm:px-6 lg:px-8 xl:px-10">
+          <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#1E293B] pb-6 sm:flex-row sm:items-end">
             <div>
-              <h1 className="font-mono text-[30px] font-bold uppercase leading-[36px] tracking-[0.03em] text-[#F4F4F4] sm:text-[38px] sm:leading-[44px]">
-                {eyebrow ?? title}
+              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+                {eyebrow ?? "Workspace"}
+              </div>
+              <h1 className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.035em] text-white sm:text-[32px]">
+                {title}
               </h1>
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}

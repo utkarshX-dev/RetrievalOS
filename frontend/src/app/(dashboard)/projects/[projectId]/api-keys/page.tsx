@@ -69,9 +69,9 @@ export default function ProjectApiKeysPage() {
         </Button>
       }
     >
-      <Card className="mb-5 p-4 font-mono text-[11px] text-[#A2A2A2]">
-        <div className="mb-1 text-[9.5px] tracking-[0.9px] text-[#777777]">EXAMPLE REQUEST</div>
-        <pre className="overflow-x-auto text-[#F4F4F4]">{`curl -X POST ${API_URL}/v1/query \\
+      <Card className="mb-5 p-4 font-mono text-[11px] text-[#94A3B8]">
+        <div className="mb-1 text-[9.5px] tracking-[0.9px] text-[#64748B]">EXAMPLE REQUEST</div>
+        <pre className="overflow-x-auto text-[#FFFFFF]">{`curl -X POST ${API_URL}/v1/query \\
   -H "Content-Type: application/json" \\
   -H "X-API-Key: ro_live_YOUR_KEY" \\
   -d '{"query": "Summarize key findings"}'`}</pre>
@@ -89,7 +89,7 @@ export default function ProjectApiKeysPage() {
       ) : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[660px] text-left text-[12.5px]">
-            <thead className="border-b border-[#292929] bg-[#0B0B0B] font-mono text-[10px] uppercase text-[#777777]">
+            <thead className="border-b border-[#1E293B] bg-[#111827] font-mono text-[10px] uppercase text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">Prefix</th>
@@ -100,22 +100,22 @@ export default function ProjectApiKeysPage() {
                 <th className="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#202020]">
+            <tbody className="divide-y divide-[#1E293B]">
               {keys.map((k) => (
                 <tr key={k.id}>
-                  <td className="px-4 py-3.5 font-medium text-[#F4F4F4]">{k.name}</td>
-                  <td className="px-4 py-3.5 font-mono text-[#A2A2A2]">{k.prefix}…</td>
+                  <td className="px-4 py-3.5 font-medium text-[#FFFFFF]">{k.name}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#94A3B8]">{k.prefix}…</td>
                   <td className="px-4 py-3.5"><StatusBadge status={k.revoked ? "REVOKED" : "ACTIVE"} /></td>
-                  <td className="px-4 py-3.5 font-mono text-[#A2A2A2]">{k.rate_limit_per_min}/min</td>
-                  <td className="px-4 py-3.5 font-mono text-[#F4F4F4]">{k.request_count}</td>
-                  <td className="px-4 py-3.5 font-mono text-[10.5px] text-[#777777]">
+                  <td className="px-4 py-3.5 font-mono text-[#94A3B8]">{k.rate_limit_per_min}/min</td>
+                  <td className="px-4 py-3.5 font-mono text-[#FFFFFF]">{k.request_count}</td>
+                  <td className="px-4 py-3.5 font-mono text-[10.5px] text-[#64748B]">
                     {k.last_used_at ? new Date(k.last_used_at).toLocaleString() : "Never"}
                   </td>
                   <td className="px-4 py-3.5 text-right">
                     {!k.revoked && (
                       <button
                         onClick={() => revokeMut.mutate(k.id)}
-                        className="rounded border border-[#292929] p-1.5 text-[#777777] hover:border-[#4A4A4A] hover:text-[#F4F4F4]"
+                        className="rounded border border-[#1E293B] p-1.5 text-[#64748B] hover:border-[#334155] hover:text-[#FFFFFF]"
                         title="Revoke API key"
                       >
                         <Trash2 size={13} />
@@ -132,11 +132,11 @@ export default function ProjectApiKeysPage() {
       <Modal open={createOpen} onClose={() => setCreateOpen(false)} title="Generate API Key">
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-[12px] text-[#A2A2A2]">Key Name *</label>
+            <label className="mb-1 block text-[12px] text-[#94A3B8]">Key Name *</label>
             <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Production Backend" />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] text-[#A2A2A2]">Rate Limit (requests/min)</label>
+            <label className="mb-1 block text-[12px] text-[#94A3B8]">Rate Limit (requests/min)</label>
             <Input type="number" min={1} max={1000} value={rateLimit} onChange={(e) => setRateLimit(Number(e.target.value))} />
           </div>
           <div className="flex justify-end gap-2 pt-2">
@@ -154,7 +154,7 @@ export default function ProjectApiKeysPage() {
         title="Save your API key"
         description="For security, this secret key will not be shown again."
       >
-        <div className="rounded-[5px] border border-[#353535] bg-[#080808] p-3 font-mono text-[12px] break-all text-[#F4F4F4]">
+        <div className="rounded-lg border border-[#1E293B] bg-[#080B12] p-3 font-mono text-[12px] break-all text-[#FFFFFF]">
           {revealedSecret}
         </div>
         <div className="mt-4 flex justify-end gap-2">

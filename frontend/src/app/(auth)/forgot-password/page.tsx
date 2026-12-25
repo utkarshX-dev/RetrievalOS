@@ -60,20 +60,20 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="brutal-grid-bg flex min-h-screen flex-col items-center justify-center bg-[#080808] px-4 py-12 text-[#F4F4F4]">
+    <main className="brutal-grid-bg flex min-h-screen flex-col items-center justify-center bg-[#080B12] px-4 py-12 text-[#FFFFFF]">
       <div className="mb-8">
         <Brand href="/" />
       </div>
-      <div className="w-full max-w-[420px] rounded-[2px] border-2 border-[#F4F4F4] bg-[#0D0D0D] p-7 shadow-[8px_8px_0px_#FFE600]">
+      <div className="w-full max-w-[420px] rounded-2xl border border-[#1E293B] bg-[#111827]/95 p-7 shadow-[0_24px_70px_rgba(0,0,0,0.35)] backdrop-blur">
         <div className="mb-6">
-          <div className="inline-flex items-center gap-2 font-mono text-[10px] font-bold tracking-[1.2px] text-[#FFE600]">
-            <span className="h-1.5 w-1.5 bg-[#FFE600]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/25 bg-[#2563EB]/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#93C5FD]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
             ACCOUNT RECOVERY
           </div>
-          <h1 className="mt-2 text-[24px] font-bold tracking-[-0.6px] text-[#F4F4F4]">
+          <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-white">
             {step === "request" ? "Reset your password" : "Set a new password"}
           </h1>
-          <p className="mt-1 text-[13px] text-[#9A9A9A]">
+          <p className="mt-1 text-[13px] text-[#94A3B8]">
             {step === "request"
               ? "Enter your email to generate a password reset token."
               : "Provide your reset token and choose a new password."}
@@ -81,26 +81,26 @@ export default function ForgotPasswordPage() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-[5px] border border-[#4A4A4A] bg-[#151515] px-3 py-2.5 text-[12.5px] text-[#F4F4F4]">
+          <div className="mb-4 rounded-lg border border-[#334155] bg-[#1E293B] px-3 py-2.5 text-[12.5px] text-[#FFFFFF]">
             {error}
           </div>
         )}
         {message && (
-          <div className="mb-4 rounded-[5px] border border-[#353535] bg-[#101010] px-3 py-2.5 text-[12.5px] text-[#BDBDBD]">
+          <div className="mb-4 rounded-lg border border-[#1E293B] bg-[#111827] px-3 py-2.5 text-[12.5px] text-[#94A3B8]">
             {message}
           </div>
         )}
         {devToken && (
-          <div className="mb-4 rounded-[5px] border border-[#353535] bg-[#0B0B0B] p-3 font-mono text-[10.5px] text-[#A2A2A2]">
-            <div className="mb-1 text-[#777777]">DEV MODE RESET TOKEN (NO SMTP):</div>
-            <div className="break-all text-[#F4F4F4]">{devToken}</div>
+          <div className="mb-4 rounded-lg border border-[#1E293B] bg-[#111827] p-3 font-mono text-[10.5px] text-[#94A3B8]">
+            <div className="mb-1 text-[#64748B]">DEV MODE RESET TOKEN (NO SMTP):</div>
+            <div className="break-all text-[#FFFFFF]">{devToken}</div>
           </div>
         )}
 
         {step === "request" ? (
           <form onSubmit={handleRequest} className="space-y-4">
             <div>
-              <label htmlFor="reset-email" className="mb-1.5 block text-[12px] text-[#A2A2A2]">
+              <label htmlFor="reset-email" className="mb-1.5 block text-[12px] text-[#94A3B8]">
                 Email address
               </label>
               <Input
@@ -119,7 +119,7 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleReset} className="space-y-4">
             <div>
-              <label htmlFor="reset-token" className="mb-1.5 block text-[12px] text-[#A2A2A2]">
+              <label htmlFor="reset-token" className="mb-1.5 block text-[12px] text-[#94A3B8]">
                 Reset token
               </label>
               <Input
@@ -131,7 +131,7 @@ export default function ForgotPasswordPage() {
               />
             </div>
             <div>
-              <label htmlFor="new-pw" className="mb-1.5 block text-[12px] text-[#A2A2A2]">
+              <label htmlFor="new-pw" className="mb-1.5 block text-[12px] text-[#94A3B8]">
                 New password
               </label>
               <Input
@@ -150,8 +150,8 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        <div className="mt-6 border-t border-[#202020] pt-4 text-center text-[12.5px] text-[#777777]">
-          <Link href="/login" className="text-[#F4F4F4] hover:underline">
+        <div className="mt-6 border-t border-[#1E293B] pt-4 text-center text-[12.5px] text-[#64748B]">
+          <Link href="/login" className="text-[#FFFFFF] hover:underline">
             Back to log in
           </Link>
         </div>

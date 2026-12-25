@@ -78,20 +78,20 @@ export default function NewProjectPage() {
     <DashboardShell title="Create Project" eyebrow="NEW RAG SYSTEM">
       <form onSubmit={handleSubmit} className="max-w-[780px] space-y-6">
         {error && (
-          <div className="rounded-[6px] border border-[#4A4A4A] bg-[#151515] px-4 py-3 text-[13px] text-[#F4F4F4]">
+          <div className="rounded-lg border border-[#334155] bg-[#1E293B] px-4 py-3 text-[13px] text-[#FFFFFF]">
             {error}
           </div>
         )}
 
         <Card className="p-6 space-y-4">
-          <div className="border-b border-[#202020] pb-3">
-            <h2 className="text-[15px] font-medium text-[#F4F4F4]">01 / Project Details</h2>
-            <p className="mt-0.5 text-[12.5px] text-[#777777]">
+          <div className="border-b border-[#1E293B] pb-3">
+            <h2 className="text-[15px] font-medium text-[#FFFFFF]">01 / Project Details</h2>
+            <p className="mt-0.5 text-[12.5px] text-[#64748B]">
               Defines workspace isolation, namespace, and product context.
             </p>
           </div>
           <div>
-            <label htmlFor="p-name" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Project name *</label>
+            <label htmlFor="p-name" className="mb-1.5 block text-[12px] text-[#94A3B8]">Project name *</label>
             <Input
               id="p-name"
               required
@@ -102,7 +102,7 @@ export default function NewProjectPage() {
             />
           </div>
           <div>
-            <label htmlFor="p-usecase" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Use case</label>
+            <label htmlFor="p-usecase" className="mb-1.5 block text-[12px] text-[#94A3B8]">Use case</label>
             <Select id="p-usecase" value={useCase} onChange={(e) => setUseCase(e.target.value)}>
               <option>Internal Knowledge Assistant</option>
               <option>Customer Support Automation</option>
@@ -112,7 +112,7 @@ export default function NewProjectPage() {
             </Select>
           </div>
           <div>
-            <label htmlFor="p-desc" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Description</label>
+            <label htmlFor="p-desc" className="mb-1.5 block text-[12px] text-[#94A3B8]">Description</label>
             <Textarea
               id="p-desc"
               rows={3}
@@ -124,15 +124,15 @@ export default function NewProjectPage() {
         </Card>
 
         <Card className="p-6 space-y-4">
-          <div className="border-b border-[#202020] pb-3">
-            <h2 className="text-[15px] font-medium text-[#F4F4F4]">02 / Model &amp; Vector Configuration</h2>
-            <p className="mt-0.5 text-[12.5px] text-[#777777]">
+          <div className="border-b border-[#1E293B] pb-3">
+            <h2 className="text-[15px] font-medium text-[#FFFFFF]">02 / Model &amp; Vector Configuration</h2>
+            <p className="mt-0.5 text-[12.5px] text-[#64748B]">
               Managed through backend credentials — no per-user API keys required.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="p-llm" className="mb-1.5 block text-[12px] text-[#A2A2A2]">LLM Model (Groq)</label>
+              <label htmlFor="p-llm" className="mb-1.5 block text-[12px] text-[#94A3B8]">LLM Model (Groq)</label>
               <Select id="p-llm" value={llmModel} onChange={(e) => setLlmModel(e.target.value)}>
                 {llmModels.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -142,7 +142,7 @@ export default function NewProjectPage() {
               </Select>
             </div>
             <div>
-              <label htmlFor="p-emb" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Embedding Model (Pinecone)</label>
+              <label htmlFor="p-emb" className="mb-1.5 block text-[12px] text-[#94A3B8]">Embedding Model (Pinecone)</label>
               <Select
                 id="p-emb"
                 value={embModel}
@@ -163,7 +163,7 @@ export default function NewProjectPage() {
               </Select>
             </div>
             <div>
-              <label htmlFor="p-dim" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Embedding Dimensions</label>
+              <label htmlFor="p-dim" className="mb-1.5 block text-[12px] text-[#94A3B8]">Embedding Dimensions</label>
               <Select id="p-dim" value={embDims} onChange={(e) => setEmbDims(Number(e.target.value))}>
                 {(selectedEmb?.dimensions ?? [1024]).map((d) => (
                   <option key={d} value={d}>
@@ -173,22 +173,22 @@ export default function NewProjectPage() {
               </Select>
             </div>
             <div>
-              <label className="mb-1.5 block text-[12px] text-[#A2A2A2]">Vector Store</label>
+              <label className="mb-1.5 block text-[12px] text-[#94A3B8]">Vector Store</label>
               <Input value="Pinecone (isolated namespace)" disabled />
             </div>
           </div>
         </Card>
 
         <Card className="p-6 space-y-4">
-          <div className="border-b border-[#202020] pb-3">
-            <h2 className="text-[15px] font-medium text-[#F4F4F4]">03 / Optimization Constraints</h2>
-            <p className="mt-0.5 text-[12.5px] text-[#777777]">
+          <div className="border-b border-[#1E293B] pb-3">
+            <h2 className="text-[15px] font-medium text-[#FFFFFF]">03 / Optimization Constraints</h2>
+            <p className="mt-0.5 text-[12.5px] text-[#64748B]">
               Autonomous agents optimize chunking, top-K, and reranking against these targets.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="p-qual" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Quality Target</label>
+              <label htmlFor="p-qual" className="mb-1.5 block text-[12px] text-[#94A3B8]">Quality Target</label>
               <Select id="p-qual" value={qualityTarget} onChange={(e) => setQualityTarget(e.target.value as "balanced" | "high" | "maximum")}>
                 <option value="balanced">Balanced</option>
                 <option value="high">High</option>
@@ -196,7 +196,7 @@ export default function NewProjectPage() {
               </Select>
             </div>
             <div>
-              <label htmlFor="p-lat" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Max Latency (ms)</label>
+              <label htmlFor="p-lat" className="mb-1.5 block text-[12px] text-[#94A3B8]">Max Latency (ms)</label>
               <Input
                 id="p-lat"
                 type="number"
@@ -207,7 +207,7 @@ export default function NewProjectPage() {
               />
             </div>
             <div>
-              <label htmlFor="p-cost" className="mb-1.5 block text-[12px] text-[#A2A2A2]">Cost Preference</label>
+              <label htmlFor="p-cost" className="mb-1.5 block text-[12px] text-[#94A3B8]">Cost Preference</label>
               <Select id="p-cost" value={costTarget} onChange={(e) => setCostTarget(e.target.value as "low" | "balanced" | "performance")}>
                 <option value="low">Low cost</option>
                 <option value="balanced">Balanced</option>

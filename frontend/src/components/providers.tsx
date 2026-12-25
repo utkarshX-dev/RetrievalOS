@@ -139,9 +139,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             position="bottom-right"
             toastOptions={{
               style: {
-                background: "#121212",
-                border: "2px solid #FFE600",
-                color: "#f4f4f4",
+                background: "#111827",
+                border: "2px solid #2563EB",
+                color: "#FFFFFF",
                 fontSize: "13px",
                 fontFamily: "var(--font-jetbrains-mono), monospace",
                 borderRadius: "2px",

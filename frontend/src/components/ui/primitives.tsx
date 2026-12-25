@@ -31,20 +31,20 @@ export function Button({
 
   const variants = {
     primary:
-      "bg-[#FFE600] text-[#080808] font-semibold border-2 border-[#FFE600] hover:bg-[#FFF04D] brutal-press brutal-press-primary",
+      "bg-[#2563EB] text-white font-semibold border border-[#2563EB] hover:bg-[#3B82F6] brutal-press brutal-press-primary",
     accent:
-      "bg-[#F4F4F4] text-[#080808] font-semibold border-2 border-[#080808] ring-1 ring-[#F4F4F4] hover:bg-[#FFE600] hover:ring-[#FFE600] brutal-press brutal-press-dark",
+      "bg-white text-[#080B12] font-semibold border border-white hover:bg-[#E2E8F0] brutal-press brutal-press-dark",
     secondary:
-      "bg-[#101010] text-[#F4F4F4] font-medium border-2 border-[#3F3F3F] hover:bg-[#161616] brutal-press brutal-press-secondary",
+      "bg-[#111827] text-white font-medium border border-[#1E293B] hover:bg-[#1E293B] hover:border-[#334155] brutal-press brutal-press-secondary",
     ghost:
-      "bg-transparent text-[#B0B0B0] border-2 border-transparent hover:text-[#FFE600] hover:bg-[#151515] hover:border-[#303030] transition-colors active:translate-y-[1px]",
+      "bg-transparent text-[#94A3B8] border border-transparent hover:text-white hover:bg-[#1E293B] hover:border-[#1E293B] transition-colors active:translate-y-[1px]",
     danger:
-      "bg-[#151515] text-[#F4F4F4] border-2 border-[#555555] hover:bg-[#FF4D4D] hover:text-[#080808] hover:border-[#FF4D4D] brutal-press brutal-press-danger",
+      "bg-[#111827] text-[#FCA5A5] border border-[#1E293B] hover:bg-[#F87171] hover:text-[#080B12] hover:border-[#F87171] brutal-press brutal-press-danger",
   };
   const sizes = {
-    sm: "h-8 px-3 text-[12px] gap-1.5 rounded-[2px]",
-    md: "h-9 px-4 text-[13px] gap-2 rounded-[2px]",
-    lg: "h-[48px] px-5 text-[14px] gap-2.5 rounded-[2px] tracking-[-0.01em]",
+    sm: "h-9 px-3.5 text-[12px] gap-1.5 rounded-lg",
+    md: "h-10 px-4 text-[13px] gap-2 rounded-lg",
+    lg: "h-12 px-5 text-[14px] gap-2.5 rounded-xl tracking-[-0.01em]",
   };
 
   return (
@@ -55,7 +55,7 @@ export function Button({
         onClick?.(e);
       }}
       className={cn(
-        "inline-flex items-center justify-center uppercase font-mono tracking-[0.04em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE600] disabled:opacity-45 disabled:shadow-none disabled:transform-none select-none",
+        "inline-flex items-center justify-center rounded-lg font-sans text-[13px] font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] disabled:opacity-45 disabled:shadow-none disabled:transform-none select-none",
         variants[variant],
         sizes[size],
         className
@@ -87,25 +87,25 @@ export function LinkButton({
 
   const variants = {
     primary:
-      "bg-[#FFE600] text-[#080808] font-semibold border-2 border-[#FFE600] hover:bg-[#FFF04D] brutal-press brutal-press-primary",
+      "bg-[#2563EB] text-white font-semibold border border-[#2563EB] hover:bg-[#3B82F6] brutal-press brutal-press-primary",
     accent:
-      "bg-[#F4F4F4] text-[#080808] font-semibold border-2 border-[#F4F4F4] hover:bg-[#FFE600] hover:border-[#FFE600] brutal-press brutal-press-dark",
+      "bg-white text-[#080B12] font-semibold border border-white hover:bg-[#E2E8F0] brutal-press brutal-press-dark",
     secondary:
-      "bg-[#101010] text-[#F4F4F4] font-medium border-2 border-[#3F3F3F] hover:bg-[#161616] brutal-press brutal-press-secondary",
+      "bg-[#111827] text-white font-medium border border-[#1E293B] hover:bg-[#1E293B] hover:border-[#334155] brutal-press brutal-press-secondary",
     ghost:
-      "bg-transparent text-[#B0B0B0] border-2 border-transparent hover:text-[#FFE600] hover:bg-[#151515] hover:border-[#303030] transition-colors",
+      "bg-transparent text-[#94A3B8] border border-transparent hover:text-white hover:bg-[#1E293B] hover:border-[#1E293B] transition-colors",
   };
   const sizes = {
-    sm: "h-[38px] px-3.5 text-[12px] gap-2 rounded-[2px]",
-    md: "h-10 px-4 text-[13px] gap-2 rounded-[2px]",
-    lg: "h-[48px] px-6 text-[13.5px] gap-2.5 rounded-[2px]",
+    sm: "h-9 px-3.5 text-[12px] gap-2 rounded-lg",
+    md: "h-10 px-4 text-[13px] gap-2 rounded-lg",
+    lg: "h-12 px-6 text-[13.5px] gap-2.5 rounded-xl",
   };
   return (
     <Link
       href={href}
       onClick={() => playClick(variant === "primary" || variant === "accent" ? "heavy" : "default")}
       className={cn(
-        "group inline-flex items-center justify-center uppercase font-mono tracking-[0.05em] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE600]",
+        "group inline-flex items-center justify-center rounded-lg font-sans text-[13px] font-semibold tracking-[-0.01em] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]",
         variants[variant],
         sizes[size],
         className
@@ -119,8 +119,8 @@ export function LinkButton({
           className={cn(
             "transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
             variant === "primary" || variant === "accent"
-              ? "text-[#080808]"
-              : "text-[#FFE600]"
+              ? "text-[#080B12]"
+              : "text-[#94A3B8]"
           )}
         />
       )}
@@ -136,7 +136,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[14px] border-[3px] border-[#292929] bg-gradient-to-b from-[#141414] to-[#0E0E0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),5px_5px_0px_#000000] transition-colors hover:border-[#4A4A4A]",
+        "rounded-2xl border border-[#1E293B] bg-[#111827] shadow-[0_16px_42px_rgba(0,0,0,0.18)] transition-all duration-200 hover:border-[#334155] hover:shadow-[0_20px_48px_rgba(0,0,0,0.24)]",
         className
       )}
       {...props}
@@ -153,7 +153,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-[4px] border-2 border-[#FFE600]/40 bg-[#0B0B0B] px-3 text-[13px] text-[#F4F4F4] placeholder:text-[#5E5E5E] outline-none transition-all hover:border-[#FFE600]/65 focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
+        "h-11 w-full rounded-lg border border-[#1E293B] bg-[#111827] px-3.5 text-[13px] text-white placeholder:text-[#64748B] outline-none transition-all hover:border-[#334155] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 disabled:opacity-50",
         className
       )}
       {...props}
@@ -168,7 +168,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "w-full rounded-[4px] border-2 border-[#FFE600]/40 bg-[#0B0B0B] p-3 text-[13px] text-[#F4F4F4] placeholder:text-[#5E5E5E] outline-none transition-all hover:border-[#FFE600]/65 focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
+        "w-full rounded-lg border border-[#1E293B] bg-[#111827] p-3.5 text-[13px] text-white placeholder:text-[#64748B] outline-none transition-all hover:border-[#334155] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 disabled:opacity-50",
         className
       )}
       {...props}
@@ -184,7 +184,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "h-10 w-full rounded-[4px] border-2 border-[#FFE600]/40 bg-[#0B0B0B] px-3 text-[13px] text-[#F4F4F4] outline-none transition-all hover:border-[#FFE600]/65 focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] disabled:opacity-50",
+        "h-11 w-full rounded-lg border border-[#1E293B] bg-[#111827] px-3.5 text-[13px] text-white outline-none transition-all hover:border-[#334155] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 disabled:opacity-50",
         className
       )}
       {...props}
@@ -228,27 +228,27 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.65px] uppercase whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.04em] uppercase whitespace-nowrap",
         isStrong
-          ? "border-[#39FF88]/70 bg-[#39FF88]/10 text-[#39FF88]"
+          ? "border-[#A3E635]/70 bg-[#A3E635]/10 text-[#A3E635]"
           : isRunning
-            ? "border-[#FFE600]/80 bg-[#FFE600]/10 text-[#FFE600]"
+            ? "border-[#2563EB]/80 bg-[#2563EB]/10 text-[#2563EB]"
             : isFailed
-              ? "border-[#FF5C5C]/60 bg-[#FF5C5C]/10 text-[#FF8A8A]"
-              : "border-[#353535] bg-[#121212] text-[#A2A2A2]",
+              ? "border-[#F87171]/40 bg-[#F87171]/10 text-[#FCA5A5]"
+              : "border-[#1E293B] bg-[#111827] text-[#94A3B8]",
         className
       )}
     >
       <span
         className={cn(
-          "h-1.5 w-1.5 shrink-0",
+          "h-1.5 w-1.5 shrink-0 rounded-full",
           isStrong
-            ? "bg-[#39FF88]"
+            ? "bg-[#A3E635]"
             : isRunning
-              ? "bg-[#FFE600] animate-pulse"
+              ? "bg-[#2563EB] animate-pulse"
               : isFailed
-                ? "bg-[#FF5C5C]"
-                : "bg-[#666666]"
+                ? "bg-[#F87171]"
+                : "bg-[#64748B]"
         )}
       />
       {status.replaceAll("_", " ")}
@@ -266,11 +266,11 @@ export function Eyebrow({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-2 font-mono text-[11px] font-semibold leading-[15px] tracking-[1.25px] uppercase text-[#FFE600]",
+        "inline-flex items-center gap-2 font-sans text-[12px] font-semibold leading-[16px] tracking-[0.02em] text-[#94A3B8]",
         className
       )}
     >
-      <span className="inline-block h-[6px] w-[6px] bg-[#FFE600]" aria-hidden="true" />
+      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#A3E635]" aria-hidden="true" />
       <span>{children}</span>
     </div>
   );
@@ -279,7 +279,7 @@ export function Eyebrow({
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
-      className={cn("animate-pulse rounded-[2px] bg-[#191919]", className)}
+      className={cn("animate-pulse rounded-lg bg-[#1E293B]", className)}
     />
   );
 }
@@ -296,14 +296,14 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[2px] border-2 border-dashed border-[#353535] bg-[#0B0B0B] px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#1E293B] bg-[#111827]/70 px-6 py-14 text-center">
       {Icon && (
-        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[2px] border-2 border-[#353535] bg-[#141414] text-[#FFE600] shadow-[3px_3px_0px_#000]">
+        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[#1E293B] bg-[#1E293B] text-[#60A5FA]">
           <Icon size={18} />
         </div>
       )}
-      <h3 className="text-[16px] font-semibold text-[#F4F4F4]">{title}</h3>
-      <p className="mt-1.5 max-w-[380px] text-[13px] leading-[20px] text-[#8F8F8F]">
+      <h3 className="text-[16px] font-semibold text-[#FFFFFF]">{title}</h3>
+      <p className="mt-1.5 max-w-[380px] text-[13px] leading-[20px] text-[#94A3B8]">
         {description}
       </p>
       {action && <div className="mt-5">{action}</div>}
@@ -335,18 +335,18 @@ export function Modal({
     >
       <div
         className={cn(
-          "w-full rounded-[2px] border-2 border-[#F4F4F4] bg-[#0D0D0D] p-6 shadow-[8px_8px_0px_#FFE600]",
+          "w-full rounded-2xl border border-[#1E293B] bg-[#111827] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.48)]",
           maxWidth
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-5 flex items-start justify-between gap-4 border-b-2 border-[#292929] pb-4">
+        <div className="mb-5 flex items-start justify-between gap-4 border-b border-[#1E293B] pb-4">
           <div>
-            <h2 className="text-[18px] font-bold tracking-[-0.4px] text-[#F4F4F4]">
+            <h2 className="text-[18px] font-bold tracking-[-0.4px] text-[#FFFFFF]">
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-[13px] text-[#8F8F8F]">{description}</p>
+              <p className="mt-1 text-[13px] text-[#94A3B8]">{description}</p>
             )}
           </div>
           <button
@@ -354,7 +354,7 @@ export function Modal({
               playClick("tick");
               onClose();
             }}
-            className="rounded-[2px] border-2 border-[#3F3F3F] bg-[#141414] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F4F4F4] brutal-press brutal-press-secondary"
+            className="rounded-lg border border-[#334155] bg-[#1E293B] px-2.5 py-1 font-mono text-[11px] font-medium text-[#CBD5E1] brutal-press brutal-press-secondary"
             aria-label="Close modal"
           >
             ESC

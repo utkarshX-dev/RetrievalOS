@@ -106,35 +106,35 @@ const agents = [
     title: "Document\nAnalyzer",
     description: "Profiles structure, content types, and metadata.",
     icon: FileSearch,
-    accent: "#FFE600",
+    accent: "#2563EB",
   },
   {
     code: "A02",
     title: "Chunking\nAgent",
     description: "Splits content at meaningful boundaries.",
     icon: Layers,
-    accent: "#F4F4F4",
+    accent: "#FFFFFF",
   },
   {
     code: "A03",
     title: "Embedding\nSelector",
     description: "Selects embedding config and vector dimensions.",
     icon: GitBranch,
-    accent: "#39FF88",
+    accent: "#A3E635",
   },
   {
     code: "A04",
     title: "Retrieval\nOptimizer",
     description: "Tests ranking, hybrid search, and top-K settings.",
     icon: Search,
-    accent: "#FFE600",
+    accent: "#2563EB",
   },
   {
     code: "A05",
     title: "Evaluation\nAgent",
     description: "Scores retrieval quality and answer grounding.",
     icon: Cpu,
-    accent: "#39FF88",
+    accent: "#2563EB",
   },
 ];
 
@@ -150,27 +150,27 @@ const marqueeItems = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F4F4F4]">
+    <div className="min-h-screen bg-[#080B12] text-white">
       <ScrollProgress />
       <PublicNavbar />
 
       <main>
         {/* HERO SECTION with Spotlight, BackgroundBeams & Isometric Schematic */}
-        <Spotlight className="brutal-grid-bg border-b-2 border-[#292929]">
+        <Spotlight className="brutal-grid-bg border-b border-[#1E293B]">
           <BackgroundBeams />
           <section
             id="product"
-            className="mx-auto max-w-[1440px] px-6 pt-12 pb-16 lg:px-[104px] lg:pt-[72px] lg:pb-[84px]"
+            className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20"
           >
-            <div className="grid items-center gap-12 lg:grid-cols-[1.18fr_1fr] lg:gap-[48px]">
+            <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-16">
               {/* Left Copy & Clicky CTAs */}
-              <div className="flex flex-col items-start gap-6">
-                <div className="inline-flex items-center gap-2.5 rounded-[2px] border-2 border-[#39FF88]/80 bg-[#0D1610] px-3 py-1.5 font-mono text-[11px] font-bold tracking-[0.1em] text-[#39FF88] shadow-[3px_3px_0px_#080808]">
-                  <span className="h-2 w-2 bg-[#39FF88] animate-pulse" />
-                  <span>AUTONOMOUS RAG ENGINEERING</span>
+              <div className="flex flex-col items-start gap-7">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#1E293B] bg-[#111827]/80 px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] text-[#CBD5E1] shadow-[0_8px_24px_rgba(0,0,0,0.2)] backdrop-blur">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#A3E635] shadow-[0_0_10px_#A3E635]" />
+                  <span>RETRIEVAL ENGINEERING, AUTOMATED</span>
                 </div>
 
-                <h1 className="max-w-[680px] text-[44px] font-bold leading-[1.02] tracking-[-0.045em] text-[#F4F4F4] sm:text-[62px] lg:text-[74px]">
+                <h1 className="max-w-[720px] text-[46px] font-semibold leading-[1.02] tracking-[-0.055em] text-white sm:text-[60px] lg:text-[68px]">
                   Your Data. Our RAG.{" "}
                   <span className="block mt-2">
                     Engineered{" "}
@@ -181,12 +181,12 @@ export default function HomePage() {
                   </span>
                 </h1>
 
-                <p className="max-w-[540px] text-[16px] leading-[1.6] text-[#BDBDBD] sm:text-[18px]">
+                <p className="max-w-[560px] text-[16px] leading-[1.7] text-[#94A3B8] sm:text-[18px]">
                   Build, evaluate, optimize, and deploy production-ready RAG pipelines
                   without hand-tuning chunk sizes, embeddings, or rerankers.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <LinkButton href="/signup" size="lg" arrow>
                     Get Started
                   </LinkButton>
@@ -195,18 +195,17 @@ export default function HomePage() {
                   </LinkButton>
                 </div>
 
-                {/* Brutalist Spec Strip */}
-                <div className="mt-4 grid w-full max-w-[540px] grid-cols-3 border-2 border-[#303030] bg-[#0B0B0B] shadow-[4px_4px_0px_#1A1A1A]">
+                <div className="mt-3 grid w-full max-w-[560px] grid-cols-3 overflow-hidden rounded-2xl border border-[#1E293B] bg-[#111827]/75 shadow-[0_18px_42px_rgba(0,0,0,0.2)] backdrop-blur">
                   {[
-                    { k: "STRATEGIES", v: "8 ENGINES", c: "#FFE600" },
-                    { k: "SPECIALISTS", v: "5+ AGENTS", c: "#39FF88" },
-                    { k: "DEPLOYMENT", v: "1-CLICK API", c: "#F4F4F4" },
+                    { k: "STRATEGIES", v: "8 ENGINES", c: "#60A5FA" },
+                    { k: "SPECIALISTS", v: "5+ AGENTS", c: "#A3E635" },
+                    { k: "DEPLOYMENT", v: "1-CLICK API", c: "#FFFFFF" },
                   ].map((stat, i) => (
                     <div
                       key={stat.k}
-                      className={`p-3 ${i !== 2 ? "border-r-2 border-[#252525]" : ""}`}
+                      className={`p-3.5 sm:p-4 ${i !== 2 ? "border-r border-[#1E293B]" : ""}`}
                     >
-                      <div className="font-mono text-[9.5px] font-semibold tracking-[0.08em] text-[#7F7F7F]">
+                      <div className="font-mono text-[9.5px] font-semibold tracking-[0.08em] text-[#64748B]">
                         {stat.k}
                       </div>
                       <div
@@ -228,24 +227,24 @@ export default function HomePage() {
           </section>
         </Spotlight>
 
-        {/* Brutalist Electric Yellow Marquee Strip */}
-        <InfiniteMarquee items={marqueeItems} variant="yellow" />
+        {/* Capability marquee */}
+        <InfiniteMarquee items={marqueeItems} variant="blue" />
 
-        <div className="mx-auto max-w-[1440px]">
+        <div className="mx-auto max-w-7xl">
           {/* 01 / THE PLATFORM */}
-          <section className="px-6 py-20 lg:px-[104px] lg:py-[96px]">
+          <section className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
             <BrutalReveal>
               <div className="grid items-start gap-8 lg:grid-cols-[240px_1fr] lg:gap-[56px]">
                 <div className="pt-2">
                   <Eyebrow>01 / THE PLATFORM</Eyebrow>
                 </div>
                 <div className="flex max-w-[780px] flex-col gap-5">
-                  <h2 className="text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-[#F4F4F4] sm:text-[46px] lg:text-[50px]">
+                  <h2 className="text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-[#FFFFFF] sm:text-[46px] lg:text-[50px]">
                     RAG engineering,{" "}
                     <span className="highlighter-mark">without</span> the
                     engineering overhead.
                   </h2>
-                  <p className="text-[16px] leading-[1.65] text-[#B0B0B0] sm:text-[17px]">
+                  <p className="text-[16px] leading-[1.65] text-[#94A3B8] sm:text-[17px]">
                     RetriveOs turns raw documents into optimized retrieval systems. It
                     analyzes your content, assembles a schema-validated pipeline around
                     it, and benchmarks configurations with measurable IR metrics before
@@ -255,7 +254,7 @@ export default function HomePage() {
                     {["PDF / DOCX / MD / CSV", "PINECONE + GROQ", "MOCK MODE READY"].map((pill) => (
                       <span
                         key={pill}
-                        className="rounded-[2px] border-2 border-[#353535] bg-[#111111] px-2.5 py-1 text-[#D6D6D6]"
+                        className="rounded-full border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-[11px] font-medium text-[#CBD5E1]"
                       >
                         {pill}
                       </span>
@@ -267,16 +266,16 @@ export default function HomePage() {
           </section>
 
           {/* 02 / CAPABILITIES */}
-          <section className="border-t-2 border-[#262626] px-6 py-20 lg:px-[104px] lg:py-[96px]">
+          <section className="border-t border-[#1E293B] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
             <BrutalReveal>
               <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
                 <div className="flex flex-col gap-3">
                   <Eyebrow>02 / CAPABILITIES</Eyebrow>
-                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#F4F4F4] sm:text-[44px]">
+                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#FFFFFF] sm:text-[44px]">
                     From build to deployment.
                   </h2>
                 </div>
-                <p className="max-w-[360px] font-mono text-[12px] text-[#9A9A9A]">
+                <p className="max-w-[360px] font-mono text-[12px] text-[#94A3B8]">
                   HOVER ANY MODULE TO INSPECT. EVERY STAGE IS VERSIONED &amp; DETERMINISTIC.
                 </p>
               </div>
@@ -285,23 +284,23 @@ export default function HomePage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {capabilities.map(({ index, title, tag, description, icon: Icon }, i) => (
                 <BrutalReveal key={index} delay={i * 0.06}>
-                  <article className="group flex h-full min-h-[230px] flex-col justify-between rounded-[2px] border-2 border-[#303030] bg-[#0F0F0F] p-5 brutal-card-hover">
+                  <article className="group flex h-full min-h-[230px] flex-col justify-between rounded-2xl border border-[#1E293B] bg-[#111827] p-5 brutal-card-hover">
                     <div className="flex items-start justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-[2px] border-2 border-[#353535] bg-[#161616] text-[#FFE600] transition-colors group-hover:border-[#FFE600] group-hover:bg-[#FFE600] group-hover:text-[#080808]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#1E293B] bg-[#1E293B]/70 text-[#60A5FA] transition-all group-hover:border-[#2563EB]/50 group-hover:bg-[#2563EB]/15 group-hover:text-white">
                         <Icon size={20} strokeWidth={2} />
                       </div>
-                      <span className="font-mono text-[11px] font-bold tracking-[1px] text-[#8F8F8F] group-hover:text-[#FFE600]">
+                      <span className="font-mono text-[11px] font-bold tracking-[1px] text-[#94A3B8] group-hover:text-[#2563EB]">
                         {index}
                       </span>
                     </div>
                     <div className="mt-6 flex flex-col gap-2">
-                      <span className="w-fit rounded-[2px] border border-[#2E2E2E] bg-[#161616] px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#39FF88]">
+                      <span className="w-fit rounded-full border border-[#2563EB]/25 bg-[#2563EB]/10 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#93C5FD]">
                         {tag}
                       </span>
-                      <h3 className="text-[22px] font-bold tracking-[-0.02em] text-[#F4F4F4]">
+                      <h3 className="text-[22px] font-bold tracking-[-0.02em] text-[#FFFFFF]">
                         {title}
                       </h3>
-                      <p className="text-[14px] leading-[1.5] text-[#A2A2A2]">
+                      <p className="text-[14px] leading-[1.5] text-[#94A3B8]">
                         {description}
                       </p>
                     </div>
@@ -312,15 +311,15 @@ export default function HomePage() {
           </section>
 
           {/* 03 / HOW IT WORKS with Aceternity TracingBeam */}
-          <section className="border-t-2 border-[#262626] px-6 py-20 lg:px-[104px] lg:py-[96px]">
+          <section className="border-t border-[#1E293B] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
             <div className="grid gap-12 lg:grid-cols-[380px_1fr] lg:gap-[64px]">
               <BrutalReveal>
                 <div className="flex flex-col gap-4 lg:sticky lg:top-28">
                   <Eyebrow>03 / HOW IT WORKS</Eyebrow>
-                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#F4F4F4] sm:text-[44px]">
+                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#FFFFFF] sm:text-[44px]">
                     From documents to production.
                   </h2>
-                  <p className="max-w-[330px] text-[16px] leading-[1.55] text-[#A2A2A2]">
+                  <p className="max-w-[330px] text-[16px] leading-[1.55] text-[#94A3B8]">
                     One disciplined engineering loop, from the very first upload to a
                     live authenticated API.
                   </p>
@@ -338,20 +337,20 @@ export default function HomePage() {
                     <BrutalReveal key={step.index} delay={i * 0.05}>
                       <Link
                         href={step.href}
-                        className="group flex items-center gap-5 rounded-[2px] border-2 border-[#2E2E2E] bg-[#0F0F0F] p-5 brutal-card-hover"
+                        className="group flex items-center gap-5 rounded-2xl border border-[#1E293B] bg-[#111827] p-5 brutal-card-hover"
                       >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border-2 border-[#353535] bg-[#161616] font-mono text-[13px] font-bold text-[#FFE600] group-hover:border-[#FFE600] group-hover:bg-[#FFE600] group-hover:text-[#080808]">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#1E293B] bg-[#1E293B]/70 font-mono text-[13px] font-semibold text-[#60A5FA] transition-colors group-hover:border-[#2563EB]/50 group-hover:bg-[#2563EB]/15 group-hover:text-white">
                           {step.index}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-[19px] font-bold tracking-[-0.02em] text-[#F4F4F4] group-hover:text-[#FFE600]">
+                          <h3 className="text-[19px] font-bold tracking-[-0.02em] text-[#FFFFFF] group-hover:text-[#2563EB]">
                             {step.title}
                           </h3>
-                          <p className="mt-1 text-[14px] leading-[1.5] text-[#A2A2A2]">
+                          <p className="mt-1 text-[14px] leading-[1.5] text-[#94A3B8]">
                             {step.description}
                           </p>
                         </div>
-                        <span className="shrink-0 text-[#8F8F8F] transition-transform duration-150 group-hover:translate-x-1 group-hover:text-[#FFE600]">
+                        <span className="shrink-0 text-[#94A3B8] transition-transform duration-150 group-hover:translate-x-1 group-hover:text-[#2563EB]">
                           {step.external ? (
                             <ArrowUpRight size={19} strokeWidth={2.4} />
                           ) : (
@@ -367,16 +366,16 @@ export default function HomePage() {
           </section>
 
           {/* 04 / AUTONOMOUS AGENTS */}
-          <section className="border-t-2 border-[#262626] px-6 py-20 lg:px-[104px] lg:py-[96px]">
+          <section className="border-t border-[#1E293B] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
             <BrutalReveal>
               <div className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
                 <div className="flex flex-col gap-3">
                   <Eyebrow>04 / AUTONOMOUS AGENTS</Eyebrow>
-                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#F4F4F4] sm:text-[44px]">
+                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#FFFFFF] sm:text-[44px]">
                     Specialists at every stage.
                   </h2>
                 </div>
-                <p className="max-w-[360px] text-[15px] leading-[1.55] text-[#A2A2A2]">
+                <p className="max-w-[360px] text-[15px] leading-[1.55] text-[#94A3B8]">
                   Dedicated agents propose, validate, and test the exact knobs that
                   shape your pipeline quality.
                 </p>
@@ -386,21 +385,21 @@ export default function HomePage() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {agents.map(({ code, title, description, icon: Icon, accent }, i) => (
                 <BrutalReveal key={code} delay={i * 0.05}>
-                  <article className="flex h-full min-h-[215px] flex-col justify-between rounded-[2px] border-2 border-[#2E2E2E] bg-[#0D0D0D] p-5 brutal-card-hover">
+                  <article className="flex h-full min-h-[215px] flex-col justify-between rounded-2xl border border-[#1E293B] bg-[#111827] p-5 brutal-card-hover">
                     <div className="flex items-center justify-between">
-                      <Icon size={20} strokeWidth={2} className="text-[#F4F4F4]" />
+                      <Icon size={20} strokeWidth={2} className="text-[#FFFFFF]" />
                       <span
-                        className="rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#080808]"
+                        className="rounded-md px-2 py-1 font-mono text-[10px] font-bold text-[#080B12]"
                         style={{ backgroundColor: accent }}
                       >
                         {code}
                       </span>
                     </div>
                     <div className="mt-6">
-                      <h3 className="whitespace-pre-line text-[20px] font-bold leading-[1.15] tracking-[-0.025em] text-[#F4F4F4]">
+                      <h3 className="whitespace-pre-line text-[20px] font-bold leading-[1.15] tracking-[-0.025em] text-[#FFFFFF]">
                         {title}
                       </h3>
-                      <p className="mt-2.5 text-[13px] leading-[1.5] text-[#A2A2A2]">
+                      <p className="mt-2.5 text-[13px] leading-[1.5] text-[#94A3B8]">
                         {description}
                       </p>
                     </div>
@@ -411,16 +410,16 @@ export default function HomePage() {
           </section>
 
           {/* 05 / INTERACTIVE WORKSPACE PREVIEW */}
-          <section className="border-t-2 border-[#262626] px-6 py-20 lg:px-[104px] lg:py-[96px]">
+          <section className="border-t border-[#1E293B] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
             <BrutalReveal>
               <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
                 <div className="flex flex-col gap-3">
                   <Eyebrow>05 / PRODUCT PREVIEW</Eyebrow>
-                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#F4F4F4] sm:text-[44px]">
+                  <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#FFFFFF] sm:text-[44px]">
                     Inside the workspace.
                   </h2>
                 </div>
-                <p className="max-w-[350px] text-[15px] leading-[1.55] text-[#A2A2A2]">
+                <p className="max-w-[350px] text-[15px] leading-[1.55] text-[#94A3B8]">
                   Click the tabs below to inspect pipelines, experiment benchmarks,
                   and live agent traces.
                 </p>
@@ -445,19 +444,19 @@ export default function HomePage() {
         {/* 06 / GET STARTED CTA — Full-bleed background reel (no box) */}
         <section
           id="promo"
-          className="relative flex min-h-[600px] scroll-mt-24 items-center overflow-hidden border-t-2 border-[#262626] px-6 py-28 lg:min-h-[680px] lg:px-[104px] lg:py-36"
+          className="relative flex min-h-[560px] scroll-mt-24 items-center overflow-hidden border-t border-[#1E293B] px-4 py-24 sm:px-6 lg:min-h-[620px] lg:px-8 lg:py-32"
         >
           <SectionBgVideo />
           <div className="relative z-10 mx-auto max-w-[820px] text-center">
-            <div className="mx-auto inline-flex items-center gap-2 rounded-[2px] border border-[#353535] bg-[#080808]/80 px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#39FF88] backdrop-blur-sm">
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#1E293B] bg-[#111827]/75 px-3.5 py-2 text-[11px] font-semibold tracking-wide text-[#CBD5E1] backdrop-blur">
               <Terminal size={12} />
               <span>06 / GET STARTED</span>
             </div>
-            <h2 className="mx-auto mt-6 max-w-[700px] text-[38px] font-bold leading-[1.03] tracking-[-0.04em] text-[#F4F4F4] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-[58px]">
+            <h2 className="mx-auto mt-6 max-w-[700px] text-[38px] font-bold leading-[1.03] tracking-[-0.04em] text-[#FFFFFF] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-[58px]">
               Build your first{" "}
               <span className="highlighter-mark">optimized</span> RAG pipeline.
             </h2>
-            <p className="mx-auto mt-5 max-w-[540px] text-[15.5px] leading-[1.6] text-[#D6D6D6] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+            <p className="mx-auto mt-5 max-w-[540px] text-[15.5px] leading-[1.6] text-[#CBD5E1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
               Runs out of the box in local mock mode, or plug in your Groq &amp;
               Pinecone keys to go straight to production.
             </p>

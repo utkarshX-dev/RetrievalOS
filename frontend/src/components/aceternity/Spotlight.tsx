@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function Spotlight({
   className,
   children,
-  spotlightColor = "rgba(255, 230, 0, 0.11)",
+  spotlightColor = "rgba(37, 99, 235, 0.11)",
 }: {
   className?: string;
   children: React.ReactNode;
