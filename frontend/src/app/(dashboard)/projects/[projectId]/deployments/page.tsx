@@ -110,16 +110,16 @@ export default function DeploymentsPage() {
         <div className="space-y-4">
           {deps.map((d) => (
             <Card key={d.id} className="p-5">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#202020] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1E293B] pb-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="text-[17px] font-medium text-[#F4F4F4]">{d.name}</h2>
+                    <h2 className="text-[17px] font-medium text-[#FFFFFF]">{d.name}</h2>
                     <StatusBadge status={d.status} />
-                    <span className="rounded border border-[#292929] bg-[#0B0B0B] px-2 py-0.5 font-mono text-[9.5px] uppercase text-[#A2A2A2]">
+                    <span className="rounded border border-[#1E293B] bg-[#111827] px-2 py-0.5 font-mono text-[9.5px] uppercase text-[#94A3B8]">
                       {d.access_mode}
                     </span>
                   </div>
-                  <div className="mt-1.5 font-mono text-[10.5px] text-[#777777]">
+                  <div className="mt-1.5 font-mono text-[10.5px] text-[#64748B]">
                     Pipeline: {d.pipeline_label} · {d.rate_limit_per_min} req/min · {d.total_queries} queries
                   </div>
                 </div>
@@ -149,17 +149,17 @@ export default function DeploymentsPage() {
               </div>
 
               <div className="mt-4 grid gap-3 md:grid-cols-2">
-                <div className="rounded border border-[#202020] bg-[#0B0B0B] p-3">
-                  <div className="mb-1 font-mono text-[9.5px] text-[#777777]">HOSTED CHATBOT URL</div>
+                <div className="rounded border border-[#1E293B] bg-[#111827] p-3">
+                  <div className="mb-1 font-mono text-[9.5px] text-[#64748B]">HOSTED CHATBOT URL</div>
                   <div className="flex items-center justify-between gap-2">
-                    <code className="truncate font-mono text-[11.5px] text-[#F4F4F4]">/chat/{d.slug}</code>
+                    <code className="truncate font-mono text-[11.5px] text-[#FFFFFF]">/chat/{d.slug}</code>
                     <div className="flex gap-1.5 shrink-0">
                       <button
                         onClick={() => {
                           navigator.clipboard.writeText(d.chatbot_url);
                           toast.success("Copied URL");
                         }}
-                        className="rounded border border-[#292929] p-1 text-[#A2A2A2] hover:text-[#F4F4F4]"
+                        className="rounded border border-[#1E293B] p-1 text-[#94A3B8] hover:text-[#FFFFFF]"
                         title="Copy full URL"
                       >
                         <Copy size={12} />
@@ -167,7 +167,7 @@ export default function DeploymentsPage() {
                       <Link
                         href={`/chat/${d.slug}`}
                         target="_blank"
-                        className="rounded border border-[#292929] p-1 text-[#A2A2A2] hover:text-[#F4F4F4]"
+                        className="rounded border border-[#1E293B] p-1 text-[#94A3B8] hover:text-[#FFFFFF]"
                         title="Open hosted chatbot"
                       >
                         <ExternalLink size={12} />
@@ -176,16 +176,16 @@ export default function DeploymentsPage() {
                   </div>
                 </div>
 
-                <div className="rounded border border-[#202020] bg-[#0B0B0B] p-3">
-                  <div className="mb-1 font-mono text-[9.5px] text-[#777777]">API ENDPOINT</div>
+                <div className="rounded border border-[#1E293B] bg-[#111827] p-3">
+                  <div className="mb-1 font-mono text-[9.5px] text-[#64748B]">API ENDPOINT</div>
                   <div className="flex items-center justify-between gap-2">
-                    <code className="truncate font-mono text-[11.5px] text-[#F4F4F4]">POST {d.api_endpoint}</code>
+                    <code className="truncate font-mono text-[11.5px] text-[#FFFFFF]">POST {d.api_endpoint}</code>
                     <button
                       onClick={() => {
                         navigator.clipboard.writeText(d.api_endpoint);
                         toast.success("Copied endpoint");
                       }}
-                      className="rounded border border-[#292929] p-1 text-[#A2A2A2] hover:text-[#F4F4F4]"
+                      className="rounded border border-[#1E293B] p-1 text-[#94A3B8] hover:text-[#FFFFFF]"
                       title="Copy endpoint"
                     >
                       <Copy size={12} />
@@ -206,16 +206,16 @@ export default function DeploymentsPage() {
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-[12px] text-[#A2A2A2]">Deployment Name *</label>
+            <label className="mb-1 block text-[12px] text-[#94A3B8]">Deployment Name *</label>
             <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Support Assistant" />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] text-[#A2A2A2]">URL Slug (optional)</label>
+            <label className="mb-1 block text-[12px] text-[#94A3B8]">URL Slug (optional)</label>
             <Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="acme-support" />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[12px] text-[#A2A2A2]">Access Mode</label>
+              <label className="mb-1 block text-[12px] text-[#94A3B8]">Access Mode</label>
               <Select value={accessMode} onChange={(e) => setAccessMode(e.target.value as DeploymentAccessMode)}>
                 <option value="private">Private testing</option>
                 <option value="shareable">Shareable URL</option>
@@ -224,19 +224,19 @@ export default function DeploymentsPage() {
               </Select>
             </div>
             <div>
-              <label className="mb-1 block text-[12px] text-[#A2A2A2]">Rate Limit (req/min)</label>
+              <label className="mb-1 block text-[12px] text-[#94A3B8]">Rate Limit (req/min)</label>
               <Input type="number" min={1} max={600} value={rateLimit} onChange={(e) => setRateLimit(Number(e.target.value))} />
             </div>
           </div>
           {accessMode === "password" && (
             <div>
-              <label className="mb-1 block text-[12px] text-[#A2A2A2]">Access Password *</label>
+              <label className="mb-1 block text-[12px] text-[#94A3B8]">Access Password *</label>
               <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 4 characters" />
             </div>
           )}
           {(versionsData?.items?.length ?? 0) > 0 && (
             <div>
-              <label className="mb-1 block text-[12px] text-[#A2A2A2]">Pipeline Version</label>
+              <label className="mb-1 block text-[12px] text-[#94A3B8]">Pipeline Version</label>
               <Select value={versionId} onChange={(e) => setVersionId(e.target.value)}>
                 <option value="">Active version (default)</option>
                 {versionsData?.items.map((v) => (

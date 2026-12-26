@@ -179,21 +179,21 @@ export default function KnowledgeBasePage() {
           setDrag(false);
           uploadFiles(e.dataTransfer.files);
         }}
-        className={`mb-6 flex flex-col items-start justify-between gap-4 rounded-[8px] border-2 px-5 py-6 shadow-[5px_5px_0px_#000000] transition-all sm:flex-row sm:items-center ${
+        className={`mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed px-5 py-6 transition-all sm:flex-row sm:items-center ${
           drag
-            ? "border-[#FFE600] bg-gradient-to-r from-[#1D1C10] via-[#15140C] to-[#211F0D]"
-            : "border-[#FFE600]/65 bg-gradient-to-r from-[#141410] via-[#101010] to-[#17160C]"
+            ? "border-[#60A5FA] bg-[#2563EB]/[0.08]"
+            : "border-[#334155] bg-[#111827] hover:border-[#2563EB]/50"
         }`}
       >
         <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-[#FFE600] bg-[#FFE600] text-[#080808] shadow-[3px_3px_0px_#000000]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#2563EB]/25 bg-[#2563EB]/10 text-[#60A5FA]">
             <UploadCloud size={20} />
           </div>
           <div>
-            <div className="text-[15px] font-semibold text-[#F4F4F4]">
+            <div className="text-[15px] font-semibold text-[#FFFFFF]">
               Drop documents to ingest into this project
             </div>
-            <p className="mt-1 text-[12px] text-[#9A9A9A]">
+            <p className="mt-1 text-[12px] text-[#94A3B8]">
               PDF · DOCX · TXT · MD · CSV — up to 50 MB · SHA-256 protected
             </p>
           </div>
@@ -221,7 +221,7 @@ export default function KnowledgeBasePage() {
       ) : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-[12.5px]">
-            <thead className="border-b border-[#292929] bg-[#0B0B0B] font-mono text-[10px] uppercase tracking-[0.7px] text-[#777777]">
+            <thead className="border-b border-[#1E293B] bg-[#111827] font-mono text-[10px] uppercase tracking-[0.7px] text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Document</th>
                 <th className="px-4 py-3">Status</th>
@@ -233,26 +233,26 @@ export default function KnowledgeBasePage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#202020]">
+            <tbody className="divide-y divide-[#1E293B]">
               {docs.map((doc) => (
-                <tr key={doc.id} className="hover:bg-[#111111]">
+                <tr key={doc.id} className="hover:bg-[#111827]">
                   <td className="px-4 py-3.5">
-                    <div className="font-medium text-[#F4F4F4]">{doc.filename}</div>
-                    <div className="mt-0.5 font-mono text-[10px] text-[#666666]">
+                    <div className="font-medium text-[#FFFFFF]">{doc.filename}</div>
+                    <div className="mt-0.5 font-mono text-[10px] text-[#64748B]">
                       {doc.file_type.toUpperCase()} · {doc.error ? `Error: ${doc.error}` : doc.current_stage}
                     </div>
                     {doc.progress > 0 && doc.progress < 100 && (
-                      <div className="mt-1.5 h-1 w-40 rounded bg-[#1B1B1B]">
-                        <div className="h-full rounded bg-[#D6D6D6] transition-all" style={{ width: `${doc.progress}%` }} />
+                      <div className="mt-1.5 h-1 w-40 rounded bg-[#1E293B]">
+                        <div className="h-full rounded bg-[#CBD5E1] transition-all" style={{ width: `${doc.progress}%` }} />
                       </div>
                     )}
                   </td>
                   <td className="px-4 py-3.5"><StatusBadge status={doc.status} /></td>
-                  <td className="px-4 py-3.5 font-mono text-[#A2A2A2]">v{doc.version}</td>
-                  <td className="px-4 py-3.5 font-mono text-[#A2A2A2]">{doc.section_count}</td>
-                  <td className="px-4 py-3.5 font-mono text-[#F4F4F4]">{doc.chunk_count}</td>
-                  <td className="px-4 py-3.5 font-mono text-[#777777]">{Math.max(1, Math.round(doc.size_bytes / 1024))} KB</td>
-                  <td className="px-4 py-3.5 font-mono text-[10px] uppercase text-[#777777]">{doc.storage_backend}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#94A3B8]">v{doc.version}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#94A3B8]">{doc.section_count}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#FFFFFF]">{doc.chunk_count}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#64748B]">{Math.max(1, Math.round(doc.size_bytes / 1024))} KB</td>
+                  <td className="px-4 py-3.5 font-mono text-[10px] uppercase text-[#64748B]">{doc.storage_backend}</td>
                   <td className="px-4 py-3.5">
                     <div className="flex items-center justify-end gap-1.5">
                       <button
@@ -260,7 +260,7 @@ export default function KnowledgeBasePage() {
                           setInspectDocId(doc.id);
                           setInspectTab("chunks");
                         }}
-                        className="rounded border border-[#292929] p-1.5 text-[#A2A2A2] hover:border-[#4A4A4A] hover:text-[#F4F4F4]"
+                        className="rounded border border-[#1E293B] p-1.5 text-[#94A3B8] hover:border-[#334155] hover:text-[#FFFFFF]"
                         title="Inspect document & chunks"
                       >
                         <Eye size={13} />
@@ -270,21 +270,21 @@ export default function KnowledgeBasePage() {
                           setUpdateTargetId(doc.id);
                           updateInputRef.current?.click();
                         }}
-                        className="rounded border border-[#292929] p-1.5 text-[#A2A2A2] hover:border-[#4A4A4A] hover:text-[#F4F4F4]"
+                        className="rounded border border-[#1E293B] p-1.5 text-[#94A3B8] hover:border-[#334155] hover:text-[#FFFFFF]"
                         title="Upload new version (incremental update)"
                       >
                         <Upload size={13} />
                       </button>
                       <button
                         onClick={() => reprocessMut.mutate(doc.id)}
-                        className="rounded border border-[#292929] p-1.5 text-[#A2A2A2] hover:border-[#4A4A4A] hover:text-[#F4F4F4]"
+                        className="rounded border border-[#1E293B] p-1.5 text-[#94A3B8] hover:border-[#334155] hover:text-[#FFFFFF]"
                         title="Reprocess document"
                       >
                         <RefreshCw size={13} />
                       </button>
                       <button
                         onClick={() => deleteMut.mutate(doc.id)}
-                        className="rounded border border-[#292929] p-1.5 text-[#777777] hover:border-[#4A4A4A] hover:text-[#F4F4F4]"
+                        className="rounded border border-[#1E293B] p-1.5 text-[#64748B] hover:border-[#334155] hover:text-[#FFFFFF]"
                         title="Delete document"
                       >
                         <Trash2 size={13} />
@@ -310,14 +310,14 @@ export default function KnowledgeBasePage() {
         }
         maxWidth="max-w-[820px]"
       >
-        <div className="mb-4 flex gap-1 border-b border-[#202020]">
+        <div className="mb-4 flex gap-1 border-b border-[#1E293B]">
           {(["chunks", "sections", "text", "versions"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setInspectTab(tab)}
               className={`border-b-2 px-3 py-2 font-mono text-[10.5px] uppercase tracking-[0.7px] ${inspectTab === tab
-                ? "border-[#F4F4F4] text-[#F4F4F4]"
-                : "border-transparent text-[#777777] hover:text-[#BDBDBD]"
+                ? "border-[#FFFFFF] text-[#FFFFFF]"
+                : "border-transparent text-[#64748B] hover:text-[#94A3B8]"
                 }`}
             >
               {tab}
@@ -330,46 +330,46 @@ export default function KnowledgeBasePage() {
             <Skeleton className="h-40 w-full" />
           ) : inspectTab === "chunks" ? (
             (detail?.chunks ?? []).map((ch) => (
-              <div key={ch.id} className="rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-3.5">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#858585]">
+              <div key={ch.id} className="rounded-lg border border-[#1E293B] bg-[#111827] p-3.5">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#94A3B8]">
                   <span>#{ch.chunk_index} · {ch.heading_path}</span>
                   <span>{ch.token_count} tok · {ch.chunking_strategy}</span>
                 </div>
-                <pre className="whitespace-pre-wrap font-sans text-[12.5px] leading-[19px] text-[#BDBDBD]">
+                <pre className="whitespace-pre-wrap font-sans text-[12.5px] leading-[19px] text-[#94A3B8]">
                   {ch.text}
                 </pre>
               </div>
             ))
           ) : inspectTab === "sections" ? (
             (detail?.sections ?? []).map((sec) => (
-              <div key={sec.id} className="rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-3.5">
-                <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-[#858585]">
+              <div key={sec.id} className="rounded-lg border border-[#1E293B] bg-[#111827] p-3.5">
+                <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-[#94A3B8]">
                   <span>{sec.heading_path}</span>
                   <span className="uppercase">{sec.section_type}</span>
                 </div>
-                <p className="whitespace-pre-wrap text-[12.5px] leading-[19px] text-[#BDBDBD]">
+                <p className="whitespace-pre-wrap text-[12.5px] leading-[19px] text-[#94A3B8]">
                   {sec.content}
                 </p>
               </div>
             ))
           ) : inspectTab === "text" ? (
-            <pre className="whitespace-pre-wrap rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-4 font-mono text-[11.5px] leading-[19px] text-[#BDBDBD]">
+            <pre className="whitespace-pre-wrap rounded-lg border border-[#1E293B] bg-[#111827] p-4 font-mono text-[11.5px] leading-[19px] text-[#94A3B8]">
               {detail?.extracted_text || "No extracted text available."}
             </pre>
           ) : (
             (detail?.versions ?? []).map((v) => (
-              <div key={v.version} className="rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-3.5 font-mono text-[11px]">
+              <div key={v.version} className="rounded-lg border border-[#1E293B] bg-[#111827] p-3.5 font-mono text-[11px]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#F4F4F4]">Version v{v.version}</span>
+                  <span className="text-[#FFFFFF]">Version v{v.version}</span>
                   <StatusBadge status={v.status} />
                 </div>
-                <div className="mt-1.5 text-[#777777]">{v.reason}</div>
-                <div className="mt-2 flex flex-wrap gap-4 text-[10px] text-[#A2A2A2]">
+                <div className="mt-1.5 text-[#64748B]">{v.reason}</div>
+                <div className="mt-2 flex flex-wrap gap-4 text-[10px] text-[#94A3B8]">
                   <span>unchanged: {v.unchanged_sections}</span>
                   <span>changed: {v.changed_sections}</span>
                   <span>added: {v.added_sections}</span>
                   <span>removed: {v.removed_sections}</span>
-                  <span className="text-[#F4F4F4]">reused chunks: {v.reused_chunks}</span>
+                  <span className="text-[#FFFFFF]">reused chunks: {v.reused_chunks}</span>
                   <span>re-embedded: {v.reembedded_chunks}</span>
                 </div>
               </div>

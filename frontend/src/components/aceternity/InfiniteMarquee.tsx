@@ -4,32 +4,32 @@ import { cn } from "@/lib/utils";
 
 export function InfiniteMarquee({
   items,
-  variant = "yellow",
+  variant = "blue",
   className,
 }: {
   items: string[];
-  variant?: "yellow" | "dark";
+  variant?: "blue" | "dark";
   className?: string;
 }) {
   const repeated = [...items, ...items, ...items, ...items];
   return (
     <div
       className={cn(
-        "marquee-wrapper w-full overflow-hidden border-y-2 select-none py-3",
-        variant === "yellow"
-          ? "border-[#080808] bg-[#FFE600] text-[#080808]"
-          : "border-[#2E2E2E] bg-[#0D0D0D] text-[#F4F4F4]",
+        "marquee-wrapper w-full overflow-hidden border-y select-none py-3.5",
+        variant === "blue"
+          ? "border-[#1E293B] bg-[#111827]/80 text-[#CBD5E1]"
+          : "border-[#1E293B] bg-[#080B12] text-[#94A3B8]",
         className
       )}
     >
-      <div className="animate-brutal-marquee flex items-center gap-8 font-mono text-[12px] font-bold tracking-[0.12em] uppercase">
+      <div className="animate-brutal-marquee flex items-center gap-8 text-[11px] font-semibold tracking-[0.12em]">
         {repeated.map((item, idx) => (
           <span key={idx} className="inline-flex items-center gap-8 whitespace-nowrap">
             <span>{item}</span>
             <span
               className={cn(
-                "inline-block h-2 w-2 rotate-45",
-                variant === "yellow" ? "bg-[#080808]" : "bg-[#FFE600]"
+                "inline-block h-1.5 w-1.5 rounded-full",
+                variant === "blue" ? "bg-[#A3E635]" : "bg-[#2563EB]"
               )}
               aria-hidden="true"
             />

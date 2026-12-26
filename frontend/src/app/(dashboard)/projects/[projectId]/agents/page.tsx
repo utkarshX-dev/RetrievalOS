@@ -59,18 +59,18 @@ export default function AgentsPage() {
               <Card key={agent.key} className="p-4 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] text-[#777777]">{agent.code}</span>
+                    <span className="font-mono text-[10px] text-[#64748B]">{agent.code}</span>
                     <StatusBadge status={agent.status} />
                   </div>
-                  <h3 className="mt-2.5 text-[14.5px] font-medium text-[#F4F4F4]">
+                  <h3 className="mt-2.5 text-[14.5px] font-medium text-[#FFFFFF]">
                     {agent.name}
                   </h3>
-                  <div className="text-[11px] text-[#858585]">{agent.role}</div>
-                  <p className="mt-2 text-[12px] leading-[18px] text-[#777777]">
+                  <div className="text-[11px] text-[#94A3B8]">{agent.role}</div>
+                  <p className="mt-2 text-[12px] leading-[18px] text-[#64748B]">
                     {agent.description}
                   </p>
                 </div>
-                <div className="mt-3 border-t border-[#202020] pt-2.5 text-[11px] text-[#A2A2A2]">
+                <div className="mt-3 border-t border-[#1E293B] pt-2.5 text-[11px] text-[#94A3B8]">
                   {agent.last_summary}
                 </div>
               </Card>
@@ -78,21 +78,21 @@ export default function AgentsPage() {
           </div>
 
           <Card className="mt-6 p-5">
-            <div className="mb-4 flex items-center justify-between border-b border-[#202020] pb-3">
-              <h2 className="flex items-center gap-2 text-[14px] font-medium text-[#F4F4F4]">
-                <Bot size={15} className="text-[#A2A2A2]" /> Decision &amp; Run History
+            <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3">
+              <h2 className="flex items-center gap-2 text-[14px] font-medium text-[#FFFFFF]">
+                <Bot size={15} className="text-[#94A3B8]" /> Decision &amp; Run History
               </h2>
-              <span className="font-mono text-[10px] text-[#777777]">
+              <span className="font-mono text-[10px] text-[#64748B]">
                 {runs.length} RUNS
               </span>
             </div>
 
             {runs.length === 0 ? (
-              <div className="py-10 text-center text-[12.5px] text-[#777777]">
+              <div className="py-10 text-center text-[12.5px] text-[#64748B]">
                 No agent runs recorded yet. Click &quot;Run Orchestrator&quot; to inspect live agent decisions.
               </div>
             ) : (
-              <div className="divide-y divide-[#202020]">
+              <div className="divide-y divide-[#1E293B]">
                 {runs.map((run) => {
                   const open = expandedRun === run.id;
                   return (
@@ -103,17 +103,17 @@ export default function AgentsPage() {
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[13px] font-medium text-[#F4F4F4]">
+                            <span className="text-[13px] font-medium text-[#FFFFFF]">
                               {run.agent_name}
                             </span>
-                            <span className="font-mono text-[10px] text-[#777777]">
+                            <span className="font-mono text-[10px] text-[#64748B]">
                               · {run.current_task}
                             </span>
                           </div>
-                          <p className="mt-1 text-[12px] text-[#A2A2A2]">{run.summary}</p>
+                          <p className="mt-1 text-[12px] text-[#94A3B8]">{run.summary}</p>
                         </div>
                         <div className="flex shrink-0 items-center gap-3">
-                          <span className="hidden font-mono text-[10px] text-[#666666] sm:inline">
+                          <span className="hidden font-mono text-[10px] text-[#64748B] sm:inline">
                             {new Date(run.started_at).toLocaleTimeString()}
                           </span>
                           <StatusBadge status={run.status} />
@@ -121,23 +121,23 @@ export default function AgentsPage() {
                       </button>
 
                       {open && (
-                        <div className="mt-3 space-y-3 rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-4">
+                        <div className="mt-3 space-y-3 rounded-lg border border-[#1E293B] bg-[#111827] p-4">
                           {run.decisions.map((d) => (
                             <div key={d.id}>
                               <div className="flex items-center justify-between text-[12px]">
-                                <span className="font-medium text-[#F4F4F4]">{d.title}</span>
-                                <span className="font-mono text-[10px] text-[#A2A2A2]">
+                                <span className="font-medium text-[#FFFFFF]">{d.title}</span>
+                                <span className="font-mono text-[10px] text-[#94A3B8]">
                                   confidence {(d.confidence * 100).toFixed(0)}%
                                 </span>
                               </div>
-                              <p className="mt-1 text-[12px] text-[#858585]">{d.rationale}</p>
-                              <pre className="mt-2 overflow-x-auto rounded border border-[#202020] bg-[#080808] p-2.5 font-mono text-[10.5px] text-[#A2A2A2]">
+                              <p className="mt-1 text-[12px] text-[#94A3B8]">{d.rationale}</p>
+                              <pre className="mt-2 overflow-x-auto rounded border border-[#1E293B] bg-[#080B12] p-2.5 font-mono text-[10.5px] text-[#94A3B8]">
                                 {JSON.stringify(d.parameters, null, 2)}
                               </pre>
                             </div>
                           ))}
                           {run.logs.length > 0 && (
-                            <div className="border-t border-[#202020] pt-2 font-mono text-[10.5px] text-[#777777]">
+                            <div className="border-t border-[#1E293B] pt-2 font-mono text-[10.5px] text-[#64748B]">
                               {run.logs.map((l, idx) => (
                                 <div key={idx}>&gt; {l}</div>
                               ))}

@@ -8,7 +8,7 @@ export default function HostedChatLayout({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#080808] font-mono text-[11px] tracking-[1px] text-[#777777]">
+        <div className="flex min-h-screen items-center justify-center bg-[#080B12] font-mono text-[11px] tracking-[1px] text-[#64748B]">
           LOADING CHATBOT...
         </div>
       }

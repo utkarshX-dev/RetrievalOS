@@ -74,7 +74,7 @@ const lifecycle = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F4F4F4]">
+    <div className="min-h-screen bg-[#080B12] text-[#FFFFFF]">
       <ScrollProgress />
       <PublicNavbar />
 
@@ -83,11 +83,11 @@ export default function HowItWorksPage() {
           <div className="mb-4">
             <Eyebrow>ENGINEERING LIFECYCLE</Eyebrow>
           </div>
-          <h1 className="text-[40px] font-bold leading-[1.04] tracking-[-0.04em] text-[#F4F4F4] sm:text-[54px]">
+          <h1 className="text-[40px] font-bold leading-[1.04] tracking-[-0.04em] text-[#FFFFFF] sm:text-[54px]">
             How RetriveOs engineers{" "}
             <span className="highlighter-mark">production</span> RAG pipelines.
           </h1>
-          <p className="mt-5 text-[16px] leading-[1.6] text-[#B0B0B0]">
+          <p className="mt-5 text-[16px] leading-[1.6] text-[#94A3B8]">
             A hybrid of deterministic systems engineering and specialized AI agents —
             every recommendation is schema-validated, versioned, and verified with
             measurable evaluation runs.
@@ -95,8 +95,8 @@ export default function HowItWorksPage() {
         </div>
 
         {/* Architecture Flow Diagram */}
-        <div className="mt-14 overflow-x-auto rounded-[2px] border-2 border-[#353535] bg-[#0B0B0B] p-6 shadow-[6px_6px_0px_#FFE600]">
-          <div className="mb-4 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#FFE600]">
+        <div className="mt-14 overflow-x-auto rounded-2xl border border-[#1E293B] bg-[#111827] p-6 shadow-[0_20px_52px_rgba(0,0,0,0.25)]">
+          <div className="mb-4 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#2563EB]">
             <span>END-TO-END RAG PIPELINE ARCHITECTURE</span>
           </div>
           <div className="grid min-w-[760px] grid-cols-6 gap-3 font-mono text-[10px]">
@@ -108,10 +108,10 @@ export default function HowItWorksPage() {
               { step: "RETRIEVE", title: "Hybrid + Rerank", sub: "MongoDB hydrate" },
               { step: "SERVE", title: "Groq LLM + Cite", sub: "Chat / API / Eval" },
             ].map((node, i) => (
-              <div key={node.step} className="relative rounded-[2px] border-2 border-[#2E2E2E] bg-[#121212] p-3.5 brutal-card-hover">
-                <div className="text-[#FFE600] font-bold">0{i + 1} / {node.step}</div>
-                <div className="mt-2 font-sans text-[13px] font-bold text-[#F4F4F4]">{node.title}</div>
-                <div className="mt-1 text-[#9A9A9A]">{node.sub}</div>
+              <div key={node.step} className="relative rounded-xl border border-[#1E293B] bg-[#111827] p-3.5 brutal-card-hover">
+                <div className="text-[#2563EB] font-bold">0{i + 1} / {node.step}</div>
+                <div className="mt-2 font-sans text-[13px] font-bold text-[#FFFFFF]">{node.title}</div>
+                <div className="mt-1 text-[#94A3B8]">{node.sub}</div>
               </div>
             ))}
           </div>
@@ -125,20 +125,20 @@ export default function HowItWorksPage() {
                 <BrutalReveal key={item.id} delay={i * 0.03}>
                   <section
                     id={item.id}
-                    className="grid gap-4 rounded-[2px] border-2 border-[#2E2E2E] bg-[#0E0E0E] p-6 lg:grid-cols-[72px_280px_1fr] lg:gap-8 brutal-card-hover"
+                    className="grid gap-4 rounded-2xl border border-[#1E293B] bg-[#111827] p-6 lg:grid-cols-[72px_280px_1fr] lg:gap-8 brutal-card-hover"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-[2px] border-2 border-[#FFE600] bg-[#FFE600] font-mono text-[12px] font-bold text-[#080808]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2563EB]/35 bg-[#2563EB]/12 font-mono text-[12px] font-semibold text-[#93C5FD]">
                       {item.num}
                     </div>
                     <div>
-                      <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#F4F4F4]">
+                      <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#FFFFFF]">
                         {item.title}
                       </h2>
-                      <div className="mt-1.5 font-mono text-[10px] font-semibold tracking-[0.5px] uppercase text-[#39FF88]">
+                      <div className="mt-1.5 font-mono text-[10px] font-semibold tracking-[0.5px] uppercase text-[#2563EB]">
                         {item.owner}
                       </div>
                     </div>
-                    <p className="text-[14.5px] leading-[1.6] text-[#B0B0B0]">
+                    <p className="text-[14.5px] leading-[1.6] text-[#94A3B8]">
                       {item.description}
                     </p>
                   </section>
@@ -148,12 +148,12 @@ export default function HowItWorksPage() {
           </TracingBeam>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[2px] border-2 border-[#FFE600] bg-[#0F0F0F] p-8 shadow-[8px_8px_0px_#FFE600]">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-[#2563EB]/25 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.14),transparent_55%),#111827] p-8 shadow-[0_24px_72px_rgba(0,0,0,0.28)]">
           <div>
-            <h2 className="text-[24px] font-bold tracking-[-0.03em] text-[#F4F4F4]">
+            <h2 className="text-[24px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
               Ready to build your first pipeline?
             </h2>
-            <p className="mt-1.5 text-[14px] text-[#B0B0B0]">
+            <p className="mt-1.5 text-[14px] text-[#94A3B8]">
               Runs immediately in development mock mode with zero external API keys required.
             </p>
           </div>

@@ -20,15 +20,15 @@ export function IsometricSchematic() {
   ];
 
   return (
-    <div className="flex w-full flex-col overflow-hidden rounded-[2px] border-2 border-[#353535] bg-[#0B0B0B] shadow-[6px_6px_0px_#1E1E1E]">
-      <div className="flex h-[44px] items-center justify-between border-b-2 border-[#252525] bg-[#111111] px-[18px] font-mono text-[10px] font-semibold tracking-[1.2px]">
-        <span className="flex items-center gap-2 text-[#F4F4F4]">
-          <span className="h-2 w-2 bg-[#39FF88] animate-pulse" />
-          SYSTEM / PIPELINE
+    <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#111827]/90 shadow-[0_24px_72px_rgba(0,0,0,0.35)] backdrop-blur">
+      <div className="flex h-12 items-center justify-between border-b border-[#1E293B] bg-[#0B1019]/80 px-5 font-mono text-[10px] font-medium tracking-[0.1em]">
+        <span className="flex items-center gap-2.5 text-[#CBD5E1]">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-[#A3E635] shadow-[0_0_10px_rgba(163,230,53,0.3)]" />
+          RETRIEVAL / PIPELINE
         </span>
       </div>
 
-      <div className="relative w-full bg-[#0B0B0B]">
+      <div className="relative w-full bg-[#0B1019]">
         <svg
           viewBox="0 0 511 344"
           className="block h-auto w-full"
@@ -36,20 +36,20 @@ export function IsometricSchematic() {
           aria-label="Interactive isometric RAG retrieval architecture diagram"
         >
           {dots.map((d, idx) => (
-            <circle key={idx} cx={d.cx} cy={d.cy} r="0.85" fill="#2A2A2A" />
+            <circle key={idx} cx={d.cx} cy={d.cy} r="0.85" fill="#334155" />
           ))}
 
           {/* Outer dashed guide route */}
           <path
             d="M29 84 H80 L118 112 M480 132 H428 L392 158 M29 306 H125 L165 268"
-            stroke="#545454"
+            stroke="#475569"
             strokeWidth="1.2"
             strokeDasharray="3 3"
             fill="none"
           />
-          <circle cx="29" cy="84" r="3" fill="#FFE600" />
-          <circle cx="480" cy="132" r="3" fill="#39FF88" />
-          <circle cx="29" cy="306" r="3" fill="#F4F4F4" />
+          <circle cx="29" cy="84" r="3" fill="#2563EB" />
+          <circle cx="480" cy="132" r="3" fill="#2563EB" />
+          <circle cx="29" cy="306" r="3" fill="#FFFFFF" />
 
           {/* Vertical connectors */}
           <line x1="255" y1="80" x2="255" y2="294" stroke="#4D4D4D" strokeWidth="1" strokeDasharray="3 3" />
@@ -64,8 +64,8 @@ export function IsometricSchematic() {
           >
             <polygon
               points="255,174 391,234 255,294 119,234"
-              fill={activeLayer === 2 ? "#191910" : "#101010"}
-              stroke={activeLayer === 2 ? "#FFE600" : "#4A4A4A"}
+              fill={activeLayer === 2 ? "#111D33" : "#111827"}
+              stroke={activeLayer === 2 ? "#2563EB" : "#334155"}
               strokeWidth={activeLayer === 2 ? "2" : "1.2"}
             />
             {[138, 158, 178, 198, 218, 238].map((x, idx) => (
@@ -75,7 +75,7 @@ export function IsometricSchematic() {
                 y1={226 - idx * 9}
                 x2={x + 136}
                 y2={286 - idx * 9}
-                stroke={activeLayer === 2 ? "#554D14" : "#2D2D2D"}
+                stroke={activeLayer === 2 ? "#2563EB" : "#334155"}
                 strokeWidth="0.7"
               />
             ))}
@@ -89,8 +89,8 @@ export function IsometricSchematic() {
           >
             <polygon
               points="255,127 391,187 255,247 119,187"
-              fill={activeLayer === 1 ? "#101B14" : "#121212"}
-              stroke={activeLayer === 1 ? "#39FF88" : "#707070"}
+              fill={activeLayer === 1 ? "#111D33" : "#111827"}
+              stroke={activeLayer === 1 ? "#2563EB" : "#475569"}
               strokeWidth={activeLayer === 1 ? "2" : "1.2"}
             />
             {[138, 158, 178, 198, 218, 238].map((x, idx) => (
@@ -100,7 +100,7 @@ export function IsometricSchematic() {
                 y1={179 - idx * 9}
                 x2={x + 136}
                 y2={239 - idx * 9}
-                stroke={activeLayer === 1 ? "#1B5230" : "#353535"}
+                stroke={activeLayer === 1 ? "#2563EB" : "#1E293B"}
                 strokeWidth="0.7"
               />
             ))}
@@ -114,8 +114,8 @@ export function IsometricSchematic() {
           >
             <polygon
               points="255,80 391,140 255,200 119,140"
-              fill={activeLayer === 0 ? "#1C1A0B" : "#161616"}
-              stroke={activeLayer === 0 ? "#FFE600" : "#BDBDBD"}
+              fill={activeLayer === 0 ? "#162745" : "#1E293B"}
+              stroke={activeLayer === 0 ? "#A3E635" : "#475569"}
               strokeWidth={activeLayer === 0 ? "2.2" : "1.3"}
             />
             {[138, 158, 178, 198, 218, 238].map((x, idx) => (
@@ -125,7 +125,7 @@ export function IsometricSchematic() {
                 y1={132 - idx * 9}
                 x2={x + 136}
                 y2={192 - idx * 9}
-                stroke={activeLayer === 0 ? "#6A6012" : "#3F3F3F"}
+                stroke={activeLayer === 0 ? "#A3E635" : "#334155"}
                 strokeWidth="0.7"
               />
             ))}
@@ -135,9 +135,9 @@ export function IsometricSchematic() {
           <motion.polyline
             points="177,131 216,149 275,123 333,149 352,140"
             fill="none"
-            stroke="#FFE600"
+            stroke="#2563EB"
             strokeWidth="2.4"
-            strokeLinecap="square"
+            strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
             transition={{ duration: 1.4, ease: "easeInOut" }}
@@ -159,19 +159,19 @@ export function IsometricSchematic() {
             [333, 149],
             [352, 140],
           ].map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r="3.8" fill={i === 4 ? "#39FF88" : "#FFE600"} />
+            <circle key={i} cx={x} cy={y} r="3.8" fill={i === 4 ? "#A3E635" : "#2563EB"} />
           ))}
         </svg>
 
         {activeLayer !== null && (
-          <div className="pointer-events-none absolute top-3 left-3 max-w-[260px] rounded-[2px] border-2 border-[#FFE600] bg-[#080808]/95 px-3 py-2 font-mono text-[10.5px] text-[#F4F4F4] shadow-[3px_3px_0px_#FFE600]">
-            <div className="font-bold text-[#FFE600]">{layers[activeLayer].label}</div>
-            <div className="mt-0.5 text-[#BDBDBD]">{layers[activeLayer].desc}</div>
+          <div className="pointer-events-none absolute left-3 top-3 max-w-[260px] rounded-xl border border-[#2563EB]/50 bg-[#080B12]/95 px-3.5 py-3 text-[11px] text-white shadow-[0_12px_32px_rgba(0,0,0,0.4)]">
+            <div className="font-semibold text-[#93C5FD]">{layers[activeLayer].label}</div>
+            <div className="mt-0.5 text-[#94A3B8]">{layers[activeLayer].desc}</div>
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-3 border-t-2 border-[#252525] font-mono text-[10px] font-semibold tracking-[0.65px]">
+      <div className="grid grid-cols-3 border-t border-[#1E293B] text-[10px] font-semibold tracking-[0.04em]">
         {layers.map((l) => (
           <button
             key={l.id}
@@ -179,10 +179,10 @@ export function IsometricSchematic() {
             onMouseEnter={() => setActiveLayer(l.id)}
             onMouseLeave={() => setActiveLayer(null)}
             onClick={() => setActiveLayer(activeLayer === l.id ? null : l.id)}
-            className={`h-[42px] border-r border-[#252525] last:border-r-0 transition-colors ${
+            className={`h-[42px] border-r border-[#1E293B] last:border-r-0 transition-colors ${
               activeLayer === l.id
-                ? "bg-[#FFE600] text-[#080808]"
-                : "bg-[#0F0F0F] text-[#A2A2A2] hover:bg-[#191919] hover:text-[#F4F4F4]"
+                ? "bg-[#2563EB]/15 text-[#93C5FD]"
+                : "bg-[#111827] text-[#94A3B8] hover:bg-[#1E293B] hover:text-white"
             }`}
           >
             {l.label}

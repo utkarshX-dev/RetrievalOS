@@ -57,7 +57,7 @@ export default function ProjectsPage() {
     >
       <div className="mb-5 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]" />
+          <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -93,35 +93,35 @@ export default function ProjectsPage() {
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {data.items.map((p) => (
-            <Card key={p.id} className="flex flex-col justify-between p-5 transition-colors hover:border-[#4A4A4A]">
+            <Card key={p.id} className="flex flex-col justify-between p-5 transition-colors hover:border-[#334155]">
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <Link
                     href={`/projects/${p.id}`}
-                    className="text-[17px] font-medium tracking-[-0.3px] text-[#F4F4F4] hover:underline"
+                    className="text-[17px] font-medium tracking-[-0.3px] text-[#FFFFFF] hover:underline"
                   >
                     {p.name}
                   </Link>
                   <StatusBadge status={p.pipeline_status} />
                 </div>
-                <p className="mt-2 line-clamp-2 text-[13px] leading-[19px] text-[#858585]">
+                <p className="mt-2 line-clamp-2 text-[13px] leading-[19px] text-[#94A3B8]">
                   {p.description || p.use_case || "RAG engineering project"}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-[#A2A2A2]">
-                  <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2 py-0.5">{p.llm_model}</span>
-                  <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2 py-0.5">{p.embedding_model} ({p.embedding_dimensions}d)</span>
-                  <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2 py-0.5">target: {p.constraints?.quality_target}</span>
+                <div className="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-[#94A3B8]">
+                  <span className="rounded border border-[#1E293B] bg-[#111827] px-2 py-0.5">{p.llm_model}</span>
+                  <span className="rounded border border-[#1E293B] bg-[#111827] px-2 py-0.5">{p.embedding_model} ({p.embedding_dimensions}d)</span>
+                  <span className="rounded border border-[#1E293B] bg-[#111827] px-2 py-0.5">target: {p.constraints?.quality_target}</span>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[#202020] pt-3.5">
-                <div className="font-mono text-[10px] text-[#777777]">
+              <div className="mt-5 flex items-center justify-between border-t border-[#1E293B] pt-3.5">
+                <div className="font-mono text-[10px] text-[#64748B]">
                   {p.document_count} docs · {p.chunk_count} chunks · {p.query_count} queries
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setDeleteTarget(p)}
-                    className="rounded border border-transparent p-1.5 text-[#777777] hover:border-[#292929] hover:text-[#F4F4F4]"
+                    className="rounded border border-transparent p-1.5 text-[#64748B] hover:border-[#1E293B] hover:text-[#FFFFFF]"
                     aria-label={`Delete ${p.name}`}
                   >
                     <Trash2 size={13} />

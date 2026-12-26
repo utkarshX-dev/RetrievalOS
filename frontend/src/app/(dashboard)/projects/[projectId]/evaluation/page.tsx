@@ -73,7 +73,7 @@ export default function EvaluationPage() {
             size="sm"
             loading={genMut.isPending}
             onClick={() => genMut.mutate()}
-            className="bg-[#6D28D9] text-white border-[#3B82F6] hover:bg-[#7C3AED] hover:border-[#60A5FA] ![box-shadow:4px_4px_0px_#2563EB] hover:![box-shadow:2px_2px_0px_#3B82F6] active:![box-shadow:0px_0px_0px_#3B82F6]"
+            className="bg-[#6D28D9] text-white border-[#2563EB] hover:bg-[#7C3AED] hover:border-[#60A5FA] ![box-shadow:4px_4px_0px_#2563EB] hover:![box-shadow:2px_2px_0px_#2563EB] active:![box-shadow:0px_0px_0px_#2563EB]"
           >
             <Database size={14} /> Generate Dataset
           </Button>
@@ -94,7 +94,7 @@ export default function EvaluationPage() {
             <Button
               loading={genMut.isPending}
               onClick={() => genMut.mutate()}
-              className="bg-[#6D28D9] text-white border-[#3B82F6] hover:bg-[#7C3AED] hover:border-[#60A5FA] ![box-shadow:4px_4px_0px_#2563EB] hover:![box-shadow:2px_2px_0px_#3B82F6] active:![box-shadow:0px_0px_0px_#3B82F6]"
+              className="bg-[#6D28D9] text-white border-[#2563EB] hover:bg-[#7C3AED] hover:border-[#60A5FA] ![box-shadow:4px_4px_0px_#2563EB] hover:![box-shadow:2px_2px_0px_#2563EB] active:![box-shadow:0px_0px_0px_#2563EB]"
             >
               <Database size={14} /> Generate Eval Dataset
             </Button>
@@ -104,12 +104,12 @@ export default function EvaluationPage() {
         <>
           {datasets.length > 0 && (
             <Card className="mb-6 p-5">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#202020] pb-3">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
                 <div>
-                  <h2 className="text-[14px] font-medium text-[#F4F4F4]">
+                  <h2 className="text-[14px] font-medium text-[#FFFFFF]">
                     Evaluation Datasets ({datasets.length})
                   </h2>
-                  <p className="mt-0.5 text-[12px] text-[#777777]">
+                  <p className="mt-0.5 text-[12px] text-[#64748B]">
                     Latest: {datasets[0].name} · {datasets[0].question_count} grounded questions
                   </p>
                 </div>
@@ -123,12 +123,12 @@ export default function EvaluationPage() {
                 {datasets[0].items.slice(0, 6).map((item, idx) => (
                   <div
                     key={item.id}
-                    className="rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-3 text-[12px]"
+                    className="rounded-lg border border-[#1E293B] bg-[#111827] p-3 text-[12px]"
                   >
-                    <div className="font-medium text-[#F4F4F4]">
+                    <div className="font-medium text-[#FFFFFF]">
                       {idx + 1}. {item.question}
                     </div>
-                    <div className="mt-1 font-mono text-[10px] text-[#777777]">
+                    <div className="mt-1 font-mono text-[10px] text-[#64748B]">
                       Sources: {item.expected_doc_names.join(", ") || "Indexed corpus"}
                     </div>
                   </div>
@@ -139,7 +139,7 @@ export default function EvaluationPage() {
 
           {activeRun && (
             <>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#777777]">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#64748B]">
                 <span>
                   RUN: {activeRun.dataset_name} · {activeRun.pipeline_label} · {activeRun.passed_cases}/{activeRun.total_cases} PASSED
                 </span>
@@ -176,9 +176,9 @@ export default function EvaluationPage() {
                       : "text-[#F87171]";
                   return (
                     <Card key={m.k} className="p-4">
-                      <div className="flex items-center justify-between text-[11px] text-[#858585]">
+                      <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
                         <span>{m.k}</span>
-                        <span className="font-mono text-[8.5px] text-[#666666]">{m.basis}</span>
+                        <span className="font-mono text-[8.5px] text-[#64748B]">{m.basis}</span>
                       </div>
                       <div className={`mt-2.5 text-[24px] font-medium ${valueColor}`}>{m.v}</div>
                     </Card>
@@ -187,23 +187,23 @@ export default function EvaluationPage() {
               </div>
 
               <Card className="mt-6 p-5">
-                <h2 className="mb-4 border-b border-[#202020] pb-3 text-[14px] font-medium text-[#F4F4F4]">
+                <h2 className="mb-4 border-b border-[#1E293B] pb-3 text-[14px] font-medium text-[#FFFFFF]">
                   Individual Test Cases
                 </h2>
                 <div className="space-y-3">
                   {activeRun.cases.map((c, idx) => (
-                    <div key={c.id} className="rounded-[5px] border border-[#202020] bg-[#0B0B0B] p-4">
+                    <div key={c.id} className="rounded-lg border border-[#1E293B] bg-[#111827] p-4">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="text-[13px] font-medium text-[#F4F4F4]">
+                        <div className="text-[13px] font-medium text-[#FFFFFF]">
                           {idx + 1}. {c.question}
                         </div>
                         <StatusBadge status={c.passed ? "PASS" : "FAILED"} />
                       </div>
-                      <p className="mt-2 text-[12px] leading-[18px] text-[#A2A2A2]">
+                      <p className="mt-2 text-[12px] leading-[18px] text-[#94A3B8]">
                         {c.generated_answer.slice(0, 260)}
                         {c.generated_answer.length > 260 ? "..." : ""}
                       </p>
-                      <div className="mt-3 flex flex-wrap gap-3 font-mono text-[10px] text-[#777777]">
+                      <div className="mt-3 flex flex-wrap gap-3 font-mono text-[10px] text-[#64748B]">
                         <span>R@K: {c.recall_at_k}</span>
                         <span>P@K: {c.precision_at_k}</span>
                         <span>MRR: {c.reciprocal_rank}</span>
@@ -221,18 +221,18 @@ export default function EvaluationPage() {
 
           {runs.length > 1 && (
             <Card className="mt-6 p-5">
-              <h2 className="mb-3 text-[14px] font-medium text-[#F4F4F4]">Evaluation History</h2>
-              <div className="divide-y divide-[#202020]">
+              <h2 className="mb-3 text-[14px] font-medium text-[#FFFFFF]">Evaluation History</h2>
+              <div className="divide-y divide-[#1E293B]">
                 {runs.map((r) => (
                   <button
                     key={r.id}
                     onClick={() => setSelectedRunId(r.id)}
-                    className="flex w-full items-center justify-between py-2.5 text-left text-[12.5px] hover:bg-[#121212] px-2 -mx-2 rounded"
+                    className="flex w-full items-center justify-between py-2.5 text-left text-[12.5px] hover:bg-[#111827] px-2 -mx-2 rounded"
                   >
-                    <span className="text-[#F4F4F4]">
-                      {r.dataset_name} <span className="text-[#777777]">· {r.pipeline_label}</span>
+                    <span className="text-[#FFFFFF]">
+                      {r.dataset_name} <span className="text-[#64748B]">· {r.pipeline_label}</span>
                     </span>
-                    <span className="font-mono text-[10.5px] text-[#A2A2A2]">
+                    <span className="font-mono text-[10.5px] text-[#94A3B8]">
                       R@K {(r.metrics.recall_at_k * 100).toFixed(1)}% · MRR {r.metrics.mrr}
                     </span>
                   </button>

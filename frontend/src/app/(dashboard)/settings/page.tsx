@@ -57,23 +57,23 @@ export default function SettingsPage() {
       <div className="max-w-[860px] space-y-6">
         {/* Provider Status */}
         <Card className="p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#202020] pb-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
             <div>
-              <h2 className="text-[15px] font-medium text-[#F4F4F4]">Provider Configuration</h2>
-              <p className="mt-0.5 text-[12px] text-[#777777]">
+              <h2 className="text-[15px] font-medium text-[#FFFFFF]">Provider Configuration</h2>
+              <p className="mt-0.5 text-[12px] text-[#64748B]">
                 Credentials are supplied exclusively via backend environment variables. Secret values are never displayed.
               </p>
             </div>
             <StatusBadge status={providers?.mode === "live" ? "LIVE MODE" : "MOCK MODE"} />
           </div>
 
-          <div className="divide-y divide-[#202020]">
+          <div className="divide-y divide-[#1E293B]">
             {(providers?.providers ?? []).map((p) => (
               <div key={p.key} className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center">
                 <div>
-                  <div className="text-[13.5px] font-medium text-[#F4F4F4]">{p.name}</div>
-                  <p className="mt-0.5 text-[12px] text-[#777777]">{p.detail}</p>
-                  <div className="mt-1.5 font-mono text-[10px] text-[#666666]">
+                  <div className="text-[13.5px] font-medium text-[#FFFFFF]">{p.name}</div>
+                  <p className="mt-0.5 text-[12px] text-[#64748B]">{p.detail}</p>
+                  <div className="mt-1.5 font-mono text-[10px] text-[#64748B]">
                     ENV: {p.env_vars.join(", ")}
                   </div>
                 </div>
@@ -85,7 +85,7 @@ export default function SettingsPage() {
 
         {/* Usage Summary */}
         <Card className="p-6">
-          <h2 className="mb-4 border-b border-[#202020] pb-3 text-[15px] font-medium text-[#F4F4F4]">
+          <h2 className="mb-4 border-b border-[#1E293B] pb-3 text-[15px] font-medium text-[#FFFFFF]">
             Workspace Usage
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -97,9 +97,9 @@ export default function SettingsPage() {
               ["Tokens", (usage?.tokens ?? 0).toLocaleString()],
               ["Est. Cost", `$${(usage?.estimated_cost_usd ?? 0).toFixed(4)}`],
             ].map(([k, v]) => (
-              <div key={String(k)} className="rounded border border-[#202020] bg-[#0B0B0B] p-3">
-                <div className="font-mono text-[9.5px] uppercase text-[#777777]">{k}</div>
-                <div className="mt-1 text-[16px] font-medium text-[#F4F4F4]">{v}</div>
+              <div key={String(k)} className="rounded border border-[#1E293B] bg-[#111827] p-3">
+                <div className="font-mono text-[9.5px] uppercase text-[#64748B]">{k}</div>
+                <div className="mt-1 text-[16px] font-medium text-[#FFFFFF]">{v}</div>
               </div>
             ))}
           </div>
@@ -107,21 +107,21 @@ export default function SettingsPage() {
 
         {/* Profile & Workspace */}
         <Card className="p-6">
-          <h2 className="mb-4 border-b border-[#202020] pb-3 text-[15px] font-medium text-[#F4F4F4]">
+          <h2 className="mb-4 border-b border-[#1E293B] pb-3 text-[15px] font-medium text-[#FFFFFF]">
             Profile &amp; Workspace
           </h2>
           <form onSubmit={saveProfile} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-[12px] text-[#A2A2A2]">Your Name</label>
+                <label className="mb-1.5 block text-[12px] text-[#94A3B8]">Your Name</label>
                 <Input value={name} onChange={(e) => setName(e.target.value)} />
               </div>
               <div>
-                <label className="mb-1.5 block text-[12px] text-[#A2A2A2]">Email</label>
+                <label className="mb-1.5 block text-[12px] text-[#94A3B8]">Email</label>
                 <Input value={user?.email ?? ""} disabled />
               </div>
               <div>
-                <label className="mb-1.5 block text-[12px] text-[#A2A2A2]">Workspace Name</label>
+                <label className="mb-1.5 block text-[12px] text-[#94A3B8]">Workspace Name</label>
                 <Input value={wsName} onChange={(e) => setWsName(e.target.value)} />
               </div>
             </div>

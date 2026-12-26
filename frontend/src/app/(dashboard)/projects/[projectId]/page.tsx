@@ -72,35 +72,35 @@ export default function ProjectDetailPage() {
               <div className="max-w-[680px]">
                 <div className="flex items-center gap-3">
                   <StatusBadge status={project.pipeline_status} />
-                  <span className="font-mono text-[10px] text-[#777777]">
+                  <span className="font-mono text-[10px] text-[#64748B]">
                     NS: {project.namespace}
                   </span>
                 </div>
-                <p className="mt-3 text-[13.5px] leading-[21px] text-[#A2A2A2]">
+                <p className="mt-3 text-[13.5px] leading-[21px] text-[#94A3B8]">
                   {project.description || project.use_case}
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-4 font-mono text-right">
                 <div>
-                  <div className="text-[20px] font-medium text-[#F4F4F4]">{project.document_count}</div>
-                  <div className="text-[9.5px] text-[#777777]">DOCS</div>
+                  <div className="text-[20px] font-medium text-[#FFFFFF]">{project.document_count}</div>
+                  <div className="text-[9.5px] text-[#64748B]">DOCS</div>
                 </div>
                 <div>
-                  <div className="text-[20px] font-medium text-[#F4F4F4]">{project.chunk_count}</div>
-                  <div className="text-[9.5px] text-[#777777]">CHUNKS</div>
+                  <div className="text-[20px] font-medium text-[#FFFFFF]">{project.chunk_count}</div>
+                  <div className="text-[9.5px] text-[#64748B]">CHUNKS</div>
                 </div>
                 <div>
-                  <div className="text-[20px] font-medium text-[#F4F4F4]">{project.query_count}</div>
-                  <div className="text-[9.5px] text-[#777777]">QUERIES</div>
+                  <div className="text-[20px] font-medium text-[#FFFFFF]">{project.query_count}</div>
+                  <div className="text-[9.5px] text-[#64748B]">QUERIES</div>
                 </div>
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#202020] pt-4 font-mono text-[10px] text-[#858585]">
-              <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2.5 py-1">LLM: {project.llm_model}</span>
-              <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2.5 py-1">EMB: {project.embedding_model} ({project.embedding_dimensions}d)</span>
-              <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2.5 py-1">QUALITY: {project.constraints?.quality_target}</span>
-              <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2.5 py-1">LATENCY BUDGET: {project.constraints?.max_latency_ms} ms</span>
-              <span className="rounded border border-[#202020] bg-[#0B0B0B] px-2.5 py-1">COST: {project.constraints?.cost_target}</span>
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#1E293B] pt-4 font-mono text-[10px] text-[#94A3B8]">
+              <span className="rounded border border-[#1E293B] bg-[#111827] px-2.5 py-1">LLM: {project.llm_model}</span>
+              <span className="rounded border border-[#1E293B] bg-[#111827] px-2.5 py-1">EMB: {project.embedding_model} ({project.embedding_dimensions}d)</span>
+              <span className="rounded border border-[#1E293B] bg-[#111827] px-2.5 py-1">QUALITY: {project.constraints?.quality_target}</span>
+              <span className="rounded border border-[#1E293B] bg-[#111827] px-2.5 py-1">LATENCY BUDGET: {project.constraints?.max_latency_ms} ms</span>
+              <span className="rounded border border-[#1E293B] bg-[#111827] px-2.5 py-1">COST: {project.constraints?.cost_target}</span>
             </div>
           </Card>
 
@@ -109,15 +109,15 @@ export default function ProjectDetailPage() {
               <Link
                 key={label}
                 href={href}
-                className="group flex flex-col justify-between rounded-[6px] border border-[#292929] bg-[#0E0E0E] p-4 transition-colors hover:border-[#4A4A4A]"
+                className="group flex flex-col justify-between rounded-2xl border border-[#1E293B] bg-[#111827] p-4 shadow-[0_12px_32px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:shadow-[0_18px_40px_rgba(0,0,0,0.24)]"
               >
                 <div className="flex items-center justify-between">
-                  <Icon size={16} className="text-[#A2A2A2] group-hover:text-[#F4F4F4]" />
-                  <ArrowUpRight size={14} className="text-[#666666] group-hover:text-[#F4F4F4]" />
+                  <Icon size={16} className="text-[#94A3B8] group-hover:text-[#FFFFFF]" />
+                  <ArrowUpRight size={14} className="text-[#64748B] group-hover:text-[#FFFFFF]" />
                 </div>
                 <div className="mt-4">
-                  <div className="text-[14px] font-medium text-[#F4F4F4]">{label}</div>
-                  <p className="mt-1 text-[12px] leading-[18px] text-[#777777]">{desc}</p>
+                  <div className="text-[14px] font-medium text-[#FFFFFF]">{label}</div>
+                  <p className="mt-1 text-[12px] leading-[18px] text-[#64748B]">{desc}</p>
                 </div>
               </Link>
             ))}
