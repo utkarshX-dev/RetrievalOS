@@ -58,11 +58,11 @@ export function CommandPalette({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="hidden h-9 items-center gap-2.5 rounded-lg border border-[#1E293B] bg-[#1E293B] px-3 text-[12px] text-[#94A3B8] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all hover:border-[#2563EB]/60 hover:bg-[#1E293B] hover:text-[#FFFFFF] sm:inline-flex"
+        className="hidden h-9 items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-[12px] text-[var(--text-secondary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all hover:border-[var(--accent)] hover:text-[var(--text-primary)] sm:inline-flex"
       >
-        <Search size={13} className="text-[#2563EB]" />
+        <Search size={13} className="text-[var(--accent)]" />
         <span>Quick jump</span>
-        <kbd className="ml-1.5 rounded-lg border border-[#1E293B] bg-[#111827] px-1.5 py-0.5 font-mono text-[9.5px] text-[#94A3B8]">
+        <kbd className="ml-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-main)] px-1.5 py-0.5 font-mono text-[9.5px] text-[var(--text-secondary)]">
           ⌘K
         </kbd>
       </button>
@@ -75,16 +75,16 @@ export function CommandPalette({
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-[540px] overflow-hidden rounded-2xl border border-[#1E293B] bg-[#111827] shadow-[0_24px_72px_rgba(0,0,0,0.45)]"
+            className="w-full max-w-[540px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_72px_rgba(0,0,0,0.45)]"
             onClick={(e) => e.stopPropagation()}
           >
             <Command className="w-full">
-              <div className="flex items-center border-b border-[#1E293B] px-3.5">
+              <div className="flex items-center border-b border-[var(--border)] px-3.5 focus-within:border-b-[var(--border-strong)]">
                 <Search size={15} className="mr-2.5 text-[#64748B]" />
                 <Command.Input
                   autoFocus
                   placeholder="Jump to page, project, or action..."
-                  className="h-12 w-full bg-transparent text-[13.5px] text-[#FFFFFF] placeholder:text-[#64748B] outline-none"
+                  className="h-12 w-full bg-transparent text-[13.5px] text-[#FFFFFF] placeholder:text-[#64748B] outline-none focus-visible:outline-none focus-visible:outline-offset-0"
                 />
                 <kbd className="rounded border border-[#1E293B] px-1.5 py-0.5 font-mono text-[9.5px] text-[#64748B]">
                   ESC

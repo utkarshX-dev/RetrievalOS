@@ -1,25 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import DashboardShell from "@/components/dashboard/DashboardShell";
-import { Button, Card, Input, StatusBadge } from "@/components/ui/primitives";
+import { Button, Card, Input } from "@/components/ui/primitives";
 import { useAuth } from "@/components/providers";
 import { api } from "@/lib/api";
-import type { ProvidersResponse } from "@/types";
 
 export default function SettingsPage() {
   const { user, workspace, refreshUser } = useAuth();
-  const qc = useQueryClient();
   const [name, setName] = useState(user?.name ?? "");
   const [wsName, setWsName] = useState(workspace?.name ?? "");
   const [saving, setSaving] = useState(false);
-
-  const { data: providers } = useQuery({
-    queryKey: ["providers"],
-    queryFn: () => api<ProvidersResponse>("/api/v1/settings/providers"),
-  });
 
   const { data: usage } = useQuery({
     queryKey: ["usage-settings"],
@@ -43,7 +36,6 @@ export default function SettingsPage() {
         });
       }
       await refreshUser();
-      qc.invalidateQueries({ queryKey: ["providers"] });
       toast.success("Settings saved");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to save settings");
@@ -55,34 +47,6 @@ export default function SettingsPage() {
   return (
     <DashboardShell title="Settings" eyebrow="PREFERENCES">
       <div className="max-w-[860px] space-y-6">
-        {/* Provider Status */}
-        <Card className="p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
-            <div>
-              <h2 className="text-[15px] font-medium text-[#FFFFFF]">Provider Configuration</h2>
-              <p className="mt-0.5 text-[12px] text-[#64748B]">
-                Credentials are supplied exclusively via backend environment variables. Secret values are never displayed.
-              </p>
-            </div>
-            <StatusBadge status={providers?.mode === "live" ? "LIVE MODE" : "MOCK MODE"} />
-          </div>
-
-          <div className="divide-y divide-[#1E293B]">
-            {(providers?.providers ?? []).map((p) => (
-              <div key={p.key} className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center">
-                <div>
-                  <div className="text-[13.5px] font-medium text-[#FFFFFF]">{p.name}</div>
-                  <p className="mt-0.5 text-[12px] text-[#64748B]">{p.detail}</p>
-                  <div className="mt-1.5 font-mono text-[10px] text-[#64748B]">
-                    ENV: {p.env_vars.join(", ")}
-                  </div>
-                </div>
-                <StatusBadge status={p.status} />
-              </div>
-            ))}
-          </div>
-        </Card>
-
         {/* Usage Summary */}
         <Card className="p-6">
           <h2 className="mb-4 border-b border-[#1E293B] pb-3 text-[15px] font-medium text-[#FFFFFF]">

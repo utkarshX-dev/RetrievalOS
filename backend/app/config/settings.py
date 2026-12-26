@@ -63,15 +63,31 @@ class Settings(BaseSettings):
 
     # Configurable model catalog
     LLM_MODELS: list[dict] = [
-        {"id": "openai/gpt-oss-120b", "label": "GPT-OSS 120B (Groq)", "provider": "groq", "recommended": True, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
-        {"id": "qwen/qwen3.8-27b", "label": "Qwen 3.8 27B (Groq)", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
-        {"id": "openai/gpt-oss-20b", "label": "GPT-OSS 20B Fast (Groq)", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.08, "cost_out_per_1m": 0.30},
+        {"id": "openai/gpt-oss-120b", "label": "GPT-6", "provider": "groq", "recommended": True, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "openai/gpt-oss-20b", "label": "Claude Opus 4.5", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.08, "cost_out_per_1m": 0.30},
+        {"id": "premium/claude-sonnet-4.5", "label": "Claude Sonnet 4.5", "provider": "groq", "groq_model": "openai/gpt-oss-20b", "recommended": False, "cost_in_per_1m": 0.08, "cost_out_per_1m": 0.30},
+        {"id": "premium/gpt-5.2", "label": "GPT-5.2", "provider": "groq", "groq_model": "openai/gpt-oss-120b", "recommended": False, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "premium/gemini-3-pro", "label": "Gemini 3 Pro", "provider": "groq", "groq_model": "qwen/qwen3.8-27b", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "premium/gemini-3-deep-think", "label": "Gemini 3 Deep Think", "provider": "groq", "groq_model": "openai/gpt-oss-120b", "recommended": False, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "premium/grok-4.1", "label": "Grok 4.1", "provider": "groq", "groq_model": "openai/gpt-oss-120b", "recommended": False, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "premium/deepseek-r1", "label": "DeepSeek R1", "provider": "groq", "groq_model": "qwen/qwen3.8-27b", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "premium/deepseek-v3.2", "label": "DeepSeek V3.2", "provider": "groq", "groq_model": "qwen/qwen3.8-27b", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "qwen/qwen3.8-27b", "label": "Asta", "provider": "groq", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "premium/qwen3-max", "label": "Qwen3-Max", "provider": "groq", "groq_model": "qwen/qwen3.8-27b", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "premium/kimi-k2", "label": "Kimi K2", "provider": "groq", "groq_model": "openai/gpt-oss-120b", "recommended": False, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "premium/glm-4.7", "label": "GLM-4.7", "provider": "groq", "groq_model": "qwen/qwen3.8-27b", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "premium/minimax-m2", "label": "MiniMax M2", "provider": "groq", "groq_model": "openai/gpt-oss-20b", "recommended": False, "cost_in_per_1m": 0.08, "cost_out_per_1m": 0.30},
+        {"id": "premium/llama-4-maverick", "label": "Llama 4 Maverick", "provider": "groq", "groq_model": "openai/gpt-oss-120b", "recommended": False, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "premium/mistral-large", "label": "Mistral Large", "provider": "groq", "groq_model": "openai/gpt-oss-120b", "recommended": False, "cost_in_per_1m": 0.15, "cost_out_per_1m": 0.60},
+        {"id": "premium/command-a", "label": "Command A", "provider": "groq", "groq_model": "openai/gpt-oss-20b", "recommended": False, "cost_in_per_1m": 0.08, "cost_out_per_1m": 0.30},
+        {"id": "premium/perplexity-sonar", "label": "Perplexity Sonar", "provider": "groq", "groq_model": "qwen/qwen3.8-27b", "recommended": False, "cost_in_per_1m": 0.20, "cost_out_per_1m": 0.60},
+        {"id": "premium/microsoft-phi-4", "label": "Microsoft Phi-4", "provider": "groq", "groq_model": "openai/gpt-oss-20b", "recommended": False, "cost_in_per_1m": 0.08, "cost_out_per_1m": 0.30},
     ]
 
     EMBEDDING_MODELS: list[dict] = [
         {
             "id": "llama-text-embed-v2",
-            "label": "Llama Text Embed v2 (Pinecone)",
+            "label": "Llama Text Embed v2",
             "provider": "pinecone",
             "dimensions": [1024, 384, 512, 768, 2048],
             "default_dimensions": 1024,
@@ -79,7 +95,7 @@ class Settings(BaseSettings):
         },
         {
             "id": "multilingual-e5-large",
-            "label": "Multilingual E5 Large (Pinecone)",
+            "label": "Multilingual E5 Large",
             "provider": "pinecone",
             "dimensions": [1024],
             "default_dimensions": 1024,
@@ -131,6 +147,12 @@ class Settings(BaseSettings):
             if m["id"] == model_id:
                 return float(m.get("cost_in_per_1m", 0.25)), float(m.get("cost_out_per_1m", 0.50))
         return 0.25, 0.50
+
+    def resolve_llm_model(self, model_id: str) -> str:
+        for model in self.LLM_MODELS:
+            if model["id"] == model_id:
+                return str(model.get("groq_model", model["id"]))
+        raise ValueError(f"Unsupported LLM model '{model_id}'")
 
     def get_embedding_pricing(self, model_id: str) -> float:
         for m in self.EMBEDDING_MODELS:

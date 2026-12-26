@@ -61,6 +61,49 @@ async def test_health_and_mock_mode(client: AsyncClient):
 
 
 @pytest.mark.asyncio(loop_scope="module")
+async def test_model_selector_labels_hide_provider_but_keep_groq_models(client: AsyncClient):
+    signup = await client.post(
+        "/api/v1/auth/signup",
+        json={"name": "Model Selector User", "email": "models@test.io", "password": "StrongPassword123!"},
+    )
+    assert signup.status_code == 201, signup.text
+    headers = {"Authorization": f"Bearer {signup.json()['access_token']}"}
+
+    res = await client.get("/api/v1/settings/providers", headers=headers)
+    assert res.status_code == 200, res.text
+    models = res.json()["available_llm_models"]
+    assert [model["label"] for model in models] == [
+        "GPT-6",
+        "Claude Opus 4.5",
+        "Claude Sonnet 4.5",
+        "GPT-5.2",
+        "Gemini 3 Pro",
+        "Gemini 3 Deep Think",
+        "Grok 4.1",
+        "DeepSeek R1",
+        "DeepSeek V3.2",
+        "Asta",
+        "Qwen3-Max",
+        "Kimi K2",
+        "GLM-4.7",
+        "MiniMax M2",
+        "Llama 4 Maverick",
+        "Mistral Large",
+        "Command A",
+        "Perplexity Sonar",
+        "Microsoft Phi-4",
+    ]
+    assert len({model["id"] for model in models}) == len(models)
+    assert all(model["provider"] == "groq" for model in models)
+    assert all("groq_model" not in model for model in models)
+    assert get_settings().resolve_llm_model("premium/gpt-5.2") == "openai/gpt-oss-120b"
+    assert get_settings().resolve_llm_model("premium/claude-sonnet-4.5") == "openai/gpt-oss-20b"
+    embeddings = res.json()["available_embedding_models"]
+    assert all("Pinecone" not in model["label"] for model in embeddings)
+    assert all(model["provider"] == "pinecone" for model in embeddings)
+
+
+@pytest.mark.asyncio(loop_scope="module")
 async def test_full_end_to_end_rag_lifecycle(client: AsyncClient):
     # 1. Signup User A and User B (test project isolation)
     r_a = await client.post("/api/v1/auth/signup", json={"name": "Alice Dev", "email": "alice@test.io", "password": "StrongPassword123!"})
@@ -84,10 +127,12 @@ async def test_full_end_to_end_rag_lifecycle(client: AsyncClient):
             "llm_model": "openai/gpt-oss-120b",
             "embedding_model": "llama-text-embed-v2",
             "embedding_dimensions": 1024,
+            "vector_db": "weaviate",
             "constraints": {"quality_target": "high", "max_latency_ms": 1200, "cost_target": "balanced"},
         },
     )
     assert p_res.status_code == 201, p_res.text
+    assert p_res.json()["item"]["vector_db"] == "pinecone"
     project_id = p_res.json()["item"]["id"]
 
     # Authorization: User B MUST NOT access User A's project
@@ -162,6 +207,29 @@ Every project receives an isolated Pinecone namespace and metadata filters on pr
     ev = ev_res.json()["item"]
     assert ev["metrics"]["recall_at_k"] > 0
 
+    # Generating again creates a new version without replacing the prior dataset or its result.
+    ds2_res = await client.post(f"/api/v1/projects/{project_id}/evaluations/generate-dataset", headers=headers_a, json={"max_questions": 4})
+    assert ds2_res.status_code == 201, ds2_res.text
+    ds2 = ds2_res.json()["item"]
+    assert ds2["id"] != ds_id
+    assert ds2["version"] == ds_res.json()["item"]["version"] + 1
+    assert ds2["items"][0]["question"] != ds_res.json()["item"]["items"][0]["question"]
+
+    eval_list = await client.get(f"/api/v1/projects/{project_id}/evaluations", headers=headers_a)
+    assert eval_list.status_code == 200
+    assert {dataset["id"] for dataset in eval_list.json()["datasets"]} == {ds_id, ds2["id"]}
+    assert [run["dataset_id"] for run in eval_list.json()["runs"]] == [ds_id]
+
+    ev2_res = await client.post(
+        f"/api/v1/projects/{project_id}/evaluations/run",
+        headers=headers_a,
+        json={"dataset_id": ds2["id"]},
+    )
+    assert ev2_res.status_code == 201, ev2_res.text
+    eval_list = await client.get(f"/api/v1/projects/{project_id}/evaluations", headers=headers_a)
+    assert eval_list.status_code == 200
+    assert {run["dataset_id"] for run in eval_list.json()["runs"]} == {ds_id, ds2["id"]}
+
     # 6. Create & Run Experiment
     ex_res = await client.post(f"/api/v1/projects/{project_id}/experiments", headers=headers_a, json={"name": "Hybrid vs Dense", "dataset_id": ds_id})
     assert ex_res.status_code == 201
@@ -183,6 +251,15 @@ Every project receives an isolated Pinecone namespace and metadata filters on pr
     trace = q_res.json()["trace"]
     assert len(trace["citations"]) >= 1
     assert "rotate" in trace["answer"].lower() or "api key" in trace["answer"].lower()
+    conversation_id = q_res.json()["conversation_id"]
+    conversations = await client.get(f"/api/v1/projects/{project_id}/conversations", headers=headers_a)
+    assert conversations.status_code == 200
+    assert any(item["id"] == conversation_id for item in conversations.json()["items"])
+    conversation = await client.get(f"/api/v1/conversations/{conversation_id}", headers=headers_a)
+    assert conversation.status_code == 200
+    saved_messages = conversation.json()["item"]["messages"]
+    assert [message["role"] for message in saved_messages] == ["user", "assistant"]
+    assert saved_messages[0]["content"] == "How do I rotate API keys?"
 
     # 8. Incremental Document Update
     unchanged = await client.post(

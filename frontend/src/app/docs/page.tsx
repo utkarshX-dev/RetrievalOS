@@ -13,10 +13,10 @@ const docSections = [
     content: (
       <>
         <p>
-          <strong>RetriveOs</strong> is an Autonomous RAG Engineering Platform. Rather than asking engineers to hand-tune chunk sizes, overlap, top-K, retrieval strategy, or evaluation scripts, RetriveOs combines deterministic document processing with specialized agents that analyze your corpus, propose validated configurations, evaluate them, and deploy versioned pipelines.
+          <strong>RetriveOs</strong> is a workspace for building, evaluating, and operating AI assistants. Choose a General Assistant for open-ended help, a Knowledge Assistant grounded in your project documents, or a Hybrid Assistant that can combine project knowledge with public-web evidence when needed. Knowledge and Hybrid projects also include document understanding, retrieval pipelines, evaluation, experiments, deployment, and query analytics in one inspectable workflow.
         </p>
         <p>
-          The platform works out of the box in <strong>MOCK MODE</strong> when external API keys are not configured, using deterministic local embeddings, persistent vector search, and grounded answer extraction. Once you provide <code>GROQ_API_KEY</code> and <code>PINECONE_API_KEY</code> in <code>backend/.env</code>, live provider adapters activate automatically with no code changes.
+          The platform works out of the box in <strong>MOCK MODE</strong> when external API keys are not configured. Knowledge and Hybrid projects use the configured embedding and vector-search providers; General projects can answer without an indexed project corpus. Configure providers in <code>backend/.env</code> to use live services.
         </p>
       </>
     ),
@@ -49,8 +49,26 @@ npm run dev`}</code></pre>
     group: "Overview",
     content: (
       <p>
-        Every project belongs to an isolated workspace and defines its own LLM model (Groq), embedding model (Pinecone built-in inference: <code>llama-text-embed-v2</code> or <code>multilingual-e5-large</code>), vector dimension, namespace, and quality / latency / cost constraints. The Central Orchestrator reads these constraints whenever building or optimizing pipelines.
+        Every project belongs to an isolated workspace and selects an assistant mode. Knowledge and Hybrid projects additionally define their generation and embedding models, vector dimension, project namespace, and quality / latency / cost constraints. The Central Orchestrator uses those constraints when building or optimizing a retrieval pipeline.
       </p>
+    ),
+  },
+  {
+    id: "assistant-modes",
+    title: "Assistant Modes",
+    group: "Overview",
+    content: (
+      <>
+        <p>Choose the mode that matches the sources your assistant should use:</p>
+        <ul>
+          <li><strong>General Assistant:</strong> answers open-ended questions without retrieving from a project knowledge base. It can use web search and fetch when a query needs public or current information.</li>
+          <li><strong>Knowledge Assistant:</strong> answers from the selected project&apos;s indexed documents and their retrieved passages. It does not fall back to public-web search.</li>
+          <li><strong>Hybrid Assistant:</strong> retrieves from project documents and can add public-web evidence when a query calls for information beyond the indexed corpus. Responses can cite project and web sources.</li>
+        </ul>
+        <p>
+          These assistant modes are separate from the pipeline&apos;s <code>dense</code> or <code>hybrid</code> retrieval strategy. That retrieval setting describes how a Knowledge or Hybrid project searches its indexed documents; it does not select the assistant mode.
+        </p>
+      </>
     ),
   },
   {
@@ -60,7 +78,7 @@ npm run dev`}</code></pre>
     content: (
       <>
         <p>
-          Supported formats: <strong>PDF</strong>, <strong>DOCX</strong>, <strong>TXT</strong>, <strong>Markdown (.md)</strong>, and <strong>CSV</strong> (up to 50 MB per file by default, configurable via <code>MAX_UPLOAD_SIZE_MB</code>).
+          Document ingestion is used by Knowledge and Hybrid projects. Supported formats: <strong>PDF</strong>, <strong>DOCX</strong>, <strong>TXT</strong>, <strong>Markdown (.md)</strong>, and <strong>CSV</strong> (up to 50 MB per file by default, configurable via <code>MAX_UPLOAD_SIZE_MB</code>).
         </p>
         <p>
           Each uploaded file is validated, hashed with SHA-256 for duplicate detection, stored in MongoDB GridFS (or local binary fallback), and queued in a background job that transitions through <code>UPLOADED → EXTRACTING → ANALYZING → CHUNKING → EMBEDDING → INDEXING → COMPLETED</code>.
@@ -114,7 +132,7 @@ npm run dev`}</code></pre>
     group: "RAG Pipeline",
     content: (
       <p>
-        Every project gets a dedicated Pinecone namespace plus metadata filters on <code>project_id</code> and <code>is_active</code>. Original chunk text is always stored in MongoDB and hydrated after vector search, keeping Pinecone strictly for vector similarity and reference IDs.
+        Every Knowledge or Hybrid project gets a dedicated Pinecone namespace plus metadata filters on <code>project_id</code> and <code>is_active</code>. Original chunk text is stored in MongoDB and hydrated after vector search, keeping Pinecone strictly for vector similarity and reference IDs.
       </p>
     ),
   },
@@ -124,7 +142,7 @@ npm run dev`}</code></pre>
     group: "RAG Pipeline",
     content: (
       <p>
-        Choose between <strong>dense</strong> vector retrieval and <strong>hybrid</strong> retrieval (combining dense similarity with keyword-overlap scoring from active chunks). Optional reranking re-scores the expanded candidate pool and trims to <code>rerank_top_n</code> before assembling the LLM context.
+        For Knowledge and Hybrid assistant projects, choose between <strong>dense</strong> vector retrieval and <strong>hybrid</strong> retrieval (combining dense similarity with keyword-overlap scoring from active chunks). This pipeline retrieval setting is different from the <strong>Hybrid Assistant</strong> mode, which can add public-web evidence when needed. Optional reranking re-scores the expanded candidate pool and trims to <code>rerank_top_n</code> before assembling the LLM context.
       </p>
     ),
   },
@@ -134,7 +152,7 @@ npm run dev`}</code></pre>
     group: "Optimization",
     content: (
       <>
-        <p>RetriveOs explicitly distinguishes deterministic IR metrics from model-based estimates:</p>
+        <p>Knowledge and Hybrid projects can evaluate generated answers against indexed-document datasets. RetriveOs explicitly distinguishes deterministic IR metrics from model-based estimates:</p>
         <ul>
           <li><strong>Deterministic:</strong> Recall@K, Precision@K, MRR (Mean Reciprocal Rank), NDCG, Latency, Token Usage.</li>
           <li><strong>Model-based / Heuristic:</strong> Context Relevance, Answer Relevance, Faithfulness.</li>
@@ -148,7 +166,7 @@ npm run dev`}</code></pre>
     group: "Optimization",
     content: (
       <p>
-        Experiments benchmark a baseline configuration against multiple candidates (bounded by <code>MAX_EXPERIMENT_CANDIDATES</code>) on a shared evaluation dataset. Promote a winning candidate to create a new immutable pipeline version, or roll back to any prior version from the Pipeline page.
+        For Knowledge and Hybrid projects, experiments benchmark a baseline retrieval configuration against multiple candidates (bounded by <code>MAX_EXPERIMENT_CANDIDATES</code>) on a shared evaluation dataset. Promote a winning candidate to create a new immutable pipeline version, or roll back to any prior version from the Pipeline page.
       </p>
     ),
   },
@@ -293,8 +311,8 @@ export default function DocsPage() {
               Platform Documentation
             </h1>
             <p className="mt-3 text-[15px] leading-[24px] text-[#94A3B8]">
-              Technical reference for RetriveOs architecture, autonomous agents,
-              ingestion, evaluation, deployments, and REST APIs.
+              Technical reference for the General, Knowledge, and Hybrid assistant modes,
+              plus project setup, retrieval, evaluation, deployment, and REST APIs.
             </p>
           </div>
 

@@ -355,6 +355,33 @@ const features = [
   },
 ];
 
+const assistantModes = [
+  {
+    number: "01",
+    name: "General Assistant",
+    label: "OPEN-ENDED HELP",
+    description:
+      "Handle broad questions, brainstorming, and everyday tasks without needing an indexed project corpus. Web search and fetch are available when a query needs public or current information.",
+    bestFor: "General knowledge, exploration, and assistance",
+  },
+  {
+    number: "02",
+    name: "Knowledge Assistant",
+    label: "PROJECT SOURCES",
+    description:
+      "Answer using the documents indexed to your project, with responses grounded in retrieved project passages and citations. It does not switch to public-web search.",
+    bestFor: "Internal documentation, policies, and research",
+  },
+  {
+    number: "03",
+    name: "Hybrid Assistant",
+    label: "PROJECT + WEB",
+    description:
+      "Start with project knowledge, then bring in public-web evidence when a question needs information outside the indexed corpus. Responses can reference both source types.",
+    bestFor: "Questions that span internal knowledge and the wider web",
+  },
+];
+
 export default function FeaturesPage() {
   return (
     <div className="min-h-screen bg-[#080B12] text-[#FFFFFF]">
@@ -369,18 +396,18 @@ export default function FeaturesPage() {
                 <Eyebrow>PLATFORM CAPABILITIES</Eyebrow>
               </div>
               <h1 className="max-w-[580px] text-[42px] font-bold leading-[1.03] tracking-[-0.04em] text-[#FFFFFF] sm:text-[56px]">
-                Everything required to engineer{" "}
-                <span className="highlighter-mark">better</span> RAG systems.
+                Everything between your{" "}
+                <span className="highlighter-mark">data</span> and AI in production.
               </h1>
               <p className="mt-5 max-w-[490px] text-[16px] leading-[1.6] text-[#94A3B8]">
-                RetriveOs discovers RAG architectures for your documents, evaluates
-                them on real queries, and optimizes each pipeline before you deploy.
+                Choose a General, Knowledge, or Hybrid Assistant for the way you work.
+                Then inspect, evaluate, deploy, and improve it with one connected platform.
               </p>
             </div>
 
             <div className="rounded-2xl border border-[#1E293B] bg-[#111827] p-5 shadow-[0_20px_52px_rgba(0,0,0,0.25)]">
               <div className="mb-4 flex items-center justify-between border-b border-[#1E293B] pb-3 text-[11px] font-semibold tracking-wide text-[#93C5FD]">
-                <span>SYSTEM / LIFECYCLE</span>
+                <span>THREE MODES / SHARED PLATFORM</span>
               </div>
               <div className="space-y-3 font-mono text-[9.5px] font-bold text-[#94A3B8]">
                 {[
@@ -406,8 +433,8 @@ export default function FeaturesPage() {
                 ))}
               </div>
               <div className="mt-4 flex justify-between border-t border-[#1E293B] pt-3 font-mono text-[9.5px] text-[#64748B]">
-                <span>INPUT / DOCUMENTS</span>
-                <span>OUTPUT / PIPELINE</span>
+                <span>INPUT / PROMPT OR DOCUMENTS</span>
+                <span>OUTPUT / ASSISTANT</span>
               </div>
             </div>
           </div>
@@ -415,6 +442,42 @@ export default function FeaturesPage() {
           <div className="mt-14 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#94A3B8]">
             <span>RETRIVEOS / FEATURES</span>
             <span className="text-[#2563EB]">{features.length} CAPABILITY GROUPS</span>
+          </div>
+        </section>
+
+        <section className="border-b border-[#1E293B] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <div className="mb-7 max-w-[700px]">
+            <Eyebrow>THREE ASSISTANT MODES</Eyebrow>
+            <h2 className="mt-3 text-[30px] font-bold leading-[1.08] tracking-[-0.035em] text-[#FFFFFF] sm:text-[38px]">
+              Start with the right kind of answer.
+            </h2>
+            <p className="mt-3 text-[14px] leading-[1.6] text-[#94A3B8]">
+              Select a mode for each project. Knowledge and Hybrid modes add the document
+              ingestion and retrieval workflow; General mode is for open-ended chat.
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {assistantModes.map((mode) => (
+              <article
+                key={mode.name}
+                className="rounded-2xl border border-[#1E293B] bg-[#111827] p-5 transition-colors hover:border-[#334155]"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[10px] tracking-[0.8px] text-[#60A5FA]">
+                    {mode.number} / {mode.label}
+                  </span>
+                  <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
+                </div>
+                <h3 className="mt-5 text-[17px] font-semibold text-[#FFFFFF]">{mode.name}</h3>
+                <p className="mt-2 min-h-[96px] text-[13px] leading-[1.6] text-[#94A3B8]">
+                  {mode.description}
+                </p>
+                <div className="mt-4 border-t border-[#1E293B] pt-3">
+                  <div className="font-mono text-[9px] tracking-[0.8px] text-[#64748B]">BEST FOR</div>
+                  <div className="mt-1 text-[11px] text-[#CBD5E1]">{mode.bestFor}</div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -454,7 +517,7 @@ export default function FeaturesPage() {
           <div className="mx-auto max-w-[820px] rounded-3xl border border-[#2563EB]/25 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.14),transparent_65%),#111827] p-8 shadow-[0_24px_72px_rgba(0,0,0,0.28)] sm:p-12">
             <Eyebrow>NEXT / GET STARTED</Eyebrow>
             <h2 className="mx-auto mt-4 max-w-[640px] text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-[#FFFFFF] sm:text-[48px]">
-              Build your first optimized RAG pipeline.
+              Pick a mode. Build an assistant you can measure and ship.
             </h2>
             <div className="mt-8 flex justify-center">
               <LinkButton href="/signup" size="lg" arrow>

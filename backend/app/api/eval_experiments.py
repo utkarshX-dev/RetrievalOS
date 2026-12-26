@@ -38,7 +38,8 @@ class SelectWinnerRequest(BaseModel):
 @router.get("/projects/{project_id}/evaluations")
 async def list_evaluations(project: dict = Depends(verify_project_access)):
     runs = await db.find_many("evaluation_runs", {"project_id": project["id"]}, sort_by="created_at", descending=True)
-    datasets = await db.find_many("evaluation_datasets", {"project_id": project["id"]}, sort_by="version", descending=True)
+    datasets = await db.find_many("evaluation_datasets", {"project_id": project["id"]})
+    datasets.sort(key=lambda dataset: int(dataset.get("version", 0)), reverse=True)
     return {"runs": runs, "datasets": datasets}
 
 

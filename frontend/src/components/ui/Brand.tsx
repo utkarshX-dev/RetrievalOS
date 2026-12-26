@@ -11,7 +11,7 @@ export function BrandMark({ size = 26 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <path d="M13 2L24 8.2L13 14.4L2 8.2L13 2Z" fill="#2563EB" />
+      <path d="M13 2L24 8.2L13 14.4L2 8.2L13 2Z" fill="#FFFFFF" />
       <path
         d="M2 13L13 19.2L24 13M2 17.8L13 24L24 17.8"
         stroke="#FFFFFF"
@@ -43,7 +43,7 @@ export function Brand({
         <BrandMark size={size === "sm" ? 19 : 25} />
       </span>
       <span>
-        Retrive<span className="text-[#2563EB]">Os</span>
+        Retrive<span className="text-[var(--accent)]">Os</span>
       </span>
     </Link>
   );

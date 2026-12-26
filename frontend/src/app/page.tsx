@@ -33,7 +33,7 @@ const capabilities = [
     title: "Build",
     tag: "AUTO-DAG",
     description:
-      "Automatically engineer validated RAG architectures tailored to your corpus structure and constraints.",
+      "Turn project knowledge into a validated, versioned retrieval system shaped around your quality, latency, and cost goals.",
     icon: Box,
   },
   {
@@ -41,7 +41,7 @@ const capabilities = [
     title: "Evaluate",
     tag: "IR METRICS",
     description:
-      "Measure Recall@K, Precision@K, MRR, NDCG and answer grounding before anything reaches users.",
+      "Know what your system retrieves and where answers hold up—with deterministic retrieval metrics and clearly labeled quality estimates.",
     icon: Gauge,
   },
   {
@@ -49,7 +49,7 @@ const capabilities = [
     title: "Optimize",
     tag: "A/B LAB",
     description:
-      "Run controlled experiments across chunking, top-K, hybrid alpha, and rerankers to pick winners.",
+      "Compare pipeline candidates against the same evaluation set. Promote a measured winner, not a guess.",
     icon: SlidersHorizontal,
   },
   {
@@ -57,7 +57,7 @@ const capabilities = [
     title: "Deploy",
     tag: "LIVE API",
     description:
-      "Ship hosted chatbots and rate-limited REST endpoints with immutable versioning and rollback.",
+      "Put a versioned assistant behind a hosted chat or authenticated API, then inspect usage, latency, and feedback.",
     icon: Rocket,
   },
 ];
@@ -65,36 +65,36 @@ const capabilities = [
 const workflowSteps = [
   {
     index: "01",
-    title: "Upload Documents",
-    description: "Add PDF, DOCX, TXT, MD, or CSV files with SHA-256 deduplication and diff tracking.",
+    title: "Bring in your knowledge",
+    description: "Add PDF, DOCX, TXT, Markdown, or CSV files. Track changes and reuse work when content stays the same.",
     href: "/how-it-works#ingestion",
     external: false,
   },
   {
     index: "02",
-    title: "Analyze Data",
-    description: "Identify headings, tables, fenced code blocks, FAQs, lists, and metadata complexity.",
+    title: "Understand the source",
+    description: "Profile structure—headings, tables, code, FAQs, and lists—before retrieval is configured.",
     href: "/how-it-works#analysis",
     external: false,
   },
   {
     index: "03",
-    title: "Engineer Pipeline",
-    description: "Assemble chunking, embedding models, namespaces, and hybrid retrieval around your data.",
+    title: "Engineer the system",
+    description: "Agents propose a validated combination of chunking, embeddings, indexing, and retrieval.",
     href: "/how-it-works#generation",
     external: false,
   },
   {
     index: "04",
-    title: "Optimize Performance",
-    description: "Benchmark candidate configurations head-to-head on auto-generated eval datasets.",
+    title: "Measure what works",
+    description: "Run evaluations and controlled experiments to compare quality, latency, and cost.",
     href: "/how-it-works#optimization",
     external: false,
   },
   {
     index: "05",
-    title: "Deploy",
-    description: "Publish a hosted chatbot or call the pipeline through an authenticated API endpoint.",
+    title: "Ship and observe",
+    description: "Publish a hosted chat or authenticated API. Follow queries, feedback, latency, and usage after launch.",
     href: "/how-it-works#deployment",
     external: true,
   },
@@ -106,46 +106,46 @@ const agents = [
     title: "Document\nAnalyzer",
     description: "Profiles structure, content types, and metadata.",
     icon: FileSearch,
-    accent: "#2563EB",
+    accent: "var(--accent)",
   },
   {
     code: "A02",
     title: "Chunking\nAgent",
     description: "Splits content at meaningful boundaries.",
     icon: Layers,
-    accent: "#FFFFFF",
+    accent: "var(--accent)",
   },
   {
     code: "A03",
     title: "Embedding\nSelector",
     description: "Selects embedding config and vector dimensions.",
     icon: GitBranch,
-    accent: "#A3E635",
+    accent: "var(--accent)",
   },
   {
     code: "A04",
     title: "Retrieval\nOptimizer",
     description: "Tests ranking, hybrid search, and top-K settings.",
     icon: Search,
-    accent: "#2563EB",
+    accent: "var(--accent)",
   },
   {
     code: "A05",
     title: "Evaluation\nAgent",
     description: "Scores retrieval quality and answer grounding.",
     icon: Cpu,
-    accent: "#2563EB",
+    accent: "var(--accent)",
   },
 ];
 
 const marqueeItems = [
-  "AUTONOMOUS RAG ENGINEERING",
-  "8 CHUNKING STRATEGIES",
-  "HYBRID DENSE + BM25",
-  "PINECONE NAMESPACES",
-  "GROQ INFERENCE",
-  "DETERMINISTIC IR EVALS",
-  "ZERO-CONFIG DEPLOY",
+  "DATA-INFORMED AI SYSTEMS",
+  "SPECIALIST AGENTS",
+  "MEASURABLE QUALITY",
+  "CONTROLLED EXPERIMENTS",
+  "VERSIONED RELEASES",
+  "HOSTED CHAT + API",
+  "QUERY ANALYTICS",
 ];
 
 export default function HomePage() {
@@ -167,23 +167,22 @@ export default function HomePage() {
               <div className="flex flex-col items-start gap-7">
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-[#1E293B] bg-[#111827]/80 px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] text-[#CBD5E1] shadow-[0_8px_24px_rgba(0,0,0,0.2)] backdrop-blur">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-[#A3E635] shadow-[0_0_10px_#A3E635]" />
-                  <span>RETRIEVAL ENGINEERING, AUTOMATED</span>
+                  <span>AI SYSTEMS, ENGINEERED END TO END</span>
                 </div>
 
                 <h1 className="max-w-[720px] text-[46px] font-semibold leading-[1.02] tracking-[-0.055em] text-white sm:text-[60px] lg:text-[68px]">
-                  Your Data. Our RAG.{" "}
-                  <span className="block mt-2">
-                    Engineered{" "}
+                  Build, evaluate, and operate AI systems{" "}
+                  <span className="block">
                     <FlipWords
-                      words={["Autonomously.", "With Evals.", "Zero Config.", "At Scale."]}
-                      duration={2500}
+                      words={["grounded in your data.", "with evidence.", "with control.", "ready to ship."]}
+                      duration={2800}
                     />
                   </span>
                 </h1>
 
                 <p className="max-w-[560px] text-[16px] leading-[1.7] text-[#94A3B8] sm:text-[18px]">
-                  Build, evaluate, optimize, and deploy production-ready RAG pipelines
-                  without hand-tuning chunk sizes, embeddings, or rerankers.
+                  One workspace for project knowledge, agent-guided retrieval, evaluations,
+                  controlled experiments, hosted chat, APIs, and the signals to improve them.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -197,9 +196,9 @@ export default function HomePage() {
 
                 <div className="mt-3 grid w-full max-w-[560px] grid-cols-3 overflow-hidden rounded-2xl border border-[#1E293B] bg-[#111827]/75 shadow-[0_18px_42px_rgba(0,0,0,0.2)] backdrop-blur">
                   {[
-                    { k: "STRATEGIES", v: "8 ENGINES", c: "#60A5FA" },
-                    { k: "SPECIALISTS", v: "5+ AGENTS", c: "#A3E635" },
-                    { k: "DEPLOYMENT", v: "1-CLICK API", c: "#FFFFFF" },
+                    { k: "CHUNKING", v: "8 STRATEGIES", c: "#60A5FA" },
+                    { k: "ORCHESTRATION", v: "8 SPECIALISTS", c: "#A3E635" },
+                    { k: "QUALITY", v: "MEASURED", c: "#FFFFFF" },
                   ].map((stat, i) => (
                     <div
                       key={stat.k}
@@ -240,18 +239,17 @@ export default function HomePage() {
                 </div>
                 <div className="flex max-w-[780px] flex-col gap-5">
                   <h2 className="text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-[#FFFFFF] sm:text-[46px] lg:text-[50px]">
-                    RAG engineering,{" "}
-                    <span className="highlighter-mark">without</span> the
-                    engineering overhead.
+                    Build, evaluate, and operate AI systems{" "}
+                    <span className="highlighter-mark">in one workspace.</span>
                   </h2>
                   <p className="text-[16px] leading-[1.65] text-[#94A3B8] sm:text-[17px]">
-                    RetriveOs turns raw documents into optimized retrieval systems. It
-                    analyzes your content, assembles a schema-validated pipeline around
-                    it, and benchmarks configurations with measurable IR metrics before
-                    you ship to production.
+                    From the first file to the live endpoint, RetriveOs keeps the
+                    engineering loop in one place: understand the data, build with
+                    specialist agents, measure retrieval, compare changes, and ship with
+                    query-level visibility.
                   </p>
                   <div className="flex flex-wrap gap-2.5 pt-2 font-mono text-[11px] font-bold">
-                    {["PDF / DOCX / MD / CSV", "PINECONE + GROQ", "MOCK MODE READY"].map((pill) => (
+                    {["DATA + KNOWLEDGE", "AGENTS + EVALUATIONS", "DEPLOY + OBSERVE"].map((pill) => (
                       <span
                         key={pill}
                         className="rounded-full border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-[11px] font-medium text-[#CBD5E1]"
@@ -272,11 +270,11 @@ export default function HomePage() {
                 <div className="flex flex-col gap-3">
                   <Eyebrow>02 / CAPABILITIES</Eyebrow>
                   <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#FFFFFF] sm:text-[44px]">
-                    From build to deployment.
+                    One loop. From source to service.
                   </h2>
                 </div>
                 <p className="max-w-[360px] font-mono text-[12px] text-[#94A3B8]">
-                  HOVER ANY MODULE TO INSPECT. EVERY STAGE IS VERSIONED &amp; DETERMINISTIC.
+                  BUILD WITH EVIDENCE. COMPARE CHANGES. SHIP A VERSION YOU CAN TRACE.
                 </p>
               </div>
             </BrutalReveal>
@@ -317,11 +315,11 @@ export default function HomePage() {
                 <div className="flex flex-col gap-4 lg:sticky lg:top-28">
                   <Eyebrow>03 / HOW IT WORKS</Eyebrow>
                   <h2 className="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-[#FFFFFF] sm:text-[44px]">
-                    From documents to production.
+                    From source material to a system you can stand behind.
                   </h2>
                   <p className="max-w-[330px] text-[16px] leading-[1.55] text-[#94A3B8]">
-                    One disciplined engineering loop, from the very first upload to a
-                    live authenticated API.
+                    Bring knowledge in, test the system against evidence, then publish
+                    it as a hosted chat experience or authenticated API.
                   </p>
                   <div className="pt-2">
                     <LinkButton href="/how-it-works" variant="secondary" size="md" arrow>
@@ -376,8 +374,8 @@ export default function HomePage() {
                   </h2>
                 </div>
                 <p className="max-w-[360px] text-[15px] leading-[1.55] text-[#94A3B8]">
-                  Dedicated agents propose, validate, and test the exact knobs that
-                  shape your pipeline quality.
+                  Focused specialists profile documents, shape retrieval, validate
+                  configurations, and help explain which changes are worth promoting.
                 </p>
               </div>
             </BrutalReveal>
@@ -389,8 +387,11 @@ export default function HomePage() {
                     <div className="flex items-center justify-between">
                       <Icon size={20} strokeWidth={2} className="text-[#FFFFFF]" />
                       <span
-                        className="rounded-md px-2 py-1 font-mono text-[10px] font-bold text-[#080B12]"
-                        style={{ backgroundColor: accent }}
+                        className="rounded-md px-2 py-1 font-mono text-[10px] font-bold"
+                        style={{
+                          backgroundColor: accent,
+                          color: "var(--on-accent)",
+                        }}
                       >
                         {code}
                       </span>
@@ -420,8 +421,8 @@ export default function HomePage() {
                   </h2>
                 </div>
                 <p className="max-w-[350px] text-[15px] leading-[1.55] text-[#94A3B8]">
-                  Click the tabs below to inspect pipelines, experiment benchmarks,
-                  and live agent traces.
+                  A closer look at the decisions, measurements, versions, and traces
+                  behind each project.
                 </p>
               </div>
               <WorkspacePreview />
@@ -433,11 +434,11 @@ export default function HomePage() {
         <InfiniteMarquee
           variant="dark"
           items={[
-            "NO MORE BLIND CHUNKING",
-            "SCHEMA-VALIDATED PIPELINES",
-            "SHA-256 DIFF REUSE",
-            "HOSTED CHATBOT URLS",
-            "RATE-LIMITED REST API",
+            "INGEST ONCE. TRACK EVERY CHANGE.",
+            "AGENT-PROPOSED. SCHEMA-VALIDATED.",
+            "EVALUATE BEFORE YOU PROMOTE.",
+            "VERSION EVERY RELEASE.",
+            "FOLLOW EVERY QUERY.",
           ]}
         />
 
@@ -453,12 +454,12 @@ export default function HomePage() {
               <span>06 / GET STARTED</span>
             </div>
             <h2 className="mx-auto mt-6 max-w-[700px] text-[38px] font-bold leading-[1.03] tracking-[-0.04em] text-[#FFFFFF] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-[58px]">
-              Build your first{" "}
-              <span className="highlighter-mark">optimized</span> RAG pipeline.
+              Make your{" "}
+              <span className="highlighter-mark">AI system</span> ready to ship.
             </h2>
             <p className="mx-auto mt-5 max-w-[540px] text-[15.5px] leading-[1.6] text-[#CBD5E1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-              Runs out of the box in local mock mode, or plug in your Groq &amp;
-              Pinecone keys to go straight to production.
+              Start locally, bring your provider credentials when you are ready, and
+              take a measured, versioned system from workspace to deployment.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3.5">
               <LinkButton href="/signup" size="lg" arrow>

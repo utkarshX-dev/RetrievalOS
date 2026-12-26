@@ -43,7 +43,7 @@ export function SectionBgVideo() {
       {/* Full-bleed silently looping background reel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden bg-[#080B12]"
+        className="theme-promo-surface pointer-events-none absolute inset-0 overflow-hidden"
       >
         <video
           ref={videoRef}
@@ -54,12 +54,12 @@ export function SectionBgVideo() {
           muted
           playsInline
           preload="metadata"
-          className="h-full w-full object-cover object-center opacity-45"
+          className="theme-promo-video h-full w-full object-cover object-center"
         />
 
         {/* Editorial dark scrim so foreground copy & CTAs remain razor-sharp */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080B12] via-[#080B12]/55 to-[#080B12]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,8,8,0.25)_0%,rgba(8,8,8,0.82)_100%)]" />
+        <div className="theme-promo-scrim absolute inset-0" />
+        <div className="theme-promo-glow absolute inset-0" />
         <div className="brutal-scanlines absolute inset-0 opacity-20" />
       </div>
 

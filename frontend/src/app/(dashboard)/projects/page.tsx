@@ -87,7 +87,7 @@ export default function ProjectsPage() {
         <EmptyState
           icon={FolderKanban}
           title="No matching projects"
-          description="Create a new project to configure models, upload documents, and launch an autonomous RAG pipeline."
+          description="Bring in project knowledge, configure an assistant, and build a system you can evaluate, deploy, and monitor."
           action={<LinkButton href="/projects/new" size="sm" arrow>Create Project</LinkButton>}
         />
       ) : (

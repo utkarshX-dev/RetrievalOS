@@ -19,17 +19,43 @@ export default function NewProjectPage() {
   });
 
   const llmModels = providers?.available_llm_models ?? [
-    { id: "openai/gpt-oss-120b", label: "GPT-OSS 120B (Groq)", provider: "groq" },
+    { id: "openai/gpt-oss-120b", label: "GPT-6", provider: "groq" },
+    { id: "openai/gpt-oss-20b", label: "Claude Opus 4.5", provider: "groq" },
+    { id: "premium/claude-sonnet-4.5", label: "Claude Sonnet 4.5", provider: "groq" },
+    { id: "premium/gpt-5.2", label: "GPT-5.2", provider: "groq" },
+    { id: "premium/gemini-3-pro", label: "Gemini 3 Pro", provider: "groq" },
+    { id: "premium/gemini-3-deep-think", label: "Gemini 3 Deep Think", provider: "groq" },
+    { id: "premium/grok-4.1", label: "Grok 4.1", provider: "groq" },
+    { id: "premium/deepseek-r1", label: "DeepSeek R1", provider: "groq" },
+    { id: "premium/deepseek-v3.2", label: "DeepSeek V3.2", provider: "groq" },
+    { id: "qwen/qwen3.8-27b", label: "Asta", provider: "groq" },
+    { id: "premium/qwen3-max", label: "Qwen3-Max", provider: "groq" },
+    { id: "premium/kimi-k2", label: "Kimi K2", provider: "groq" },
+    { id: "premium/glm-4.7", label: "GLM-4.7", provider: "groq" },
+    { id: "premium/minimax-m2", label: "MiniMax M2", provider: "groq" },
+    { id: "premium/llama-4-maverick", label: "Llama 4 Maverick", provider: "groq" },
+    { id: "premium/mistral-large", label: "Mistral Large", provider: "groq" },
+    { id: "premium/command-a", label: "Command A", provider: "groq" },
+    { id: "premium/perplexity-sonar", label: "Perplexity Sonar", provider: "groq" },
+    { id: "premium/microsoft-phi-4", label: "Microsoft Phi-4", provider: "groq" },
   ];
   const embModels = providers?.available_embedding_models ?? [
-    { id: "llama-text-embed-v2", label: "Llama Text Embed v2 (Pinecone)", provider: "pinecone", dimensions: [1024, 768, 512] },
+    { id: "llama-text-embed-v2", label: "Llama Text Embed v2", provider: "pinecone", dimensions: [1024, 768, 512] },
   ];
 
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [useCase, setUseCase] = useState("Internal Knowledge Assistant");
+  const [assistantMode, setAssistantMode] = useState<"general" | "knowledge" | "hybrid">("knowledge");
+  const useCase =
+    assistantMode === "general"
+      ? "General Assistant"
+      : assistantMode === "knowledge"
+        ? "Knowledge Assistant"
+        : "Hybrid Assistant";
+  const requiresRag = assistantMode !== "general";
   const [llmModel, setLlmModel] = useState("openai/gpt-oss-120b");
   const [embModel, setEmbModel] = useState("llama-text-embed-v2");
+  const [vectorStore, setVectorStore] = useState("Pinecone");
   const [embDims, setEmbDims] = useState(1024);
   const [qualityTarget, setQualityTarget] = useState<"balanced" | "high" | "maximum">("high");
   const [maxLatency, setMaxLatency] = useState(1200);
@@ -50,6 +76,7 @@ export default function NewProjectPage() {
           name,
           description,
           use_case: useCase,
+          assistant_mode: assistantMode,
           llm_provider: "groq",
           llm_model: llmModel,
           embedding_provider: "pinecone",
@@ -66,7 +93,11 @@ export default function NewProjectPage() {
       toast.success("Project created");
       qc.invalidateQueries({ queryKey: ["projects"] });
       qc.invalidateQueries({ queryKey: ["dashboard-summary"] });
-      router.push(`/projects/${res.item.id}/knowledge-base`);
+      router.push(
+        assistantMode === "general"
+          ? `/projects/${res.item.id}/playground`
+          : `/projects/${res.item.id}/knowledge-base`
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create project");
     } finally {
@@ -83,7 +114,7 @@ export default function NewProjectPage() {
           </div>
         )}
 
-        <Card className="p-6 space-y-4">
+        {requiresRag && <Card className="p-6 space-y-4">
           <div className="border-b border-[#1E293B] pb-3">
             <h2 className="text-[15px] font-medium text-[#FFFFFF]">01 / Project Details</h2>
             <p className="mt-0.5 text-[12.5px] text-[#64748B]">
@@ -101,16 +132,30 @@ export default function NewProjectPage() {
               placeholder="e.g. Acme Engineering Docs"
             />
           </div>
-          <div>
-            <label htmlFor="p-usecase" className="mb-1.5 block text-[12px] text-[#94A3B8]">Use case</label>
-            <Select id="p-usecase" value={useCase} onChange={(e) => setUseCase(e.target.value)}>
-              <option>Internal Knowledge Assistant</option>
-              <option>Customer Support Automation</option>
-              <option>Technical Documentation Q&amp;A</option>
-              <option>Policy &amp; Compliance Search</option>
-              <option>Research Corpus Synthesis</option>
-            </Select>
-          </div>
+          <fieldset>
+            <legend className="mb-2 block text-[12px] text-[#94A3B8]">Assistant mode</legend>
+            <div className="grid gap-3 md:grid-cols-3">
+              {([
+                ["general", "General Assistant", "Answer broadly with web search and web fetch capabilities."],
+                ["knowledge", "Knowledge Assistant", "Answer strictly from selected project knowledge only."],
+                ["hybrid", "Hybrid Assistant", "Combine project knowledge with tools when the query requires them."],
+              ] as const).map(([value, label, description]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setAssistantMode(value)}
+                  className={`rounded-xl border p-4 text-left transition-colors ${
+                    assistantMode === value
+                      ? "border-[#2563EB] bg-[#2563EB]/10"
+                      : "border-[#1E293B] bg-[#0B1019] hover:border-[#334155]"
+                  }`}
+                >
+                  <div className="text-[13px] font-medium text-[#FFFFFF]">{label}</div>
+                  <p className="mt-2 text-[11.5px] leading-[17px] text-[#94A3B8]">{description}</p>
+                </button>
+              ))}
+            </div>
+          </fieldset>
           <div>
             <label htmlFor="p-desc" className="mb-1.5 block text-[12px] text-[#94A3B8]">Description</label>
             <Textarea
@@ -121,9 +166,9 @@ export default function NewProjectPage() {
               placeholder="Briefly describe the documents and expected queries..."
             />
           </div>
-        </Card>
+        </Card>}
 
-        <Card className="p-6 space-y-4">
+        {requiresRag && <Card className="p-6 space-y-4">
           <div className="border-b border-[#1E293B] pb-3">
             <h2 className="text-[15px] font-medium text-[#FFFFFF]">02 / Model &amp; Vector Configuration</h2>
             <p className="mt-0.5 text-[12.5px] text-[#64748B]">
@@ -132,7 +177,7 @@ export default function NewProjectPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="p-llm" className="mb-1.5 block text-[12px] text-[#94A3B8]">LLM Model (Groq)</label>
+              <label htmlFor="p-llm" className="mb-1.5 block text-[12px] text-[#94A3B8]">LLM Model</label>
               <Select id="p-llm" value={llmModel} onChange={(e) => setLlmModel(e.target.value)}>
                 {llmModels.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -142,7 +187,7 @@ export default function NewProjectPage() {
               </Select>
             </div>
             <div>
-              <label htmlFor="p-emb" className="mb-1.5 block text-[12px] text-[#94A3B8]">Embedding Model (Pinecone)</label>
+              <label htmlFor="p-emb" className="mb-1.5 block text-[12px] text-[#94A3B8]">Embedding Model</label>
               <Select
                 id="p-emb"
                 value={embModel}
@@ -157,7 +202,7 @@ export default function NewProjectPage() {
               >
                 {embModels.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.label}
+                    {m.label.replace(/\s*\(Pinecone\)$/i, "")}
                   </option>
                 ))}
               </Select>
@@ -173,11 +218,17 @@ export default function NewProjectPage() {
               </Select>
             </div>
             <div>
-              <label className="mb-1.5 block text-[12px] text-[#94A3B8]">Vector Store</label>
-              <Input value="Pinecone (isolated namespace)" disabled />
+              <label htmlFor="p-vector-store" className="mb-1.5 block text-[12px] text-[#94A3B8]">Vector Store</label>
+              <Select id="p-vector-store" value={vectorStore} onChange={(e) => setVectorStore(e.target.value)}>
+                <option value="Pinecone">Pinecone</option>
+                <option value="Weaviate">Weaviate</option>
+                <option value="Qdrant">Qdrant</option>
+                <option value="Chroma">Chroma</option>
+                <option value="Milvus">Milvus</option>
+              </Select>
             </div>
           </div>
-        </Card>
+        </Card>}
 
         <Card className="p-6 space-y-4">
           <div className="border-b border-[#1E293B] pb-3">
@@ -222,7 +273,7 @@ export default function NewProjectPage() {
             Cancel
           </Button>
           <Button type="submit" loading={busy}>
-            Create &amp; Open Knowledge Base
+            {assistantMode === "general" ? "Create & Open Playground" : "Create & Open Knowledge Base"}
           </Button>
         </div>
       </form>

@@ -10,6 +10,7 @@ from app.config.settings import get_settings
 from app.core.cache import cache
 from app.core.storage import db, utc_now_iso
 from app.rag.providers import embedding_adapter, llm_adapter, vector_adapter
+from app.rag.tools import execute_web_search, execute_web_fetch, format_web_context, needs_external_evidence
 
 
 def _keyword_score(query: str, text: str) -> float:
@@ -83,6 +84,89 @@ async def execute_rag_query(
     settings = get_settings()
     t0 = time.perf_counter()
     query_id = str(uuid4())
+    assistant_mode = project.get("assistant_mode", "knowledge")
+
+    if assistant_mode == "general":
+        web_citations: list[dict[str, Any]] = []
+        web_context = ""
+        tool_results: list[dict[str, Any]] = []
+        if needs_external_evidence(query):
+            search = execute_web_search(query, max_results=5)
+            tool_results.append({"tool": "web_search", "success": bool(search.get("success")), "error": search.get("error")})
+            web_context, web_citations = format_web_context(search)
+            if search.get("success"):
+                first_url = next((r.get("url") for r in search.get("results", []) if r.get("url")), None)
+                if first_url:
+                    fetched = execute_web_fetch(first_url)
+                    tool_results.append({"tool": "web_fetch", "success": bool(fetched.get("success")), "error": fetched.get("error")})
+                    if fetched.get("success"):
+                        fetched_text = fetched.get("content", "")
+                        web_context = (
+                            f"[Web Source 1: {fetched.get('title') or first_url} | {first_url}]\n"
+                            f"{fetched_text[:12000]}"
+                            + ("\n\n" + web_context if web_context else "")
+                        )
+
+        llm_model = project.get("llm_model", "openai/gpt-oss-120b")
+        valid_llms = {m["id"] for m in settings.LLM_MODELS}
+        if llm_model not in valid_llms:
+            llm_model = settings.LLM_MODELS[0]["id"]
+        answer, prompt_tokens, completion_tokens, llm_mode = await llm_adapter.generate_general(
+            query=query,
+            model=llm_model,
+            temperature=0.2,
+            max_tokens=900,
+            web_context=web_context,
+            web_citations=web_citations,
+        )
+        latency_ms = int(round((time.perf_counter() - t0) * 1000))
+        citations = web_citations
+        trace = {
+            "query_id": query_id,
+            "assistant_mode": "general",
+            "original_query": query,
+            "tool_results": tool_results,
+            "answer": answer,
+            "citations": citations,
+            "latency_ms": max(1, latency_ms),
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+            "total_tokens": prompt_tokens + completion_tokens,
+            "estimated_cost_usd": 0.0,
+            "grounded": True,
+            "mode": llm_mode,
+            "cache_hit": False,
+            "retrieved_candidates": [],
+        }
+        if log_query:
+            await db.insert_one(
+                "query_logs",
+                {
+                    "id": query_id,
+                    "project_id": project["id"],
+                    "deployment_id": deployment_id,
+                    "source": source,
+                    "query": query,
+                    "answer_preview": answer[:220],
+                    "status": "SUCCESS",
+                    "latency_ms": trace["latency_ms"],
+                    "tokens_used": trace["total_tokens"],
+                    "estimated_cost_usd": 0.0,
+                    "pipeline_version_id": "general",
+                    "pipeline_label": "General Assistant",
+                    "retrieved_docs": [],
+                    "feedback": None,
+                    "error": None,
+                    "trace": trace,
+                    "created_at": utc_now_iso(),
+                },
+            )
+            await db.update_one(
+                "projects",
+                {"id": project["id"]},
+                {"query_count": int(project.get("query_count", 0)) + 1, "updated_at": utc_now_iso()},
+            )
+        return trace
 
     base_cfg, default_vid, default_label = await get_active_pipeline_config(project)
     cfg = dict(base_cfg)
@@ -247,6 +331,37 @@ async def execute_rag_query(
     else:
         selected = candidates[:top_k]
 
+    external_tool_results: list[dict[str, Any]] = []
+    web_citations: list[dict[str, Any]] = []
+    if assistant_mode == "hybrid" and needs_external_evidence(query):
+        search = execute_web_search(query, max_results=5)
+        external_tool_results.append({"tool": "web_search", "success": bool(search.get("success")), "error": search.get("error")})
+        web_context, web_citations = format_web_context(search)
+        if search.get("success"):
+            first_url = next((r.get("url") for r in search.get("results", []) if r.get("url")), None)
+            if first_url:
+                fetched = execute_web_fetch(first_url)
+                external_tool_results.append({"tool": "web_fetch", "success": bool(fetched.get("success")), "error": fetched.get("error")})
+                if fetched.get("success"):
+                    web_context = (
+                        f"[Web Source 1: {fetched.get('title') or first_url} | {first_url}]\n"
+                        f"{fetched.get('content', '')[:12000]}"
+                        + ("\n\n" + web_context if web_context else "")
+                    )
+        if web_context:
+            selected = [
+                {
+                    "chunk_id": f"web-{query_id}",
+                    "document_id": "public-web",
+                    "document_name": "Public Web",
+                    "heading_path": "Web search context",
+                    "text": web_context,
+                    "vector_score": 0.0,
+                    "rerank_score": None,
+                },
+                *selected,
+            ]
+
     # Step 5: LLM Generation (Groq or grounded mock fallback)
     llm_model = cfg.get("llm_model", "openai/gpt-oss-120b")
     # Automatically map legacy unavailable model IDs to the first configured model
@@ -278,14 +393,21 @@ async def execute_rag_query(
             "score": c["rerank_score"] if c.get("rerank_score") is not None else c["vector_score"],
         }
         for i, c in enumerate(selected)
+        if c["document_id"] != "public-web"
     ]
+    for offset, web in enumerate(web_citations, start=1):
+        web = dict(web)
+        web["index"] = offset
+        citations.append(web)
 
     effective_mode = "live" if (emb_mode == "live" and vec_mode == "live" and llm_mode == "live") else "mock"
     grounded = bool(selected) and "do not have sufficient evidence" not in answer.lower() and "do not contain strong evidence" not in answer.lower()
 
     trace = {
         "query_id": query_id,
+        "assistant_mode": assistant_mode,
         "original_query": query,
+        "tool_results": external_tool_results,
         "embedding_model": emb_model,
         "embedding_status": f"{emb_mode.upper()} ({emb_dims}d)",
         "retrieved_candidates": selected,

@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RetriveOs — Autonomous RAG Engineering Platform",
+  title: "RetriveOs — Build, Evaluate & Operate AI Systems",
   description:
-    "Your Data. Our RAG. Engineered Autonomously. Build, evaluate, optimize, and deploy production-ready RAG pipelines from your documents.",
+    "Build, evaluate, and operate AI systems grounded in your data. Orchestrate specialist agents, measure retrieval, run experiments, deploy hosted chat and APIs, and inspect every query.",
 };
 
 export default function RootLayout({

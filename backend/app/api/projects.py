@@ -25,6 +25,7 @@ class ProjectCreate(BaseModel):
     name: str = Field(min_length=2, max_length=100)
     description: str = Field(default="", max_length=1000)
     use_case: str = Field(default="Knowledge Assistant", max_length=120)
+    assistant_mode: Literal["general", "knowledge", "hybrid"] = "knowledge"
     llm_provider: str = Field(default="groq")
     llm_model: str = Field(default="openai/gpt-oss-120b")
     embedding_provider: str = Field(default="pinecone")
@@ -39,6 +40,7 @@ class ProjectUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=2, max_length=100)
     description: str | None = Field(default=None, max_length=1000)
     use_case: str | None = Field(default=None, max_length=120)
+    assistant_mode: Literal["general", "knowledge", "hybrid"] | None = None
     llm_model: str | None = None
     constraints: ProjectConstraintsIn | None = None
 
@@ -164,6 +166,7 @@ async def create_project(body: ProjectCreate, user: dict = Depends(get_current_u
             "name": body.name.strip(),
             "description": body.description.strip(),
             "use_case": body.use_case.strip(),
+            "assistant_mode": body.assistant_mode,
             "llm_provider": "groq",
             "llm_model": body.llm_model,
             "embedding_provider": "pinecone",
@@ -198,6 +201,8 @@ async def update_project(body: ProjectUpdate, project: dict = Depends(verify_pro
         updates["description"] = body.description.strip()
     if body.use_case is not None:
         updates["use_case"] = body.use_case.strip()
+    if body.assistant_mode is not None:
+        updates["assistant_mode"] = body.assistant_mode
     if body.llm_model is not None:
         _validate_models(body.llm_model, project["embedding_model"], project["embedding_dimensions"])
         updates["llm_model"] = body.llm_model

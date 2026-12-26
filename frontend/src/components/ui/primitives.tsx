@@ -31,13 +31,13 @@ export function Button({
 
   const variants = {
     primary:
-      "bg-[#2563EB] text-white font-semibold border border-[#2563EB] hover:bg-[#3B82F6] brutal-press brutal-press-primary",
+      "theme-button-primary font-semibold border brutal-press brutal-press-primary",
     accent:
-      "bg-white text-[#080B12] font-semibold border border-white hover:bg-[#E2E8F0] brutal-press brutal-press-dark",
+      "theme-button-accent font-semibold border brutal-press brutal-press-dark",
     secondary:
-      "bg-[#111827] text-white font-medium border border-[#1E293B] hover:bg-[#1E293B] hover:border-[#334155] brutal-press brutal-press-secondary",
+      "theme-button-secondary font-medium border brutal-press brutal-press-secondary",
     ghost:
-      "bg-transparent text-[#94A3B8] border border-transparent hover:text-white hover:bg-[#1E293B] hover:border-[#1E293B] transition-colors active:translate-y-[1px]",
+      "bg-transparent theme-button-ghost border border-transparent transition-colors active:translate-y-[1px]",
     danger:
       "bg-[#111827] text-[#FCA5A5] border border-[#1E293B] hover:bg-[#F87171] hover:text-[#080B12] hover:border-[#F87171] brutal-press brutal-press-danger",
   };
@@ -55,7 +55,7 @@ export function Button({
         onClick?.(e);
       }}
       className={cn(
-        "inline-flex items-center justify-center rounded-lg font-sans text-[13px] font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] disabled:opacity-45 disabled:shadow-none disabled:transform-none select-none",
+        "inline-flex items-center justify-center rounded-lg font-sans text-[13px] font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-45 disabled:shadow-none disabled:transform-none select-none",
         variants[variant],
         sizes[size],
         className
@@ -87,13 +87,13 @@ export function LinkButton({
 
   const variants = {
     primary:
-      "bg-[#2563EB] text-white font-semibold border border-[#2563EB] hover:bg-[#3B82F6] brutal-press brutal-press-primary",
+      "theme-button-primary font-semibold border brutal-press brutal-press-primary",
     accent:
-      "bg-white text-[#080B12] font-semibold border border-white hover:bg-[#E2E8F0] brutal-press brutal-press-dark",
+      "theme-button-accent font-semibold border brutal-press brutal-press-dark",
     secondary:
-      "bg-[#111827] text-white font-medium border border-[#1E293B] hover:bg-[#1E293B] hover:border-[#334155] brutal-press brutal-press-secondary",
+      "theme-button-secondary font-medium border brutal-press brutal-press-secondary",
     ghost:
-      "bg-transparent text-[#94A3B8] border border-transparent hover:text-white hover:bg-[#1E293B] hover:border-[#1E293B] transition-colors",
+      "bg-transparent theme-button-ghost border border-transparent transition-colors",
   };
   const sizes = {
     sm: "h-9 px-3.5 text-[12px] gap-2 rounded-lg",
@@ -105,21 +105,23 @@ export function LinkButton({
       href={href}
       onClick={() => playClick(variant === "primary" || variant === "accent" ? "heavy" : "default")}
       className={cn(
-        "group inline-flex items-center justify-center rounded-lg font-sans text-[13px] font-semibold tracking-[-0.01em] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]",
+        "group inline-flex items-center justify-center rounded-lg font-sans text-[13px] font-semibold tracking-[-0.01em] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
         variants[variant],
         sizes[size],
         className
       )}
     >
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2 whitespace-nowrap">{children}</span>
       {arrow && (
         <ArrowUpRight
           size={15}
           strokeWidth={2.4}
           className={cn(
             "transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
-            variant === "primary" || variant === "accent"
-              ? "text-[#080B12]"
+            variant === "primary"
+              ? "theme-button-arrow-primary"
+              : variant === "accent"
+                ? "text-[var(--bg-main)]"
               : "text-[#94A3B8]"
           )}
         />
@@ -153,7 +155,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-11 w-full rounded-lg border border-[#1E293B] bg-[#111827] px-3.5 text-[13px] text-white placeholder:text-[#64748B] outline-none transition-all hover:border-[#334155] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 disabled:opacity-50",
+        "theme-focus-control h-11 w-full rounded-lg border border-[#1E293B] bg-[#111827] px-3.5 text-[13px] text-white placeholder:text-[#64748B] outline-none transition-all hover:border-[#334155] disabled:opacity-50",
         className
       )}
       {...props}
@@ -168,7 +170,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "w-full rounded-lg border border-[#1E293B] bg-[#111827] p-3.5 text-[13px] text-white placeholder:text-[#64748B] outline-none transition-all hover:border-[#334155] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 disabled:opacity-50",
+        "theme-focus-control w-full rounded-lg border border-[#1E293B] bg-[#111827] p-3.5 text-[13px] text-white placeholder:text-[#64748B] outline-none transition-all hover:border-[#334155] disabled:opacity-50",
         className
       )}
       {...props}
@@ -184,7 +186,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "h-11 w-full rounded-lg border border-[#1E293B] bg-[#111827] px-3.5 text-[13px] text-white outline-none transition-all hover:border-[#334155] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 disabled:opacity-50",
+        "theme-focus-control h-11 w-full rounded-lg border border-[#1E293B] bg-[#111827] px-3.5 text-[13px] text-white outline-none transition-all hover:border-[#334155] disabled:opacity-50",
         className
       )}
       {...props}

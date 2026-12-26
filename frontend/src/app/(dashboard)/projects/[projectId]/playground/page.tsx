@@ -1,105 +1,161 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Send,
+  ArrowUp,
+  History,
+  Plus,
+  Sparkles,
+  Terminal,
   ThumbsDown,
   ThumbsUp,
-  Terminal,
-  Plus,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import { AIResponse } from "@/components/ui/ai-response";
-import { Button, Card, Input, StatusBadge } from "@/components/ui/primitives";
+import { Button, LinkButton, StatusBadge } from "@/components/ui/primitives";
 import { api, streamPost } from "@/lib/api";
-import type { Conversation, ConversationMessage, QueryTrace } from "@/types";
+import type { Conversation, ConversationMessage, Project, QueryTrace } from "@/types";
 
 export default function PlaygroundPage() {
   const { projectId } = useParams<{ projectId: string }>();
+  return <PlaygroundChat key={projectId} projectId={projectId} />;
+}
+
+function PlaygroundChat({ projectId }: { projectId: string }) {
   const qc = useQueryClient();
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ConversationMessage[]>([]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
+  const [loadingConversation, setLoadingConversation] = useState(false);
   const [activeTrace, setActiveTrace] = useState<QueryTrace | null>(null);
+  const [traceOpen, setTraceOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
+  const initialConversationHandled = useRef(false);
+
+  const { data: projectData } = useQuery({
+    queryKey: ["project", projectId],
+    queryFn: () => api<{ item: Project }>(`/api/v1/projects/${projectId}`),
+  });
+  const assistantMode = projectData?.item.assistant_mode ?? "knowledge";
+  const traceAvailable =
+    projectData?.item.assistant_mode !== undefined && assistantMode !== "general";
 
   const { data: convsData } = useQuery({
     queryKey: ["conversations", projectId],
     queryFn: () => api<{ items: Conversation[] }>(`/api/v1/projects/${projectId}/conversations`),
   });
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, streaming]);
+  const updateConversationId = useCallback((id: string | null) => {
+    setConversationId(id);
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("conversationId", id);
+    else url.searchParams.delete("conversationId");
+    window.history.replaceState(null, "", url);
+  }, []);
 
-  const loadConversation = async (id: string) => {
+  const loadConversation = useCallback(async (id: string) => {
+    setLoadingConversation(true);
     try {
       const res = await api<{ item: Conversation }>(`/api/v1/conversations/${id}`);
-      setConversationId(id);
+      if (res.item.project_id !== projectId) {
+        throw new Error("This conversation does not belong to the current project.");
+      }
+      updateConversationId(id);
       setMessages(res.item.messages ?? []);
-      const lastTrace = [...(res.item.messages ?? [])].reverse().find((m) => m.trace)?.trace ?? null;
+      const lastTrace = [...(res.item.messages ?? [])].reverse().find((message) => message.trace)?.trace ?? null;
       setActiveTrace(lastTrace);
+      setTraceOpen(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to load conversation");
+    } finally {
+      setLoadingConversation(false);
     }
+  }, [projectId, updateConversationId]);
+
+  useEffect(() => {
+    if (initialConversationHandled.current) return;
+    initialConversationHandled.current = true;
+    const id = new URLSearchParams(window.location.search).get("conversationId");
+    // Load the conversation addressed by the URL when returning from history.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (id) void loadConversation(id);
+  }, [loadConversation]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, streaming]);
+
+  const startNewChat = () => {
+    updateConversationId(null);
+    setMessages([]);
+    setActiveTrace(null);
+    setTraceOpen(false);
+    setInput("");
+    composerRef.current?.focus();
   };
 
-  const handleSend = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    const q = input.trim();
-    if (!q || streaming) return;
+  const handleSend = async (event?: FormEvent<HTMLFormElement>) => {
+    event?.preventDefault();
+    const query = input.trim();
+    if (!query || streaming || loadingConversation) return;
+
     setInput("");
+    if (composerRef.current) composerRef.current.style.height = "auto";
     setStreaming(true);
 
-    const userMsg: ConversationMessage = {
-      id: `u-${Date.now()}`,
+    const userMessage: ConversationMessage = {
+      id: `user-${Date.now()}`,
       role: "user",
-      content: q,
+      content: query,
       created_at: new Date().toISOString(),
     };
-    const asstId = `a-${Date.now()}`;
-    const placeholder: ConversationMessage = {
-      id: asstId,
+    const assistantId = `assistant-${Date.now()}`;
+    const pendingMessage: ConversationMessage = {
+      id: assistantId,
       role: "assistant",
       content: "",
       created_at: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, userMsg, placeholder]);
+    setMessages((current) => [...current, userMessage, pendingMessage]);
 
     try {
       let accumulated = "";
       await streamPost(
         `/api/v1/projects/${projectId}/query`,
-        { query: q, conversation_id: conversationId, stream: true },
-        (event, payload) => {
-          if (event === "meta") {
+        { query, conversation_id: conversationId, stream: true },
+        (eventName, payload) => {
+          if (eventName === "meta") {
             const meta = payload as { conversation_id?: string };
-            if (meta.conversation_id) setConversationId(meta.conversation_id);
-          } else if (event === "token") {
-            const tok = (payload as { text?: string }).text ?? "";
-            accumulated += tok;
-            setMessages((prev) =>
-              prev.map((m) => (m.id === asstId ? { ...m, content: accumulated } : m))
+            if (meta.conversation_id) updateConversationId(meta.conversation_id);
+          } else if (eventName === "token") {
+            accumulated += (payload as { text?: string }).text ?? "";
+            setMessages((current) =>
+              current.map((message) =>
+                message.id === assistantId ? { ...message, content: accumulated } : message
+              )
             );
-          } else if (event === "done") {
+          } else if (eventName === "done") {
             const done = payload as { trace: QueryTrace; conversation_id: string };
-            setConversationId(done.conversation_id);
+            updateConversationId(done.conversation_id);
             setActiveTrace(done.trace);
-            setMessages((prev) =>
-              prev.map((m) =>
-                m.id === asstId
+            setMessages((current) =>
+              current.map((message) =>
+                message.id === assistantId
                   ? {
-                    ...m,
-                    id: done.trace.query_id,
-                    content: done.trace.answer,
-                    citations: done.trace.citations,
-                    trace: done.trace,
-                  }
-                  : m
+                      ...message,
+                      id: done.trace.query_id,
+                      content: done.trace.answer,
+                      citations: done.trace.citations,
+                      trace: done.trace,
+                    }
+                  : message
               )
             );
           }
@@ -108,9 +164,18 @@ export default function PlaygroundPage() {
       qc.invalidateQueries({ queryKey: ["conversations", projectId] });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Query failed");
-      setMessages((prev) => prev.filter((m) => m.id !== asstId));
+      setMessages((current) =>
+        current.filter((message) => message.id !== assistantId && message.id !== userMessage.id)
+      );
     } finally {
       setStreaming(false);
+    }
+  };
+
+  const handleComposerKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      void handleSend();
     }
   };
 
@@ -120,8 +185,8 @@ export default function PlaygroundPage() {
         method: "POST",
         body: JSON.stringify({ rating }),
       });
-      setMessages((prev) =>
-        prev.map((m) => (m.id === queryId ? { ...m, feedback: rating } : m))
+      setMessages((current) =>
+        current.map((message) => (message.id === queryId ? { ...message, feedback: rating } : message))
       );
       toast.success("Feedback recorded");
     } catch (err) {
@@ -129,206 +194,253 @@ export default function PlaygroundPage() {
     }
   };
 
+  const prompts =
+    assistantMode === "general"
+      ? ["Explain a complex topic simply", "Help me brainstorm ideas", "Summarize key points"]
+      : assistantMode === "hybrid"
+        ? ["Summarize the most important information", "Find gaps in this knowledge", "Compare related topics"]
+        : ["Summarize the indexed documents", "Find key decisions and dates", "Explain a topic from my files"];
+  const currentTitle =
+    convsData?.items.find((conversation) => conversation.id === conversationId)?.title ?? "New chat";
+  const description =
+    assistantMode === "general"
+      ? "Ask a question, explore an idea, or get help with a task."
+      : assistantMode === "hybrid"
+        ? "Ask about your knowledge base or explore a topic more broadly."
+        : "Ask questions and get answers grounded in this project's documents.";
+
   return (
     <DashboardShell
       title="Playground"
-      eyebrow="INTERACTIVE RAG TESTING"
+      eyebrow="PROJECT CHAT"
       projectId={projectId}
       actions={
-        <Button
-          variant="secondary"
-          size="sm"
-          className="xl:hidden bg-[#6D28D9] text-white border-[#7C3AED] hover:bg-[#7C3AED] hover:border-[#8B5CF6]"
-          onClick={() => {
-            setConversationId(null);
-            setMessages([]);
-            setActiveTrace(null);
-          }}
-        >
-          <Plus size={14} /> New Chat
-        </Button>
+        <>
+          <LinkButton
+            href={`/projects/${projectId}/playground/history`}
+            variant="secondary"
+            size="sm"
+          >
+            <History size={14} /> Previous chats
+          </LinkButton>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={startNewChat}
+            disabled={streaming || loadingConversation}
+          >
+            <Plus size={14} /> New chat
+          </Button>
+        </>
       }
     >
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[180px_minmax(0,1fr)_310px]">
-        {/* History column */}
-        <Card className="hidden h-[640px] flex-col p-3 xl:flex">
-          <div className="mb-2 px-2 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#64748B]">
-            Conversations
-          </div>
-          <div className="flex-1 overflow-y-auto space-y-1">
-            {(convsData?.items ?? []).length === 0 ? (
-              <div className="px-2 py-4 text-[11.5px] text-[#64748B]">No history yet</div>
-            ) : (
-              convsData?.items.map((c) => (
-                <button
-                  key={c.id}
-                  onClick={() => loadConversation(c.id)}
-                  className={`w-full truncate rounded px-2 py-1.5 text-left text-[12px] transition-colors ${conversationId === c.id
-                    ? "bg-[#1E293B] text-[#FFFFFF]"
-                    : "text-[#94A3B8] hover:bg-[#1E293B] hover:text-[#94A3B8]"
-                    }`}
-                >
-                  {c.title}
-                </button>
-              ))
-            )}
-          </div>
-          <div className="mt-2 border-t border-[#1E293B] pt-3">
-            <Button
-              variant="secondary"
-              size="sm"
-              className="w-full bg-[#6D28D9] text-white border-[#7C3AED] hover:bg-[#7C3AED] hover:border-[#8B5CF6]"
-              onClick={() => {
-                setConversationId(null);
-                setMessages([]);
-                setActiveTrace(null);
-              }}
-            >
-              <Plus size={14} /> New Chat
-            </Button>
-          </div>
-        </Card>
-
-        {/* Chat column */}
-        <Card className="flex h-[640px] min-w-0 flex-col overflow-hidden">
-          <div className="space-stars-bg flex-1 overflow-y-auto p-5 space-y-5">
-            {messages.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center text-center">
-                <div className="font-mono text-[10px] tracking-[1px] text-[#64748B]">
-                  GROUNDED RAG PLAYGROUND
-                </div>
-                <h2 className="mt-2 text-[18px] font-medium text-[#FFFFFF]">
-                  Ask a question about your indexed documents
-                </h2>
-                <p className="mt-1.5 max-w-[360px] text-[12.5px] text-[#64748B]">
-                  Responses stream with inline source citations, retrieval scores, and a full inspectable trace on the right.
-                </p>
+      <div className="grid gap-5">
+        <div className="min-w-0">
+          <section className="relative flex h-[calc(100dvh-15rem)] min-h-[320px] max-h-[780px] min-w-0 flex-col overflow-hidden bg-transparent">
+            <header className="flex h-10 shrink-0 items-center justify-between px-1">
+              <div className="min-w-0">
+                <h2 className="truncate text-[12px] font-medium text-[#D4D4D8]">{currentTitle}</h2>
               </div>
-            ) : (
-              messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
+              {activeTrace && traceAvailable && (
+                <button
+                  type="button"
+                  onClick={() => setTraceOpen(true)}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] text-[#A1A1AA] transition-colors hover:bg-[#18191C] hover:text-white"
                 >
-                  <div
-                    className={`max-w-[92%] rounded-lg border px-4 py-3 text-[13.5px] ${m.role === "user"
-                      ? "border-[#1E293B] bg-[#1E293B] text-[#FFFFFF]"
-                      : "border-[#1E293B] bg-[#111827] text-[#94A3B8] retrive-prose"
-                      }`}
-                  >
-                    {m.role === "assistant" ? (
-                      <AIResponse
-                        text={m.content}
-                        isStreaming={streaming && messages[messages.length - 1]?.id === m.id}
-                      />
-                    ) : (
-                      m.content
-                    )}
-                  </div>
+                  <Terminal size={13} /> Trace
+                </button>
+              )}
+            </header>
 
-                  {m.role === "assistant" && m.trace && (
-                    <div className="mt-2 flex items-center gap-x-3 font-mono text-[10px] text-[#64748B]">
-                      <button
-                        onClick={() => sendFeedback(m.id, "up")}
-                        className={m.feedback === "up" ? "text-[#FFFFFF]" : "hover:text-[#FFFFFF]"}
-                        aria-label="Thumbs up"
-                      >
-                        <ThumbsUp size={12} />
-                      </button>
-                      <button
-                        onClick={() => sendFeedback(m.id, "down")}
-                        className={m.feedback === "down" ? "text-[#FFFFFF]" : "hover:text-[#FFFFFF]"}
-                        aria-label="Thumbs down"
-                      >
-                        <ThumbsDown size={12} />
-                      </button>
-                    </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-7 sm:py-8">
+              {messages.length === 0 ? (
+                <div className="mx-auto flex h-full max-w-[640px] flex-col items-center justify-center text-center">
+                  {loadingConversation ? (
+                    <p className="text-[13px] text-[#A1A1AA]">Loading conversation…</p>
+                  ) : (
+                    <>
+                      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#303034] bg-[#18191C] text-[#E4E4E7] shadow-[0_8px_32px_rgba(255,255,255,0.04)]">
+                        <Sparkles size={21} strokeWidth={1.7} />
+                      </div>
+                      <h2 className="text-[25px] font-medium tracking-[-0.035em] text-[#F4F4F5] sm:text-[30px]">
+                        What can I help with?
+                      </h2>
+                      <p className="mt-2 max-w-[440px] text-[13px] leading-6 text-[#A1A1AA]">{description}</p>
+                      <div className="mt-8 grid w-full grid-cols-1 gap-2 sm:grid-cols-3">
+                        {prompts.map((prompt) => (
+                          <button
+                            key={prompt}
+                            type="button"
+                            onClick={() => {
+                              setInput(prompt);
+                              composerRef.current?.focus();
+                            }}
+                            className="min-h-14 rounded-xl border border-[#27272A] bg-[#121315] px-4 py-3 text-left text-[12px] leading-5 text-[#D4D4D8] transition-colors hover:border-[#52525B] hover:bg-[#18191C]"
+                          >
+                            {prompt}
+                          </button>
+                        ))}
+                      </div>
+                    </>
                   )}
                 </div>
-              ))
-            )}
-            <div ref={bottomRef} />
-          </div>
-
-          <form onSubmit={handleSend} className="border-t border-[#1E293B] bg-[#111827] p-3 flex gap-2">
-            <Input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a question grounded in your documents..."
-              disabled={streaming}
-            />
-            <Button
-              type="submit"
-              loading={streaming}
-              className="shrink-0 h-10 px-4"
-            >
-              <Send size={14} />
-            </Button>
-          </form>
-        </Card>
-
-        {/* Trace Inspector column */}
-        <Card className="h-[640px] overflow-y-auto p-4">
-          <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-2.5">
-            <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-[1px] text-[#94A3B8]">
-              <Terminal size={12} /> QUERY TRACE
-            </span>
-            {activeTrace && <StatusBadge status={activeTrace.mode.toUpperCase()} />}
-          </div>
-
-          {!activeTrace ? (
-            <p className="py-10 text-center text-[12px] text-[#64748B]">
-              Send a query or click &quot;Inspect trace&quot; on any answer to examine retrieved chunks, scores, tokens, and cost.
-            </p>
-          ) : (
-            <div className="space-y-4 text-[11.5px]">
-              <div className="grid grid-cols-2 gap-2 font-mono text-[10px]">
-                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
-                  <div className="text-[#64748B]">LATENCY</div>
-                  <div className="mt-1 text-[#FFFFFF]">{activeTrace.latency_ms} ms</div>
-                </div>
-                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
-                  <div className="text-[#64748B]">TOKENS</div>
-                  <div className="mt-1 text-[#FFFFFF]">{activeTrace.total_tokens}</div>
-                </div>
-                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
-                  <div className="text-[#64748B]">EMBEDDING</div>
-                  <div className="mt-1 text-[#FFFFFF] truncate">{activeTrace.embedding_status}</div>
-                </div>
-                <div className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
-                  <div className="text-[#64748B]">EST. COST</div>
-                  <div className="mt-1 text-[#FFFFFF]">${activeTrace.estimated_cost_usd.toFixed(6)}</div>
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-2 font-mono text-[9.5px] uppercase text-[#64748B]">
-                  Retrieved Candidates ({activeTrace.retrieved_candidates.length})
-                </div>
-                <div className="space-y-2">
-                  {activeTrace.retrieved_candidates.map((cand, i) => (
-                    <div key={cand.chunk_id} className="rounded border border-[#1E293B] bg-[#111827] p-2.5">
-                      <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] text-[#94A3B8]">
-                        <span className="truncate">[{i + 1}] {cand.document_name}</span>
-                        <span className="shrink-0 text-[#FFFFFF]">
-                          {cand.rerank_score !== null && cand.rerank_score !== undefined
-                            ? `rerank ${cand.rerank_score.toFixed(3)}`
-                            : `vec ${cand.vector_score.toFixed(3)}`}
-                        </span>
+              ) : (
+                <div className="mx-auto flex w-full max-w-[760px] flex-col gap-7">
+                  {messages.map((message) =>
+                    message.role === "user" ? (
+                      <div key={message.id} className="flex justify-end">
+                        <div className="max-w-[88%] whitespace-pre-wrap rounded-[22px] bg-[#232427] px-4 py-3 text-[14px] leading-6 text-[#F4F4F5] sm:px-5">
+                          {message.content}
+                        </div>
                       </div>
-                      <div className="mt-0.5 font-mono text-[9px] text-[#64748B] truncate">
-                        {cand.heading_path}
+                    ) : (
+                      <div key={message.id} className="flex items-start gap-3 sm:gap-4">
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#303034] bg-[#18191C] text-[#E4E4E7]">
+                          <Sparkles size={15} strokeWidth={1.8} />
+                        </div>
+                        <div className="min-w-0 flex-1 pt-1">
+                          <AIResponse
+                            text={message.content}
+                            isStreaming={streaming && messages[messages.length - 1]?.id === message.id}
+                            className="text-[14px] leading-7 text-[#E4E4E7]"
+                          />
+                          {message.trace && (
+                            <div className="mt-2 flex items-center gap-3 text-[#71717A]">
+                              <button
+                                type="button"
+                                onClick={() => void sendFeedback(message.id, "up")}
+                                className={`rounded p-1 transition-colors hover:text-white ${message.feedback === "up" ? "text-white" : ""}`}
+                                aria-label="Thumbs up"
+                              >
+                                <ThumbsUp size={14} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => void sendFeedback(message.id, "down")}
+                                className={`rounded p-1 transition-colors hover:text-white ${message.feedback === "down" ? "text-white" : ""}`}
+                                aria-label="Thumbs down"
+                              >
+                                <ThumbsDown size={14} />
+                              </button>
+                              {traceAvailable && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (!message.trace) return;
+                                    setActiveTrace(message.trace);
+                                    setTraceOpen(true);
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded px-1.5 py-1 text-[11px] transition-colors hover:text-white"
+                                >
+                                  <Terminal size={12} /> Inspect trace
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <p className="mt-1.5 line-clamp-4 text-[11px] leading-[16px] text-[#94A3B8]">
-                        {cand.text}
-                      </p>
-                    </div>
-                  ))}
+                    )
+                  )}
                 </div>
-              </div>
+              )}
+              <div ref={bottomRef} />
             </div>
-          )}
-        </Card>
+
+            <div className="shrink-0 px-3 pb-3 pt-2 sm:px-6 sm:pb-4">
+              <form onSubmit={(event) => void handleSend(event)} className="mx-auto max-w-[820px]">
+                <div className="rounded-[24px] border border-[#3F3F46] bg-[#18191C] px-3 py-2 shadow-[0_10px_35px_rgba(0,0,0,0.2)] transition-colors focus-within:border-[#71717A]">
+                  <textarea
+                    ref={composerRef}
+                    rows={1}
+                    maxLength={4000}
+                    value={input}
+                    onChange={(event) => {
+                      setInput(event.target.value);
+                      event.currentTarget.style.height = "auto";
+                      event.currentTarget.style.height = `${Math.min(event.currentTarget.scrollHeight, 160)}px`;
+                    }}
+                    onKeyDown={handleComposerKeyDown}
+                    placeholder="Message your project..."
+                    disabled={streaming || loadingConversation}
+                    aria-label="Message"
+                    className="block max-h-40 min-h-8 w-full resize-none overflow-y-auto bg-transparent px-2 py-1.5 text-[14px] leading-6 text-[#F4F4F5] outline-none placeholder:text-[#71717A] focus-visible:outline-none"
+                  />
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <span className="hidden text-[10px] text-[#71717A] sm:inline">
+                      Enter to send · Shift + Enter for a new line
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={!input.trim() || streaming}
+                      aria-label="Send message"
+                      className="ml-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#2563EB] text-white transition-colors hover:bg-[#3B82F6] disabled:cursor-not-allowed disabled:bg-[#3F3F46] disabled:text-[#71717A]"
+                    >
+                      <ArrowUp size={17} strokeWidth={2.3} />
+                    </button>
+                  </div>
+                </div>
+                <p className="mt-2 text-center text-[10px] text-[#71717A]">
+                  Responses may be inaccurate. Verify important information.
+                </p>
+              </form>
+            </div>
+          </section>
+
+          {traceOpen && activeTrace && traceAvailable && (
+              <aside className="fixed right-6 top-[clamp(10rem,36vh,18rem)] bottom-6 z-50 flex w-[min(380px,calc(100vw-2rem))] flex-col border border-[#303034] bg-[#111214] shadow-[-20px_0_60px_rgba(0,0,0,0.35)]">
+                <div className="flex h-[62px] shrink-0 items-center justify-between border-b border-[#27272A] px-4">
+                  <div className="flex items-center gap-2 text-[12px] font-medium text-[#E4E4E7]">
+                    <Terminal size={14} /> Query trace
+                    <StatusBadge status={activeTrace.mode.toUpperCase()} />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setTraceOpen(false)}
+                    className="rounded-lg p-2 text-[#A1A1AA] transition-colors hover:bg-[#27272A] hover:text-white"
+                    aria-label="Close query trace"
+                  >
+                    <X size={15} />
+                  </button>
+                </div>
+                <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4 text-[11px]">
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      ["Latency", `${activeTrace.latency_ms} ms`],
+                      ["Tokens", String(activeTrace.total_tokens)],
+                      ["Embedding", activeTrace.embedding_status],
+                      ["Est. cost", `$${activeTrace.estimated_cost_usd.toFixed(6)}`],
+                    ].map(([label, value]) => (
+                      <div key={label} className="rounded-xl border border-[#27272A] bg-[#18191C] p-3">
+                        <div className="text-[9px] uppercase tracking-wide text-[#71717A]">{label}</div>
+                        <div className="mt-1 truncate text-[12px] text-[#E4E4E7]">{value}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div>
+                    <div className="mb-2 text-[10px] font-medium text-[#A1A1AA]">
+                      Retrieved candidates · {activeTrace.retrieved_candidates.length}
+                    </div>
+                    <div className="space-y-2">
+                      {activeTrace.retrieved_candidates.map((candidate, index) => (
+                        <div key={candidate.chunk_id} className="rounded-xl border border-[#27272A] bg-[#18191C] p-3">
+                          <div className="flex items-center justify-between gap-2 text-[10px] text-[#A1A1AA]">
+                            <span className="truncate">[{index + 1}] {candidate.document_name}</span>
+                            <span className="shrink-0 text-[#D4D4D8]">
+                              {candidate.rerank_score !== null && candidate.rerank_score !== undefined
+                                ? `rerank ${candidate.rerank_score.toFixed(3)}`
+                                : `vec ${candidate.vector_score.toFixed(3)}`}
+                            </span>
+                          </div>
+                          <div className="mt-1 truncate text-[9px] text-[#71717A]">{candidate.heading_path}</div>
+                          <p className="mt-2 line-clamp-4 text-[11px] leading-5 text-[#A1A1AA]">{candidate.text}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            )}
+        </div>
       </div>
     </DashboardShell>
   );

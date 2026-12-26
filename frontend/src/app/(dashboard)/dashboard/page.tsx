@@ -54,8 +54,14 @@ export default function DashboardOverviewPage() {
           <Card key={label} className="p-4 transition-colors hover:border-[#334155]">
             <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
               <span>{label}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2563EB]/20 bg-[#2563EB]/10">
-                <Icon size={15} className="text-[#60A5FA]" />
+              <span
+                className="flex h-8 w-8 items-center justify-center rounded-lg"
+                style={{
+                  border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)",
+                  background: "color-mix(in srgb, var(--accent) 10%, transparent)",
+                }}
+              >
+                <Icon size={15} style={{ color: "var(--accent)" }} />
               </span>
             </div>
             {isLoading ? (

@@ -22,13 +22,16 @@ import {
   Workflow,
   X,
   ChevronDown,
+  Palette,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Brand } from "@/components/ui/Brand";
 import { CommandPalette } from "@/components/dashboard/CommandPalette";
 import { cn } from "@/components/ui/primitives";
-import { useAuth } from "@/components/providers";
+import { useAuth, useTheme, type AppTheme } from "@/components/providers";
 import { api } from "@/lib/api";
 import type { Project, ProvidersResponse } from "@/types";
 
@@ -48,7 +51,33 @@ export default function DashboardShell({
   const pathname = usePathname();
   const router = useRouter();
   const { user, workspace, loading, logout } = useAuth();
+  const { theme, setTheme } = useTheme();
+  const [themeOpen, setThemeOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setSidebarCollapsed(window.localStorage.getItem("retriveos-sidebar") === "collapsed");
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((collapsed) => {
+      const next = !collapsed;
+      window.localStorage.setItem("retriveos-sidebar", next ? "collapsed" : "expanded");
+      return next;
+    });
+  };
+
+  const themes: { id: AppTheme; label: string; color: string }[] = [
+    { id: "blue", label: "Blue", color: "#2563EB" },
+    { id: "black", label: "Black", color: "#050505" },
+    { id: "coffee", label: "Coffee", color: "#C6A477" },
+    { id: "red", label: "Red", color: "#E15858" },
+    { id: "green", label: "Green", color: "#34A853" },
+  ];
 
   const { data: providers } = useQuery({
     queryKey: ["providers"],
@@ -70,6 +99,8 @@ export default function DashboardShell({
   }, [loading, user, router, pathname]);
 
   const firstProjectId = projectId || projectsData?.items?.[0]?.id;
+  const activeProject = projectsData?.items?.find((p) => p.id === firstProjectId);
+  const isGeneralProject = activeProject?.assistant_mode === "general";
 
   const projectLink = (segment: string) =>
     firstProjectId ? `/projects/${firstProjectId}/${segment}` : "/projects";
@@ -92,7 +123,9 @@ export default function DashboardShell({
     },
     {
       label: "RAG ENGINEERING",
-      items: [
+      items: isGeneralProject ? [
+        { label: "Playground", href: projectLink("playground"), icon: MessageSquareCode, needsProject: true },
+      ] : [
         { label: "Knowledge Base", href: projectLink("knowledge-base"), icon: FileText, needsProject: true },
         { label: "Pipeline", href: projectLink("pipeline"), icon: Workflow, needsProject: true },
         { label: "Agents", href: projectLink("agents"), icon: Bot, needsProject: true },
@@ -137,8 +170,31 @@ export default function DashboardShell({
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[#0B1019]">
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1E293B] px-5">
-        <Brand href="/dashboard" size="default" />
+      <div className={`flex h-16 shrink-0 items-center border-b border-[#1E293B] ${sidebarCollapsed ? "justify-center px-2" : "justify-between px-5"}`}>
+        {sidebarCollapsed ? (
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#94A3B8] transition-colors hover:bg-[#111827] hover:text-white"
+            title="Open sidebar"
+            aria-label="Open sidebar"
+          >
+            <PanelLeftOpen size={16} />
+          </button>
+        ) : (
+          <>
+            <Brand href="/dashboard" size="default" />
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="hidden h-9 w-9 items-center justify-center rounded-lg text-[#94A3B8] transition-colors hover:bg-[#111827] hover:text-white lg:flex"
+              title="Close sidebar"
+              aria-label="Close sidebar"
+            >
+              <PanelLeftClose size={16} />
+            </button>
+          </>
+        )}
         <button
           onClick={() => setMobileOpen(false)}
           className="rounded-lg p-2 text-[#94A3B8] transition-colors hover:bg-[#111827] hover:text-white lg:hidden"
@@ -149,7 +205,8 @@ export default function DashboardShell({
       </div>
 
       {/* Active Project Selector */}
-      <div className="border-b border-[#1E293B] px-4 py-4">
+      {!sidebarCollapsed && (
+        <div className="border-b border-[#1E293B] px-4 py-4">
         <div className="mb-2 px-1 text-[11px] font-medium tracking-wide text-[#64748B]">
           Active Project
         </div>
@@ -163,7 +220,8 @@ export default function DashboardShell({
                 if (projectId && pathname.includes(projectId)) {
                   router.push(pathname.replace(projectId, targetId));
                 } else {
-                  router.push(`/projects/${targetId}/knowledge-base`);
+                  const target = projectsData?.items?.find((p) => p.id === targetId);
+                  router.push(`/projects/${targetId}/${target?.assistant_mode === "general" ? "playground" : "knowledge-base"}`);
                 }
                 setMobileOpen(false);
               }}
@@ -190,13 +248,14 @@ export default function DashboardShell({
           </Link>
         )}
       </div>
+      )}
 
       {/* Nav sections */}
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
+      <nav className={`flex-1 space-y-6 overflow-y-auto py-5 ${sidebarCollapsed ? "px-2" : "px-3"}`}>
         {sections.map((section) => (
           <div key={section.label}>
             <div className="mb-2 px-3 text-[10px] font-semibold tracking-[0.1em] text-[#64748B]">
-              {section.label}
+              {sidebarCollapsed ? "" : section.label}
             </div>
             <div className="space-y-0.5">
               {section.items.map(({ label, href, icon: Icon, needsProject }) => {
@@ -217,6 +276,7 @@ export default function DashboardShell({
                     }}
                     className={cn(
                       "group flex h-10 items-center gap-3 rounded-lg border border-transparent px-3 text-[13px] font-medium transition-colors",
+                      sidebarCollapsed && "justify-center px-0",
                       active
                         ? "border-[#2563EB]/25 bg-[#2563EB]/10 text-white"
                         : "text-[#94A3B8] hover:bg-[#111827] hover:text-white",
@@ -227,7 +287,7 @@ export default function DashboardShell({
                       size={14}
                       className={active ? "text-[#60A5FA]" : "text-[#64748B] group-hover:text-[#94A3B8]"}
                     />
-                    <span className="truncate">{label}</span>
+                    <span className={sidebarCollapsed ? "sr-only" : "truncate"}>{label}</span>
                   </Link>
                 );
               })}
@@ -237,8 +297,9 @@ export default function DashboardShell({
       </nav>
 
       {/* Footer profile & workspace */}
-      <div className="shrink-0 border-t border-[#1E293B] p-4">
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#1E293B] bg-[#111827] px-3 py-2.5">
+      {!sidebarCollapsed && (
+        <div className="shrink-0 border-t border-[#1E293B] p-4">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#1E293B] bg-[#111827] px-3 py-2.5">
           <div className="min-w-0">
             <div className="truncate text-[13px] font-medium text-white">
               {user.name}
@@ -258,15 +319,20 @@ export default function DashboardShell({
           >
             <LogOut size={13} />
           </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 
   return (
     <div className="min-h-screen bg-[#080B12] text-white">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] border-r border-[#1E293B] lg:block">
+      <aside
+        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-[#1E293B] transition-[width] duration-200 lg:block ${
+          sidebarCollapsed ? "w-[72px]" : "w-[248px]"
+        }`}
+      >
         {sidebarContent}
       </aside>
 
@@ -286,7 +352,11 @@ export default function DashboardShell({
       )}
 
       {/* Main area */}
-      <div className="flex min-h-screen flex-col lg:pl-[248px]">
+      <div
+        className={`flex min-h-screen flex-col transition-[padding] duration-200 ${
+          sidebarCollapsed ? "lg:pl-[72px]" : "lg:pl-[248px]"
+        }`}
+      >
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#1E293B] bg-[#080B12]/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -313,6 +383,57 @@ export default function DashboardShell({
               projects={projectsData?.items ?? []}
               activeProjectId={firstProjectId}
             />
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setThemeOpen((open) => !open)}
+                className="flex h-9 items-center gap-2 rounded-lg border border-[#1E293B] bg-[#111827] px-3 text-[12px] text-[#94A3B8] transition-colors hover:border-[#334155] hover:text-white"
+                aria-label="Change theme"
+                aria-expanded={themeOpen}
+              >
+                <Palette size={13} />
+                <span className="hidden sm:inline">{themes.find((item) => item.id === theme)?.label}</span>
+              </button>
+              {themeOpen && (
+                <>
+                  <button
+                    type="button"
+                    className="fixed inset-0 z-40 cursor-default"
+                    aria-label="Close theme menu"
+                    onClick={() => setThemeOpen(false)}
+                  />
+                  <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-[190px] rounded-xl border border-[#1E293B] bg-[#111827] p-2 shadow-2xl">
+                    <div className="px-2 pb-2 pt-1 font-mono text-[9.5px] uppercase tracking-[0.8px] text-[#64748B]">
+                      Appearance
+                    </div>
+                    {themes.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setTheme(item.id);
+                          setThemeOpen(false);
+                        }}
+                        className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-[12.5px] transition-colors ${
+                          theme === item.id
+                            ? "bg-[#1E293B] text-white"
+                            : "text-[#94A3B8] hover:bg-[#1E293B] hover:text-white"
+                        }`}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 rounded-full border border-white/20"
+                          style={{ backgroundColor: item.color }}
+                        />
+                        {item.label}
+                        {theme === item.id && (
+                          <span className="ml-auto font-mono text-[9px] text-[#CBD5E1]">ACTIVE</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
             {providers?.storage_mode === "local_dev_fallback" && (
               <span
                 className="hidden items-center gap-2 rounded-lg border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-[11px] text-[#94A3B8] md:inline-flex"

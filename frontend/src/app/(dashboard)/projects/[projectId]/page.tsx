@@ -31,7 +31,7 @@ export default function ProjectDetailPage() {
 
   const project = data?.item;
 
-  const modules = [
+  const ragModules = [
     { label: "Knowledge Base", desc: "Upload PDF, DOCX, TXT, MD, CSV and inspect chunks", href: `/projects/${projectId}/knowledge-base`, icon: FileText },
     { label: "Pipeline", desc: "Run autonomous discovery, view architecture graph, rollback versions", href: `/projects/${projectId}/pipeline`, icon: Workflow },
     { label: "Agents", desc: "Inspect orchestrator & specialist agent runs and decisions", href: `/projects/${projectId}/agents`, icon: Bot },
@@ -43,6 +43,15 @@ export default function ProjectDetailPage() {
     { label: "Analytics", desc: "Track volume, P50/P95 latency, tokens, cost, and feedback", href: `/projects/${projectId}/analytics`, icon: BarChart3 },
     { label: "Query Logs", desc: "Paginated request log with full trace inspection", href: `/projects/${projectId}/logs`, icon: ScrollText },
   ];
+  const modules = project?.assistant_mode === "general"
+    ? [
+      { label: "Playground", desc: "Chat with web search and web fetch capabilities", href: `/projects/${projectId}/playground`, icon: MessageSquareCode },
+      { label: "Deployments", desc: "Publish hosted general assistant chatbots", href: `/projects/${projectId}/deployments`, icon: Rocket },
+      { label: "API Keys", desc: "Issue and revoke hashed keys for POST /v1/query", href: `/projects/${projectId}/api-keys`, icon: KeyRound },
+      { label: "Analytics", desc: "Track volume, latency, tokens, cost, and feedback", href: `/projects/${projectId}/analytics`, icon: BarChart3 },
+      { label: "Query Logs", desc: "Inspect assistant requests and tool activity", href: `/projects/${projectId}/logs`, icon: ScrollText },
+    ]
+    : ragModules;
 
   return (
     <DashboardShell
@@ -51,9 +60,11 @@ export default function ProjectDetailPage() {
       projectId={projectId}
       actions={
         <div className="flex gap-2">
-          <LinkButton href={`/projects/${projectId}/knowledge-base`} variant="secondary" size="sm">
-            Upload Docs
-          </LinkButton>
+          {project?.assistant_mode !== "general" && (
+            <LinkButton href={`/projects/${projectId}/knowledge-base`} variant="secondary" size="sm">
+              Upload Docs
+            </LinkButton>
+          )}
           <LinkButton href={`/projects/${projectId}/playground`} size="sm" arrow>
             Open Playground
           </LinkButton>

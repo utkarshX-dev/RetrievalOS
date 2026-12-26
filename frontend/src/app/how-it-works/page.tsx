@@ -72,6 +72,30 @@ const lifecycle = [
   },
 ];
 
+const assistantModes = [
+  {
+    number: "01",
+    title: "General Assistant",
+    source: "MODEL KNOWLEDGE + OPTIONAL WEB",
+    description:
+      "Use it for open-ended questions and everyday help. It answers without a project corpus and can search or fetch public sources when a query needs outside or current information.",
+  },
+  {
+    number: "02",
+    title: "Knowledge Assistant",
+    source: "INDEXED PROJECT DOCUMENTS",
+    description:
+      "Upload and index project documents, then answer from retrieved passages with project-source citations. This mode does not fall back to public-web search.",
+  },
+  {
+    number: "03",
+    title: "Hybrid Assistant",
+    source: "PROJECT DOCUMENTS + OPTIONAL WEB",
+    description:
+      "Retrieve from project documents first. When a question needs evidence beyond that corpus, add public-web results so an answer can draw from both.",
+  },
+];
+
 export default function HowItWorksPage() {
   return (
     <div className="min-h-screen bg-[#080B12] text-[#FFFFFF]">
@@ -81,23 +105,55 @@ export default function HowItWorksPage() {
       <main className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[104px] lg:py-24">
         <div className="max-w-[760px]">
           <div className="mb-4">
-            <Eyebrow>ENGINEERING LIFECYCLE</Eyebrow>
+            <Eyebrow>THREE ASSISTANT WORKFLOWS</Eyebrow>
           </div>
           <h1 className="text-[40px] font-bold leading-[1.04] tracking-[-0.04em] text-[#FFFFFF] sm:text-[54px]">
-            How RetriveOs engineers{" "}
-            <span className="highlighter-mark">production</span> RAG pipelines.
+            Choose how your{" "}
+            <span className="highlighter-mark">assistant</span> finds its answers.
           </h1>
           <p className="mt-5 text-[16px] leading-[1.6] text-[#94A3B8]">
-            A hybrid of deterministic systems engineering and specialized AI agents —
-            every recommendation is schema-validated, versioned, and verified with
-            measurable evaluation runs.
+            Create a General Assistant for open-ended help, a Knowledge Assistant grounded
+            in project documents, or a Hybrid Assistant that can combine project sources
+            with public-web evidence when needed.
           </p>
         </div>
 
-        {/* Architecture Flow Diagram */}
-        <div className="mt-14 overflow-x-auto rounded-2xl border border-[#1E293B] bg-[#111827] p-6 shadow-[0_20px_52px_rgba(0,0,0,0.25)]">
+        <section className="mt-12 grid gap-3 md:grid-cols-3">
+          {assistantModes.map((mode) => (
+            <article
+              key={mode.number}
+              className="rounded-2xl border border-[#1E293B] bg-[#111827] p-5 brutal-card-hover"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-[0.8px] text-[#60A5FA]">
+                  MODE / {mode.number}
+                </span>
+                <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
+              </div>
+              <h2 className="mt-4 text-[18px] font-semibold text-[#FFFFFF]">{mode.title}</h2>
+              <div className="mt-1.5 font-mono text-[9px] tracking-[0.5px] text-[#64748B]">
+                {mode.source}
+              </div>
+              <p className="mt-3 text-[13px] leading-[1.6] text-[#94A3B8]">
+                {mode.description}
+              </p>
+            </article>
+          ))}
+        </section>
+
+        <div className="mt-16 mb-5 max-w-[760px]">
+          <Eyebrow>KNOWLEDGE + HYBRID / DOCUMENT WORKFLOW</Eyebrow>
+          <p className="mt-2 text-[13px] leading-[1.6] text-[#94A3B8]">
+            These two modes share the indexed-document pipeline below. Hybrid mode can
+            supplement project retrieval with web evidence when the question calls for it;
+            General mode skips document ingestion and retrieval.
+          </p>
+        </div>
+
+        {/* Knowledge and Hybrid document flow */}
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-[#1E293B] bg-[#111827] p-6 shadow-[0_20px_52px_rgba(0,0,0,0.25)]">
           <div className="mb-4 flex items-center justify-between font-mono text-[10px] font-bold tracking-[1.2px] text-[#2563EB]">
-            <span>END-TO-END RAG PIPELINE ARCHITECTURE</span>
+            <span>PROJECT DOCUMENTS / INGEST TO ANSWER</span>
           </div>
           <div className="grid min-w-[760px] grid-cols-6 gap-3 font-mono text-[10px]">
             {[
@@ -105,8 +161,8 @@ export default function HowItWorksPage() {
               { step: "ANALYZE", title: "Structure Profile", sub: "Agent A01" },
               { step: "CHUNK", title: "Deterministic Split", sub: "8 strategies" },
               { step: "INDEX", title: "Embed & Upsert", sub: "Pinecone Namespace" },
-              { step: "RETRIEVE", title: "Hybrid + Rerank", sub: "MongoDB hydrate" },
-              { step: "SERVE", title: "Groq LLM + Cite", sub: "Chat / API / Eval" },
+              { step: "RETRIEVE", title: "Project Search", sub: "Optional web in Hybrid" },
+              { step: "ANSWER", title: "Generate + Cite", sub: "Playground / Chat / API" },
             ].map((node, i) => (
               <div key={node.step} className="relative rounded-xl border border-[#1E293B] bg-[#111827] p-3.5 brutal-card-hover">
                 <div className="text-[#2563EB] font-bold">0{i + 1} / {node.step}</div>
@@ -117,8 +173,11 @@ export default function HowItWorksPage() {
           </div>
         </div>
 
-        {/* 8 Stages with Aceternity TracingBeam */}
+        {/* Knowledge and Hybrid processing stages */}
         <div className="mt-16">
+          <div className="mb-5">
+            <Eyebrow>KNOWLEDGE + HYBRID / PROCESSING STAGES</Eyebrow>
+          </div>
           <TracingBeam>
             <div className="space-y-4">
               {lifecycle.map((item, i) => (
@@ -151,10 +210,10 @@ export default function HowItWorksPage() {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-[#2563EB]/25 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.14),transparent_55%),#111827] p-8 shadow-[0_24px_72px_rgba(0,0,0,0.28)]">
           <div>
             <h2 className="text-[24px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
-              Ready to build your first pipeline?
+              Ready to choose the right assistant workflow?
             </h2>
             <p className="mt-1.5 text-[14px] text-[#94A3B8]">
-              Runs immediately in development mock mode with zero external API keys required.
+              Start with open-ended help, project-grounded answers, or a combination of both.
             </p>
           </div>
           <div className="flex gap-3">

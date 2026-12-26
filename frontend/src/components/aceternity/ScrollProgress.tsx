@@ -38,7 +38,7 @@ export function ScrollProgress({ smooth = true }: { smooth?: boolean }) {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left bg-[#2563EB] shadow-[0_0_12px_rgba(37,99,235,0.65)] pointer-events-none"
+      className="theme-scroll-progress fixed top-0 left-0 right-0 z-50 h-[3px] origin-left pointer-events-none"
       style={{ scaleX }}
     />
   );

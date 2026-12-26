@@ -38,7 +38,10 @@ def _term_overlap(a: str, b: str) -> float:
 
 
 async def generate_evaluation_dataset(project_id: str, max_questions: int = 8) -> dict[str, Any]:
-    """Generates a deterministic, grounded evaluation dataset directly from indexed chunks."""
+    """Create a new grounded dataset version from indexed chunks."""
+    existing = await db.find_many("evaluation_datasets", {"project_id": project_id})
+    next_ver = max((int(dataset.get("version", 0)) for dataset in existing), default=0) + 1
+
     docs = await db.find_many("documents", {"project_id": project_id})
     doc_names = {d["id"]: d["filename"] for d in docs}
     if not doc_names:
@@ -48,6 +51,8 @@ async def generate_evaluation_dataset(project_id: str, max_questions: int = 8) -
     chunks = [ch for ch in raw_chunks if ch.get("document_id") in doc_names]
     if not chunks:
         raise ValueError("No indexed chunks found. Upload and process at least one document first.")
+    offset = (next_ver - 1) % len(chunks)
+    chunks = chunks[offset:] + chunks[:offset]
 
     items: list[dict[str, Any]] = []
     seen_headings: set[str] = set()
@@ -65,14 +70,20 @@ async def generate_evaluation_dataset(project_id: str, max_questions: int = 8) -
         if not keywords:
             continue
 
-        # Formulate realistic evaluation question grounded in section heading & content
-        clean_heading = heading.split(">")[-1].strip()
+        clean_heading = heading.split(">")[-1].strip().rstrip("?.!")
         if clean_heading.lower().startswith("page ") or clean_heading.lower() == "document overview":
-            question = f"What does the documentation explain about {keywords[0]} and {keywords[min(1, len(keywords)-1)]}?"
-        elif clean_heading.endswith("?"):
-            question = clean_heading
-        else:
-            question = f"According to the '{clean_heading}' section, what are the key details regarding {keywords[0]}?"
+            clean_heading = "the document"
+        keyword = keywords[(next_ver - 1) % len(keywords)]
+        question_templates = (
+            "According to '{heading}', what are the key details regarding {keyword}?",
+            "How does '{heading}' describe {keyword}?",
+            "What should a reader know about {keyword} from '{heading}'?",
+            "Which points about {keyword} does '{heading}' explain?",
+        )
+        question = question_templates[(next_ver - 1) % len(question_templates)].format(
+            heading=clean_heading,
+            keyword=keyword,
+        )
 
         items.append(
             {
@@ -89,9 +100,6 @@ async def generate_evaluation_dataset(project_id: str, max_questions: int = 8) -
 
     if not items:
         raise ValueError("Could not extract sufficient evaluation questions from indexed chunks.")
-
-    existing = await db.find_many("evaluation_datasets", {"project_id": project_id}, sort_by="version", descending=True)
-    next_ver = (int(existing[0]["version"]) + 1) if existing else 1
 
     dataset = await db.insert_one(
         "evaluation_datasets",
@@ -127,8 +135,8 @@ async def run_evaluation(
     if dataset_id:
         dataset = await db.find_one("evaluation_datasets", {"id": dataset_id, "project_id": project["id"]})
     else:
-        existing = await db.find_many("evaluation_datasets", {"project_id": project["id"]}, sort_by="version", descending=True, limit=1)
-        dataset = existing[0] if existing else await generate_evaluation_dataset(project["id"])
+        existing = await db.find_many("evaluation_datasets", {"project_id": project["id"]})
+        dataset = max(existing, key=lambda item: int(item.get("version", 0))) if existing else await generate_evaluation_dataset(project["id"])
 
     if not dataset:
         raise ValueError("Evaluation dataset not found.")

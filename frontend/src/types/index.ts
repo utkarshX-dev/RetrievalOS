@@ -49,6 +49,7 @@ export interface Project {
   name: string;
   description: string;
   use_case: string;
+  assistant_mode: "general" | "knowledge" | "hybrid";
   llm_provider: string;
   llm_model: string;
   embedding_provider: string;

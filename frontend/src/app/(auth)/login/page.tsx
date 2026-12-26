@@ -64,7 +64,7 @@ function LoginFormInner() {
             Log in to RetriveOs
           </h1>
           <p className="mt-1 text-[13px] text-[#94A3B8]">
-            Access your RAG engineering workspace.
+            Pick up where your AI systems work left off.
           </p>
         </div>
 

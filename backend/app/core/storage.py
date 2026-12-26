@@ -287,6 +287,7 @@ class DatabaseManager:
         await self.mongo_db["agent_runs"].create_index([("project_id", 1), ("started_at", -1)])
         await self.mongo_db["experiments"].create_index([("project_id", 1), ("created_at", -1)])
         await self.mongo_db["evaluation_runs"].create_index([("project_id", 1), ("created_at", -1)])
+        await self.mongo_db["conversations"].create_index([("project_id", 1), ("updated_at", -1)])
         await self.mongo_db["deployments"].create_index("slug", unique=True)
         await self.mongo_db["api_keys"].create_index("key_hash", unique=True)
         await self.mongo_db["query_logs"].create_index([("project_id", 1), ("created_at", -1)])

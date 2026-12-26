@@ -27,16 +27,16 @@ export function TracingBeam({
     <div ref={ref} className={cn("relative pl-7 sm:pl-9", className)}>
       <div
         aria-hidden="true"
-        className="absolute top-0 bottom-0 left-[7px] w-[3px] bg-[#1E293B]"
+        className="absolute top-0 bottom-0 left-[7px] w-[3px] bg-[var(--border)]"
       />
       <motion.div
         aria-hidden="true"
-        className="absolute top-0 bottom-0 left-[7px] w-[3px] origin-top bg-[#2563EB] shadow-[0_0_10px_rgba(37,99,235,0.55)]"
+        className="absolute top-0 bottom-0 left-[7px] w-[3px] origin-top bg-[var(--accent)] shadow-[0_0_10px_color-mix(in_srgb,var(--accent)_55%,transparent)]"
         style={{ scaleY }}
       />
       <div
         aria-hidden="true"
-        className="absolute -top-1 left-[2px] h-[13px] w-[13px] border-2 border-[#2563EB] bg-[#080B12]"
+        className="absolute -top-1 left-[2px] h-[13px] w-[13px] border-2 border-[var(--accent)] bg-[var(--bg-main)]"
       />
       {children}
     </div>

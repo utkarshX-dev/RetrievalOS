@@ -36,25 +36,25 @@ export function IsometricSchematic() {
           aria-label="Interactive isometric RAG retrieval architecture diagram"
         >
           {dots.map((d, idx) => (
-            <circle key={idx} cx={d.cx} cy={d.cy} r="0.85" fill="#334155" />
+            <circle key={idx} cx={d.cx} cy={d.cy} r="0.85" fill="var(--diagram-grid)" />
           ))}
 
           {/* Outer dashed guide route */}
           <path
             d="M29 84 H80 L118 112 M480 132 H428 L392 158 M29 306 H125 L165 268"
-            stroke="#475569"
+            stroke="var(--diagram-line)"
             strokeWidth="1.2"
             strokeDasharray="3 3"
             fill="none"
           />
-          <circle cx="29" cy="84" r="3" fill="#2563EB" />
-          <circle cx="480" cy="132" r="3" fill="#2563EB" />
-          <circle cx="29" cy="306" r="3" fill="#FFFFFF" />
+          <circle cx="29" cy="84" r="3" fill="var(--accent)" />
+          <circle cx="480" cy="132" r="3" fill="var(--accent)" />
+          <circle cx="29" cy="306" r="3" fill="var(--text-primary)" />
 
           {/* Vertical connectors */}
-          <line x1="255" y1="80" x2="255" y2="294" stroke="#4D4D4D" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="391" y1="140" x2="391" y2="234" stroke="#4D4D4D" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="119" y1="140" x2="119" y2="234" stroke="#4D4D4D" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="255" y1="80" x2="255" y2="294" stroke="var(--diagram-line)" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="391" y1="140" x2="391" y2="234" stroke="var(--diagram-line)" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="119" y1="140" x2="119" y2="234" stroke="var(--diagram-line)" strokeWidth="1" strokeDasharray="3 3" />
 
           {/* Plane 3 — Bottom (Deploy) */}
           <g
@@ -64,8 +64,8 @@ export function IsometricSchematic() {
           >
             <polygon
               points="255,174 391,234 255,294 119,234"
-              fill={activeLayer === 2 ? "#111D33" : "#111827"}
-              stroke={activeLayer === 2 ? "#2563EB" : "#334155"}
+              fill={activeLayer === 2 ? "color-mix(in srgb, var(--accent) 18%, var(--surface))" : "var(--diagram-plane)"}
+              stroke={activeLayer === 2 ? "var(--accent)" : "var(--diagram-grid)"}
               strokeWidth={activeLayer === 2 ? "2" : "1.2"}
             />
             {[138, 158, 178, 198, 218, 238].map((x, idx) => (
@@ -75,7 +75,7 @@ export function IsometricSchematic() {
                 y1={226 - idx * 9}
                 x2={x + 136}
                 y2={286 - idx * 9}
-                stroke={activeLayer === 2 ? "#2563EB" : "#334155"}
+                stroke={activeLayer === 2 ? "var(--accent)" : "var(--diagram-grid)"}
                 strokeWidth="0.7"
               />
             ))}
@@ -89,8 +89,8 @@ export function IsometricSchematic() {
           >
             <polygon
               points="255,127 391,187 255,247 119,187"
-              fill={activeLayer === 1 ? "#111D33" : "#111827"}
-              stroke={activeLayer === 1 ? "#2563EB" : "#475569"}
+              fill={activeLayer === 1 ? "color-mix(in srgb, var(--accent) 18%, var(--surface))" : "var(--diagram-plane)"}
+              stroke={activeLayer === 1 ? "var(--accent)" : "var(--diagram-line)"}
               strokeWidth={activeLayer === 1 ? "2" : "1.2"}
             />
             {[138, 158, 178, 198, 218, 238].map((x, idx) => (
@@ -100,7 +100,7 @@ export function IsometricSchematic() {
                 y1={179 - idx * 9}
                 x2={x + 136}
                 y2={239 - idx * 9}
-                stroke={activeLayer === 1 ? "#2563EB" : "#1E293B"}
+                stroke={activeLayer === 1 ? "var(--accent)" : "var(--border)"}
                 strokeWidth="0.7"
               />
             ))}
@@ -114,8 +114,8 @@ export function IsometricSchematic() {
           >
             <polygon
               points="255,80 391,140 255,200 119,140"
-              fill={activeLayer === 0 ? "#162745" : "#1E293B"}
-              stroke={activeLayer === 0 ? "#A3E635" : "#475569"}
+              fill={activeLayer === 0 ? "color-mix(in srgb, var(--accent-lime) 18%, var(--elevated))" : "var(--diagram-plane-raised)"}
+              stroke={activeLayer === 0 ? "var(--accent-lime)" : "var(--diagram-line)"}
               strokeWidth={activeLayer === 0 ? "2.2" : "1.3"}
             />
             {[138, 158, 178, 198, 218, 238].map((x, idx) => (
@@ -125,7 +125,7 @@ export function IsometricSchematic() {
                 y1={132 - idx * 9}
                 x2={x + 136}
                 y2={192 - idx * 9}
-                stroke={activeLayer === 0 ? "#A3E635" : "#334155"}
+                stroke={activeLayer === 0 ? "var(--accent-lime)" : "var(--diagram-grid)"}
                 strokeWidth="0.7"
               />
             ))}
@@ -135,7 +135,7 @@ export function IsometricSchematic() {
           <motion.polyline
             points="177,131 216,149 275,123 333,149 352,140"
             fill="none"
-            stroke="#2563EB"
+            stroke="var(--accent)"
             strokeWidth="2.4"
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
@@ -145,7 +145,7 @@ export function IsometricSchematic() {
           <motion.polyline
             points="177,131 216,149 275,123 333,149 352,140"
             fill="none"
-            stroke="#FFFFFF"
+            stroke="var(--text-primary)"
             strokeWidth="2.4"
             strokeDasharray="16 140"
             animate={{ strokeDashoffset: [156, -156] }}
@@ -159,7 +159,7 @@ export function IsometricSchematic() {
             [333, 149],
             [352, 140],
           ].map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r="3.8" fill={i === 4 ? "#A3E635" : "#2563EB"} />
+            <circle key={i} cx={x} cy={y} r="3.8" fill={i === 4 ? "var(--accent-lime)" : "var(--accent)"} />
           ))}
         </svg>
 

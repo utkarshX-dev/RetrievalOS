@@ -111,9 +111,9 @@ export function WorkspacePreview() {
 
                   <div className="grid gap-3 sm:grid-cols-3">
                     {[
-                      { label: "Retrieval recall", value: "92.4%", delta: "+7.2 pp vs. baseline", accent: "#60A5FA" },
-                      { label: "Answer relevance", value: "0.89", delta: "+0.06 vs. baseline", accent: "#60A5FA" },
-                      { label: "P95 latency", value: "284 ms", delta: "-38 ms vs. baseline", accent: "#FFFFFF" },
+                      { label: "Retrieval recall", value: "92.4%", delta: "+7.2 pp vs. baseline", accent: "var(--accent)" },
+                      { label: "Answer relevance", value: "0.89", delta: "+0.06 vs. baseline", accent: "var(--accent)" },
+                      { label: "P95 latency", value: "284 ms", delta: "-38 ms vs. baseline", accent: "var(--text-primary)" },
                     ].map((m) => (
                       <div
                         key={m.label}
@@ -141,12 +141,12 @@ export function WorkspacePreview() {
                       </div>
                       <svg viewBox="0 0 460 110" className="h-[110px] w-full">
                         {[20, 48, 76, 100].map((y) => (
-                          <line key={y} x1="0" y1={y} x2="460" y2={y} stroke="#1E293B" strokeWidth="1" />
+                          <line key={y} x1="0" y1={y} x2="460" y2={y} stroke="var(--border)" strokeWidth="1" />
                         ))}
                         <motion.polyline
                           points="20,88 104,76 188,68 272,54 356,36 440,22"
                           fill="none"
-                          stroke="#2563EB"
+                          stroke="var(--accent)"
                           strokeWidth="2.4"
                           initial={{ pathLength: 0 }}
                           animate={{ pathLength: 1 }}
@@ -160,7 +160,7 @@ export function WorkspacePreview() {
                           [356, 36],
                           [440, 22],
                         ].map(([x, y], i) => (
-                          <rect key={i} x={x - 3.5} y={y - 3.5} width="7" height="7" fill={i === 5 ? "#2563EB" : "#2563EB"} stroke="#080B12" strokeWidth="1.2" />
+                          <rect key={i} x={x - 3.5} y={y - 3.5} width="7" height="7" fill="var(--accent)" stroke="var(--bg-main)" strokeWidth="1.2" />
                         ))}
                       </svg>
                     </div>
@@ -201,10 +201,10 @@ export function WorkspacePreview() {
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {[
-                      { step: "01", name: "Parser", detail: "PDF / MD / DOCX", color: "#FFFFFF" },
-                      { step: "02", name: "Structure Chunk", detail: "512 tok • 64 ovlp", color: "#2563EB" },
-                      { step: "03", name: "Hybrid Search", detail: "Dense + BM25 α=0.6", color: "#2563EB" },
-                      { step: "04", name: "Rerank + Cite", detail: "top-K 18 → 5", color: "#2563EB" },
+                      { step: "01", name: "Parser", detail: "PDF / MD / DOCX", color: "var(--accent-lime)" },
+                      { step: "02", name: "Structure Chunk", detail: "512 tok • 64 ovlp", color: "var(--accent)" },
+                      { step: "03", name: "Hybrid Search", detail: "Dense + BM25 α=0.6", color: "var(--accent)" },
+                      { step: "04", name: "Rerank + Cite", detail: "top-K 18 → 5", color: "var(--accent)" },
                     ].map((node) => (
                       <div
                         key={node.step}
@@ -248,7 +248,14 @@ export function WorkspacePreview() {
                           ["semantic + dense-1024", "88.9%", "0.80", "0.85", "EVALED"],
                           ["recursive baseline", "85.2%", "0.74", "0.79", "BASE"],
                         ].map(([cfg, rec, mrr, ndcg, status], i) => (
-                          <tr key={cfg} className={i === 0 ? "bg-[#A3E635]/[0.04]" : ""}>
+                          <tr
+                            key={cfg}
+                            style={{
+                              backgroundColor: i === 0
+                                ? "color-mix(in srgb, var(--accent-lime) 4%, transparent)"
+                                : undefined,
+                            }}
+                          >
                             <td className="px-3.5 py-3 text-[#FFFFFF]">{cfg}</td>
                             <td className="px-3.5 py-3 font-bold text-[#2563EB]">{rec}</td>
                             <td className="px-3.5 py-3 text-[#94A3B8]">{mrr}</td>
@@ -281,18 +288,21 @@ export function WorkspacePreview() {
                   </div>
                   <div className="space-y-2.5 font-mono text-[11px]">
                     {[
-                      { code: "A01", msg: "Detected 14 markdown tables & 28 fenced code blocks across 42 docs.", color: "#2563EB" },
-                      { code: "A02", msg: "Selected structure_aware chunking (512 tok / 64 overlap, repeat headers).", color: "#FFFFFF" },
-                      { code: "A03", msg: "Verified llama-text-embed-v2 (1024d) compatible with target namespace.", color: "#2563EB" },
-                      { code: "A04", msg: "Hybrid alpha=0.62 beat dense-only baseline by +7.2pp Recall@5.", color: "#2563EB" },
+                      { code: "A01", msg: "Detected 14 markdown tables & 28 fenced code blocks across 42 docs.", color: "var(--accent)" },
+                      { code: "A02", msg: "Selected structure_aware chunking (512 tok / 64 overlap, repeat headers).", color: "var(--accent)" },
+                      { code: "A03", msg: "Verified llama-text-embed-v2 (1024d) compatible with target namespace.", color: "var(--accent)" },
+                      { code: "A04", msg: "Hybrid alpha=0.62 beat dense-only baseline by +7.2pp Recall@5.", color: "var(--accent)" },
                     ].map((log) => (
                       <div
                         key={log.code}
                         className="flex items-start gap-3 rounded-xl border border-[#1E293B] bg-[#0B1019] p-3"
                       >
                         <span
-                          className="shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold text-[#080B12]"
-                          style={{ backgroundColor: log.color }}
+                          className="shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold"
+                          style={{
+                            backgroundColor: log.color,
+                            color: "var(--on-accent)",
+                          }}
                         >
                           {log.code}
                         </span>

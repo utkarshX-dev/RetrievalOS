@@ -116,9 +116,9 @@ async def execute_experiment(experiment_id: str, project: dict[str, Any]) -> dic
     # Ensure dataset exists
     dataset_id = exp.get("dataset_id")
     if not dataset_id:
-        datasets = await db.find_many("evaluation_datasets", {"project_id": project["id"]}, sort_by="version", descending=True, limit=1)
+        datasets = await db.find_many("evaluation_datasets", {"project_id": project["id"]})
         if datasets:
-            dataset_id = datasets[0]["id"]
+            dataset_id = max(datasets, key=lambda dataset: int(dataset.get("version", 0)))["id"]
         else:
             ds = await generate_evaluation_dataset(project["id"])
             dataset_id = ds["id"]

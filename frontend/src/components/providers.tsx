@@ -24,6 +24,21 @@ interface AuthContextValue {
   refreshUser: () => Promise<void>;
 }
 
+export type AppTheme = "blue" | "black" | "coffee" | "red" | "green";
+
+interface ThemeContextValue {
+  theme: AppTheme;
+  setTheme: (theme: AppTheme) => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error("useTheme must be used within Providers");
+  return ctx;
+}
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function useAuth() {
@@ -33,6 +48,27 @@ export function useAuth() {
 }
 
 export default function Providers({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<AppTheme>("blue");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("retriveos-theme");
+    const next: AppTheme =
+      saved && ["blue", "black", "coffee", "red", "green"].includes(saved)
+        ? (saved as AppTheme)
+        : "blue";
+    if (saved === "white") {
+      window.localStorage.setItem("retriveos-theme", "blue");
+    }
+    setThemeState(next);
+    document.documentElement.dataset.theme = next;
+  }, []);
+
+  const setTheme = useCallback((next: AppTheme) => {
+    setThemeState(next);
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem("retriveos-theme", next);
+  }, []);
+
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -121,6 +157,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <SoundProvider>
+        <ThemeContext.Provider value={{ theme, setTheme }}>
         <AuthContext.Provider
           value={{
             user,
@@ -139,9 +176,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             position="bottom-right"
             toastOptions={{
               style: {
-                background: "#111827",
-                border: "2px solid #2563EB",
-                color: "#FFFFFF",
+                background: "var(--surface)",
+                border: "1px solid var(--accent)",
+                color: "var(--text-primary)",
                 fontSize: "13px",
                 fontFamily: "var(--font-jetbrains-mono), monospace",
                 borderRadius: "2px",
@@ -150,6 +187,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             }}
           />
         </AuthContext.Provider>
+        </ThemeContext.Provider>
       </SoundProvider>
     </QueryClientProvider>
   );
